@@ -35,7 +35,7 @@ Unidades: masa en g (alimentos) y kg (cuerpo), altura en m, energía en kcal con
 | Colección | Campos principales |
 |---|---|
 | `perfiles` | id `fede`/`april`; `sexo` (m/f), `nacimiento`, `altura_m`, `dieta` (omnivora/ovolacto), `objetivo` |
-| `alimentos` | `nombre`, `nombreOrig`, `marca`, `fuente` (usda/off/argenfoods/propio), `fuenteId`, `codigo`, `n` {nutriente: valor por 100 g}, `porciones` [{nombre, g}], `vegetariano` |
+| `alimentos` | `nombre`, `nombreOrig`, `marca`, `fuente` (sara2/argenfoods/usda/off/propio), `fuenteId`, `codigo`, `n` {nutriente: valor por 100 g}, `origen` {nutriente: código de origen, solo base argentina}, `heredaDe`, `grupo`, `nota`, `porciones` [{nombre, g}], `vegetariano` |
 | `recetas` | `nombre`, `items` [{alimentoId, g}], `pesoFinal_g`, `porciones` |
 | `registros` | `persona`, `fecha`, `comida`, `tipo` (alimento/receta), `refId`, `g`, `nota` |
 | `suplementos` | `persona`, `nombre`, `dosis` (unidades/día), `diario`, `desde`, `hasta`, `n` {nutriente: valor por unidad} |

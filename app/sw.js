@@ -4,6 +4,7 @@ const VERSION = 'nut-v0.3.4'; // subir en cada versión para que los teléfonos 
 const SHELL = [
   './',
   'css/app.css',
+  'data/alimentos_ar_v0.json',
   'data/met_v0.json',
   'data/referencias.json',
   'data/rutina_v1.json',
