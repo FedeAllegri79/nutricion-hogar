@@ -14,7 +14,7 @@
     {"tipo": "bici", "codigo": "01050", "MET": 12.0, "descripcion": "Bicycling, 16-19 mph, racing/not drafting", "condicion": "25,7-30,6 km/h", "estado": "verificado"},
     {"tipo": "futbol", "codigo": "15610", "MET": 7.0, "descripcion": "Soccer, casual, general", "estado": "verificado"},
     {"tipo": "futbol_competitivo", "codigo": "15605", "MET": 9.5, "descripcion": "Soccer, competitive", "estado": "verificado"},
-    {"tipo": "padel", "codigo": "15680", "MET": 6.0, "descripcion": "Tennis, doubles (Taylor Code 430)", "estado": "SUPUESTO S-MET1: el Compendio no tiene pádel; proxy a confirmar por Fede"},
+    {"tipo": "padel", "codigo": "15680", "MET": 6.0, "descripcion": "Tennis, doubles (Taylor Code 430)", "estado": "decidido por Fede 2026-12-07: proxy de pádel (el Compendio no lo incluye)"},
     {"tipo": "caminata", "codigo": "17190", "MET": 3.8, "descripcion": "Walking, 2.8 to 3.4 mph, level, moderate pace, firm surface", "condicion": "4,5-5,5 km/h", "estado": "verificado"},
     {"tipo": "caminata_rapida", "codigo": "17200", "MET": 4.8, "descripcion": "Walking, 3.5 to 3.9 mph, level, brisk, firm surface", "condicion": "5,6-6,3 km/h", "estado": "verificado"},
     {"tipo": "trabajo_sentado", "codigo": "11582", "MET": 1.3, "descripcion": "Sitting, computer work", "estado": "verificado"}

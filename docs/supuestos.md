@@ -11,5 +11,5 @@
 | S-07 | Energía en kcal | Se guarda en kcal y se muestra también en kJ (1 kcal = 4,184 kJ, caloría termoquímica) | Todas las fuentes de alimentos y relojes informan kcal | Ninguno en el cálculo | a confirmar con Fede (preferencia SI) |
 | S-08 | Perímetro de cintura en cm | cm | Unidad habitual de la cinta | Ninguno | a confirmar |
 | S-09 | Rutina propuesta v0 (plan, rutinas A/B/C, cargas, horarios, alternativas) | `app/data/rutina_v0.json` | Hilo de rutina; supuestos S-R1 a S-R9 en ese archivo | Plan y metas de actividad | a verificar (se ven con badge SUPUESTO y son editables) |
-| S-10 | MET por actividad | `app/data/met_v0.json` (Compendio 2024); pádel = tenis dobles (S-MET1) | Hilo de ciencia | kcal estimadas e intensidad | verificado salvo pádel |
+| S-10 | MET por actividad | `app/data/met_v0.json` (Compendio 2024); pádel = tenis dobles 15680, 6,0 MET (confirmado por Fede) | Hilo de ciencia | kcal estimadas e intensidad | cerrado |
 | S-11 | Referencias EFSA v0 | No cargadas en la app | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
