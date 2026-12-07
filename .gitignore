@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.log
+# Nunca subir datos ni backups (este repositorio es PÚBLICO)
+tests/privado/
+*.backup.json
+nutricion-backup-*.json

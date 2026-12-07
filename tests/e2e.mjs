@@ -1,0 +1,89 @@
+// Prueba de punta a punta en Chromium (Playwright): carga la app, crea perfil, meta, comidas (USDA y código de barras,
+// simulados sin red), actividad, plan, desafío y medición, y recorre todas las pantallas sin errores.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+// require (no import) para que también encuentre un Playwright instalado globalmente (NODE_PATH)
+const { chromium } = createRequire(import.meta.url)('playwright');
+const ROOT = fileURLToPath(new URL('../app', import.meta.url));
+const PORT = 8799;
+const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', ROOT], { stdio: 'ignore' });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+await wait(800);
+const errores = [];
+const FDC = { foods: [{ fdcId: 172421, description: 'Lentils, mature seeds, cooked, boiled, without salt', dataType: 'SR Legacy',
+  foodNutrients: [{ nutrientNumber: '208', value: 116, unitName: 'KCAL' }, { nutrientNumber: '203', value: 9.02, unitName: 'G' }, { nutrientNumber: '303', value: 3.33, unitName: 'MG' }, { nutrientNumber: '291', value: 7.9, unitName: 'G' }] }] };
+const OFF = { status: 'success', product: { code: '7790070318718', product_name: 'Yogur entero', brands: 'Marca X', nutriments: { 'energy-kcal_100g': 90, proteins_100g: 3.5, calcium_100g: 0.12 } } };
+const SHOTS = process.env.SHOTS || '';
+let b;
+try {
+  b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
+  pg.on('pageerror', (e) => errores.push(String(e)));
+  pg.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+  pg.on('dialog', (d) => d.accept());
+  await pg.route('https://api.nal.usda.gov/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FDC), headers: { 'access-control-allow-origin': '*' } }));
+  await pg.route('https://world.openfoodfacts.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(OFF), headers: { 'access-control-allow-origin': '*' } }));
+  await pg.goto(`http://localhost:${PORT}/`);
+  await pg.waitForSelector('nav.tabs');
+  const sheet = () => pg.locator('.sheet.open').last();
+  const save = async () => { await sheet().locator('.hd .r').click(); await wait(350); };
+  const fill = async (k, v) => { const l = sheet().locator(`[data-k="${k}"]`).first(); await l.fill(String(v)); await l.dispatchEvent('change'); };
+  const main = () => pg.innerText('main');
+
+  // Perfil de April
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="perfiles"]'); await pg.click('[data-p="april"]');
+  await sheet().locator('[data-segk="sexo"][data-val="f"]').click(); await sheet().locator('[data-segk="dieta"][data-val="ovolacto"]').click();
+  await fill('altura_m', '1,67'); await save();
+  assert.ok((await main()).includes('ovo-lacto'), 'perfil');
+
+  // Meta diaria de proteína para April
+  await pg.click('[data-tab="hoy"]'); await pg.click('[data-persona="april"]');
+  await pg.click('[data-go="metas"]'); await pg.click('#fab');
+  await sheet().locator('[data-segk="persona"][data-val="april"]').click();
+  await sheet().locator('select[data-k="nutId"]').selectOption('prot'); await fill('min', 10); await save();
+  assert.ok((await main()).includes('Proteína'), 'meta');
+
+  // Comida desde USDA (simulado)
+  await pg.click('[data-tab="comidas"]'); await pg.click('#fab');
+  await sheet().locator('[data-s="usda"]').click(); await sheet().locator('#q').fill('lentils'); await wait(1200);
+  await sheet().locator('[data-i="0"]').click(); await wait(300);
+  await fill('g', 150); await sheet().locator('[data-segk="persona"][data-val="april"]').click(); await save();
+  assert.ok((await main()).includes('174'), 'kcal lentejas'); // 116 kcal × 1,5
+
+  // Producto por código de barras (simulado)
+  await pg.click('#fab'); await sheet().locator('[data-s="codigo"]').click(); await sheet().locator('#q').fill('7790070318718'); await wait(1200);
+  await sheet().locator('[data-i="0"]').click(); await wait(300); await fill('g', 200); await save();
+  assert.ok((await main()).includes('Yogur entero'), 'yogur');
+
+  // Puntos del día
+  await pg.click('[data-tab="hoy"]'); await wait(300);
+  const duo = await pg.locator('.duo').first().innerText();
+  assert.ok(/100\s*pts/.test(duo), duo);
+
+  // Actividad, plan y desafío
+  await pg.click('[data-tab="actividad"]'); await pg.click('#fab'); await fill('dur_min', 40);
+  await sheet().locator('[data-k="seriesTxt"]').fill('swing 4x15x16'); await save();
+  await pg.click('[data-go="plan"]'); await pg.click('#fab'); await sheet().locator('[data-segk="modo"][data-val="depende"]').click(); await save();
+  await pg.click('[data-tab="competencia"]'); await pg.click('#fab'); await fill('titulo', 'Registrar todo'); await save();
+  assert.ok((await main()).includes('Registrar todo'), 'desafío');
+
+  // Medición
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="cuerpo"]'); await pg.click('#fab'); await fill('peso_kg', '97,5'); await fill('grasa_pct', 28); await save();
+  assert.ok((await main()).includes('97,5'), 'medición');
+
+  // Recorrer todas las pantallas
+  for (const v of ['hoy', 'comidas', 'actividad', 'competencia', 'mas']) { await pg.click(`[data-tab="${v}"]`); await wait(150); assert.ok(!(await main()).includes('Algo falló'), v); }
+  for (const v of ['alimentos', 'recetas', 'cuerpo', 'metas', 'plan', 'suplementos', 'analisis', 'nutrientes', 'perfiles', 'ajustes']) {
+    await pg.click('[data-tab="mas"]'); await pg.click(`[data-go="${v}"]`); await wait(150); assert.ok(!(await main()).includes('Algo falló'), v);
+  }
+  if (SHOTS) {
+    mkdirSync(SHOTS, { recursive: true });
+    for (const v of ['hoy', 'comidas', 'actividad', 'competencia']) { await pg.click(`[data-tab="${v}"]`); await wait(300); await pg.screenshot({ path: `${SHOTS}/${v}.png`, fullPage: true }); }
+  }
+} finally { await b?.close(); srv.kill(); }
+if (errores.length) { console.log('ERRORES:\n' + errores.join('\n')); process.exit(1); }
+console.log('e2e OK');

@@ -1,0 +1,12 @@
+# Registro de supuestos y pendientes
+
+| ID | Dato | Valor adoptado | Justificación / fuente | Impacto | Estado |
+|---|---|---|---|---|---|
+| S-01 | Gasto energético (TMB, actividad, objetivo) | No se calcula; meta de energía manual y kcal del reloj | Lo define la memoria técnica con fuentes primarias | Sin objetivo automático de energía | a definir |
+| S-02 | Ingestas de referencia de nutrientes | Tabla vacía (`data/referencias.json`) | Lo carga la memoria técnica (DRI, EFSA, OMS/FAO) con cita | Sin % de referencia ni alertas de deficiencia | a definir |
+| S-03 | Números de nutriente USDA FDC y claves/unidades de Open Food Facts | Los de `nutrientes.js` (ej. 208 energía, 203 proteína, 418 B12; OFF en g por 100 g) | Documentación pública de cada API; no se pudo llamar a las APIs desde el entorno de desarrollo (red bloqueada) | Un número o unidad errónea muestra mal ese nutriente | a verificar con respuestas reales |
+| S-04 | Nutrientes críticos en dieta ovo-lacto vegetariana | B12, hierro, zinc, yodo, calcio, vitamina D, omega-3 (ALA, EPA, DHA), proteína | Lista de trabajo; confirmar con la memoria técnica | Qué se destaca en Hoy para April | a verificar |
+| S-05 | Criterio de puntaje de la competencia | $c = v/\min$ debajo, $\max/v$ arriba, 1 en rango; promedio ponderado | Decisión de diseño de la app (docs/arquitectura.md §4) | Quién gana | a validar con Fede y April |
+| S-06 | Suavizado de la tendencia de peso | Media móvil exponencial, α = 0,1 | Decisión de visualización | Solo el gráfico | a validar |
+| S-07 | Energía en kcal | Se guarda en kcal y se muestra también en kJ (1 kcal = 4,184 kJ, caloría termoquímica) | Todas las fuentes de alimentos y relojes informan kcal | Ninguno en el cálculo | a confirmar con Fede (preferencia SI) |
+| S-08 | Perímetro de cintura en cm | cm | Unidad habitual de la cinta | Ninguno | a confirmar |
