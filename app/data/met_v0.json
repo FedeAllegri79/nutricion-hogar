@@ -1,0 +1,22 @@
+{
+  "fuente": "Herrmann SD et al. 2024 Adult Compendium of Physical Activities. J Sport Health Sci 13(1):6-12, doi:10.1016/j.jshs.2023.10.010. Tabla leída: pacompendium.com/wp-content/uploads/2025/02/1_2024-adult-compendium_1_2024.pdf (copia en /mnt/project-files/ciencia/bibliografia/Compendium2024_adult.pdf), 2026-12-07.",
+  "formula": {
+    "kcal_min": "MET * 3.5 * peso_kg / 200",
+    "kcal_neta_min": "(MET - 1) * 3.5 * peso_kg / 200",
+    "nota": "Conversiones de pacompendium.com/unite-conversions (1 MET = 3.5 mL/kg/min; 1 L O2 = 5 kcal). kcal_neta evita contar dos veces el gasto de reposo cuando la actividad se suma al GER. 1 kcal = 4,184 kJ. El MET corregido (pacompendium.com/corrected-mets) solo reclasifica intensidad; con esta fórmula la energía no cambia."
+  },
+  "actividades": [
+    {"tipo": "kettlebell", "codigo": "02040", "MET": 7.5, "descripcion": "Circuit training, including kettlebells, some aerobic movement with minimal rest, general, vigorous intensity", "estado": "verificado"},
+    {"tipo": "kettlebell_swing", "codigo": "02058", "MET": 9.8, "descripcion": "Kettle bell swings", "estado": "verificado"},
+    {"tipo": "fuerza", "codigo": "02054", "MET": 3.5, "descripcion": "Resistance (weight) training, multiple exercises, 8-15 reps at varied resistance", "estado": "verificado"},
+    {"tipo": "bici", "codigo": "01040", "MET": 10.0, "descripcion": "Bicycling, 14-15.9 mph, racing or leisure, fast, vigorous effort", "condicion": "22,5-25,6 km/h; 25 km/h = 15,5 mph", "estado": "verificado"},
+    {"tipo": "bici", "codigo": "01030", "MET": 8.0, "descripcion": "Bicycling, 12-13.9 mph, leisure, moderate effort", "condicion": "19,3-22,4 km/h", "estado": "verificado"},
+    {"tipo": "bici", "codigo": "01050", "MET": 12.0, "descripcion": "Bicycling, 16-19 mph, racing/not drafting", "condicion": "25,7-30,6 km/h", "estado": "verificado"},
+    {"tipo": "futbol", "codigo": "15610", "MET": 7.0, "descripcion": "Soccer, casual, general", "estado": "verificado"},
+    {"tipo": "futbol_competitivo", "codigo": "15605", "MET": 9.5, "descripcion": "Soccer, competitive", "estado": "verificado"},
+    {"tipo": "padel", "codigo": "15680", "MET": 6.0, "descripcion": "Tennis, doubles (Taylor Code 430)", "estado": "SUPUESTO S-MET1: el Compendio no tiene pádel; proxy a confirmar por Fede"},
+    {"tipo": "caminata", "codigo": "17190", "MET": 3.8, "descripcion": "Walking, 2.8 to 3.4 mph, level, moderate pace, firm surface", "condicion": "4,5-5,5 km/h", "estado": "verificado"},
+    {"tipo": "caminata_rapida", "codigo": "17200", "MET": 4.8, "descripcion": "Walking, 3.5 to 3.9 mph, level, brisk, firm surface", "condicion": "5,6-6,3 km/h", "estado": "verificado"},
+    {"tipo": "trabajo_sentado", "codigo": "11582", "MET": 1.3, "descripcion": "Sitting, computer work", "estado": "verificado"}
+  ]
+}

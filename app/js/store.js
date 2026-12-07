@@ -1,6 +1,7 @@
 // Estado de la app, persistencia en IndexedDB y fusión por registro (para sincronizar dos teléfonos).
 // Misma arquitectura que finanzas-hogar: cada registro lleva id, updatedAt (reloj híbrido), by y, si se borró, deleted.
 import { uid } from './util.js';
+import { intensidad } from './energia.js';
 
 export const COLLS = [
   'perfiles',     // id = 'fede' | 'april': sexo, nacimiento, altura_m, dieta, objetivo
@@ -10,7 +11,8 @@ export const COLLS = [
   'suplementos',  // por persona: nutrientes por dosis y si se toma todos los días
   'tomas',        // toma de suplemento de un día; id = '<suplemento>_<fecha>'
   'actividades',  // sesiones de ejercicio (manual o importadas de Garmin / Apple Salud)
-  'plan',         // plantilla semanal de ejercicio: día, actividad, autónoma o depende de otros, alternativa
+  'plan',         // plan semanal de ejercicio: día, hora, actividad, plantilla de fuerza, autónoma o depende de otros, alternativa
+  'plantillas',   // sesiones de fuerza (A/B/C): ejercicios con series, reps o segundos, kg, descanso y regla de progresión
   'mediciones',   // peso, % de grasa, cintura (manual o balanza)
   'habitos',      // agua, pasos, sueño, alcohol por persona y día; id = '<persona>_<fecha>'
   'metas',        // metas propias que suman puntos (nutriente en rango, sesiones por semana, hábitos)
@@ -195,6 +197,6 @@ export async function load() {
 /** Todas las colecciones sin lápidas, en la forma que espera calc.js. Se recalcula solo si hubo cambios. */
 let dbCache = null, dbRev = -1;
 export function db() {
-  if (dbRev !== rev || !dbCache) { dbCache = Object.fromEntries(COLLS.map((c) => [c, live(c)])); dbRev = rev; }
+  if (dbRev !== rev || !dbCache) { dbCache = Object.fromEntries(COLLS.map((c) => [c, live(c)])); dbCache.intensidad = intensidad; dbRev = rev; }
   return dbCache;
 }

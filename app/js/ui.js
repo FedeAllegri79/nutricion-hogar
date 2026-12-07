@@ -136,7 +136,7 @@ function fieldHtml(f, v) {
       return `<div class="field ${f.big ? 'big' : ''}">${f.big ? '' : lab}<div class="ctl">${curSel}<input data-k="${f.k}" inputmode="decimal" autocomplete="off" placeholder="${esc(f.placeholder || '0')}" value="${esc(showNum(val))}"></div></div>${hint ? `<div class="field col">${hint}</div>` : ''}${f.suggest ? f.suggest(v) : ''}`;
     }
     case 'num': return `<div class="field">${lab}<div class="ctl"><input data-k="${f.k}" inputmode="decimal" autocomplete="off" placeholder="${esc(f.placeholder || '')}" value="${esc(showNum(val))}">${f.unit ? `<span class="mut small">${esc(f.unit)}</span>` : ''}</div></div>${hint ? `<div class="field col">${hint}</div>` : ''}`;
-    case 'date': case 'month': return `<div class="field">${lab}<div class="ctl"><input type="${f.type}" data-k="${f.k}" value="${esc(val ?? '')}"></div></div>${hint ? `<div class="field col">${hint}</div>` : ''}`;
+    case 'date': case 'month': case 'time': return `<div class="field">${lab}<div class="ctl"><input type="${f.type}" data-k="${f.k}" value="${esc(val ?? '')}"></div></div>${hint ? `<div class="field col">${hint}</div>` : ''}`;
     default: return `<div class="field">${lab}<div class="ctl"><input data-k="${f.k}" autocomplete="off" placeholder="${esc(f.placeholder || '')}" value="${esc(val ?? '')}" ${f.list ? `list="${f.list}"` : ''}></div></div>${hint ? `<div class="field col">${hint}</div>` : ''}${f.suggest ? f.suggest(v) : ''}`;
   }
 }

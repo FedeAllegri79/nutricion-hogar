@@ -136,21 +136,85 @@ export function planSemana(persona, lunes, db) {
   for (const p of (db.plan || []).filter((x) => x.persona === persona || x.persona === 'ambos').sort((a, b) => a.dia - b.dia)) {
     const fecha = D.addDays(lunes, Number(p.dia) || 0);
     const match = (tipo) => hechas.find((a) => !usadas.has(a.id) && a.fecha === fecha && a.tipo === tipo);
+    const alt = alternativaDe(p, persona);
     let a = match(p.tipo), estado = a ? 'hecho' : null;
-    if (!a && p.alternativa) { a = match(p.alternativa); if (a) estado = 'alternativa'; }
+    if (!a && alt) { a = hechas.find((x) => !usadas.has(x.id) && x.fecha === fecha && cumpleAlternativa(alt, x.tipo)); if (a) estado = 'alternativa'; }
     // Una sesión hecha otro día de la misma semana también cuenta (se movió de día)
-    if (!a) { a = hechas.find((x) => !usadas.has(x.id) && (x.tipo === p.tipo || x.tipo === p.alternativa)); if (a) estado = 'movida'; }
+    if (!a) { a = hechas.find((x) => !usadas.has(x.id) && (x.tipo === p.tipo || cumpleAlternativa(alt, x.tipo))); if (a) estado = 'movida'; }
     if (a) usadas.add(a.id);
     out.push({ plan: p, fecha, estado: estado || 'pendiente', actividad: a || null });
   }
   return out;
 }
 
+/** Alternativa de una sesión del plan para una persona: un tipo, un texto ("caminata rápida 45 min") o {fede, april}. */
+export const alternativaDe = (p, persona) => (p.alternativa && typeof p.alternativa === 'object' ? p.alternativa[persona] || null : p.alternativa || null);
+const norm = (s) => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** ¿La actividad de tipo `tipo` cumple la alternativa `alt`? Acepta el tipo exacto o un texto que lo nombre. */
+export const cumpleAlternativa = (alt, tipo) => !!alt && !!tipo && (alt === tipo || norm(alt).split(/[^a-z]+/).includes(norm(tipo)));
+
+/* ---------- Progresión de fuerza (doble progresión) ----------
+   Regla del hilo de rutina (spec v0, SUPUESTO S-R2 hasta leer ACSM 2009):
+   mismo kg hasta completar todas las series en el tope del rango; entonces pasar a la pesa siguiente (6 → 8 → 10 kg)
+   y volver al piso del rango. Con la pesa más pesada: versión unilateral o tempo, +1 serie (máx. 5) o menos descanso. */
+/** "8-15", "8-12 c/lado", "20-45 s", "30-40 m" → { min, max, unidad: 'reps'|'s'|'m', lado } */
+export function rangoReps(txt) {
+  const s = String(txt ?? '');
+  const m = s.match(/(\d+)\s*(?:-|–|a)\s*(\d+)/) || s.match(/(\d+)/);
+  if (!m) return null;
+  const min = Number(m[1]), max = Number(m[2] ?? m[1]);
+  const unidad = /\bs\b|seg/.test(s.replace(/c\/lado/, '')) ? 's' : /\bm\b|metros/.test(s.replace(/c\/lado/, '')) ? 'm' : 'reps';
+  return { min, max, unidad, lado: /c\/lado|por lado/.test(s) };
+}
+export const kgDe = (ej, persona) => (ej.kg && typeof ej.kg === 'object' ? ej.kg[persona] ?? null : ej.kg ?? null);
+export function ultimaSerie(persona, ejercicio, db, antesDe = '9999-12-31') {
+  const xs = (db.actividades || []).filter((a) => a.persona === persona && a.fecha < antesDe && (a.series || []).some((s) => norm(s.ejercicio) === norm(ejercicio)))
+    .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+  if (!xs.length) return null;
+  return { fecha: xs[0].fecha, ...xs[0].series.find((s) => norm(s.ejercicio) === norm(ejercicio)) };
+}
+/** Próxima sesión sugerida para un ejercicio: { ejercicio, series, reps, kg, motivo, variante } */
+export function sugerencia(ej, persona, db, fecha, pesas = [6, 8, 10]) {
+  const r = rangoReps(ej.reps) || { min: Number(ej.reps) || null, max: Number(ej.reps) || null, unidad: 'reps' };
+  const base = { ejercicio: ej.ejercicio, series: Number(ej.series) || null, kg: kgDe(ej, persona), rango: r, descanso_s: ej.descanso_s, estado: ej.estado };
+  const ult = ultimaSerie(persona, ej.ejercicio, db, fecha);
+  if (!ult || ult.reps == null) return { ...base, reps: r.min, motivo: 'sin historial: empezá por el piso del rango' };
+  const kg = ult.kg ?? base.kg;
+  if (r.max != null && ult.reps >= r.max) {
+    if (kg == null) return { ...base, reps: r.max, motivo: `llegaste al tope (${r.max}${r.unidad === 'reps' ? '' : ' ' + r.unidad}): pasá a una variante más difícil` };
+    const sig = pesas.find((p) => p > kg);
+    if (sig != null) return { ...base, kg: sig, reps: r.min, motivo: `tope del rango con ${kg} kg: subí a ${sig} kg y volvé a ${r.min}` };
+    return { ...base, kg, reps: r.min, variante: 'unilateral o tempo 3-1-1', motivo: 'tope con la pesa más pesada: versión unilateral o tempo, o +1 serie (máx. 5)' };
+  }
+  const paso = r.unidad === 'reps' ? 1 : 5;
+  return { ...base, kg, reps: Math.min(r.max ?? Infinity, (Number(ult.reps) || 0) + paso), motivo: `última vez ${ult.reps}${r.unidad === 'reps' ? ' reps' : ' ' + r.unidad}${kg != null ? ` con ${kg} kg` : ''}: sumá ${paso}` };
+}
+/** Ejercicios de una plantilla para una persona (con los reemplazos de la persona) y su sugerencia. */
+export function sesionSugerida(plantilla, persona, db, fecha) {
+  const out = [];
+  for (const e of plantilla?.ejercicios || []) {
+    if ((e.excluir_para || []).includes(persona)) {
+      const rep = e[`reemplazo_${persona}`];
+      if (rep) { const kgm = String(rep).match(/\((\d+(?:[.,]\d+)?)\s*kg\)/); out.push(sugerencia({ ...e, ejercicio: rep.replace(/\s*\(.*?\)\s*$/, ''), kg: kgm ? Number(kgm[1].replace(',', '.')) : null, reemplazo: true }, persona, db, fecha)); }
+      continue;
+    }
+    out.push(sugerencia(e, persona, db, fecha));
+  }
+  return out;
+}
+const FUERZA = new Set(['kettlebell', 'fuerza']);
+export const esFuerza = (tipo) => FUERZA.has(tipo);
+
 /** Valor medido para una meta semanal. */
 function valorSemana(m, persona, lunes, db) {
   const dom = D.addDays(lunes, 6);
   if (m.tipo === 'sesiones') return sesiones(persona, lunes, dom, db).filter((a) => !m.actividad || a.tipo === m.actividad).length;
   if (m.tipo === 'actividad_min') return sesiones(persona, lunes, dom, db).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
+  if (m.tipo === 'aerobico_min') return sesiones(persona, lunes, dom, db).filter((a) => !esFuerza(a.tipo)).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
+  // Minutos equivalentes de actividad moderada: 1 min vigoroso = 2 min moderados (SUPUESTO S-R8, de OMS 2020 p. 32).
+  // La fuerza (kettlebell) no suma al aeróbico (SUPUESTO S-R9). db.intensidad(a) → 'moderada'|'vigorosa'|'ligera'|null.
+  if (m.tipo === 'aerobico_eq') return sesiones(persona, lunes, dom, db).filter((a) => !esFuerza(a.tipo)).reduce((acc, a) => { const i = db.intensidad?.(a); return acc + (Number(a.dur_min) || 0) * (i === 'vigorosa' ? 2 : i === 'moderada' ? 1 : 0); }, 0);
+  if (m.tipo === 'fuerza_dias') return new Set(sesiones(persona, lunes, dom, db).filter((a) => esFuerza(a.tipo)).map((a) => a.fecha)).size;
   if (m.tipo === 'plan') { const p = planSemana(persona, lunes, db); return p.length ? p.filter((x) => x.estado !== 'pendiente').length / p.length : null; }
   if (m.tipo === 'nutriente') return promedio(persona, lunes, dom, db).n[m.nutId] ?? null;
   return null;

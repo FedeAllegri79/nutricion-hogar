@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import * as C from '../app/js/calc.js';
 import { nutrientesFDC, nutrientesOFF, convertir } from '../app/js/alimentos.js';
+import * as E from '../app/js/energia.js';
+import { readFileSync } from 'node:fs';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
@@ -108,6 +110,67 @@ t('FDC: forma de búsqueda y de detalle', () => {
 t('OFF: unidades en g pasan a mg/µg y energía desde kJ', () => {
   const o = nutrientesOFF({ proteins_100g: 10, sodium_100g: 0.4, 'vitamin-b12_100g': 0.0000012, energy_100g: 418.4 });
   near(o.prot, 10); near(o.na, 400); near(o.b12, 1.2, 1e-9); near(o.energia, 100);
+});
+
+
+
+t('alternativa por persona', () => {
+  const pl = { id: 'p', persona: 'ambos', dia: 5, tipo: 'futbol', modo: 'depende', alternativa: { fede: 'bici', april: 'correr' } };
+  const db2 = { ...db, plan: [pl], actividades: [{ id: 'a', persona: 'fede', fecha: '2026-12-12', tipo: 'bici' }, { id: 'b', persona: 'april', fecha: '2026-12-12', tipo: 'bici' }] };
+  assert.equal(C.planSemana('fede', '2026-12-07', db2)[0].estado, 'alternativa');
+  assert.equal(C.planSemana('april', '2026-12-07', db2)[0].estado, 'pendiente');
+});
+
+t('rango de reps', () => {
+  assert.deepEqual(C.rangoReps('8-15'), { min: 8, max: 15, unidad: 'reps', lado: false });
+  assert.deepEqual(C.rangoReps('8-12 c/lado'), { min: 8, max: 12, unidad: 'reps', lado: true });
+  assert.equal(C.rangoReps('20-45 s').unidad, 's'); assert.equal(C.rangoReps('30-40 m c/lado').unidad, 'm');
+});
+
+t('doble progresión: sumar rep, subir pesa, variante con 10 kg', () => {
+  const ej = { ejercicio: 'Sentadilla goblet', series: 3, reps: '8-15', kg: { fede: 8, april: 6 } };
+  const act = (reps, kg) => ({ ...db, actividades: [{ id: 'x', persona: 'fede', fecha: '2026-12-01', series: [{ ejercicio: 'sentadilla goblet', series: 3, reps, kg }] }] });
+  const s0 = C.sugerencia(ej, 'fede', { ...db, actividades: [] }, '2026-12-07'); assert.equal(s0.kg, 8); assert.equal(s0.reps, 8);
+  const a = C.sugerencia(ej, 'fede', act(12, 8), '2026-12-07'); assert.equal(a.reps, 13); assert.equal(a.kg, 8);
+  const b = C.sugerencia(ej, 'fede', act(15, 8), '2026-12-07'); assert.equal(b.kg, 10); assert.equal(b.reps, 8);
+  const c = C.sugerencia(ej, 'fede', act(15, 10), '2026-12-07'); assert.ok(c.variante);
+});
+
+t('plantilla: exclusión con reemplazo', () => {
+  const pl = { ejercicios: [{ ejercicio: 'Swing', reps: '15-20', kg: { fede: null, april: 10 }, excluir_para: ['fede'], reemplazo_fede: 'Press de piso a una mano (10 kg)' }, { ejercicio: 'Dead bug', reps: '8-12 c/lado', kg: { fede: null, april: null } }] };
+  const f = C.sesionSugerida(pl, 'fede', { ...db, actividades: [] }, '2026-12-07');
+  assert.deepEqual(f.map((x) => [x.ejercicio, x.kg]), [['Press de piso a una mano', 10], ['Dead bug', null]]);
+  assert.equal(C.sesionSugerida(pl, 'april', { ...db, actividades: [] }, '2026-12-07')[0].ejercicio, 'Swing');
+});
+
+t('alternativa en texto y metas OMS', () => {
+  assert.ok(C.cumpleAlternativa('caminata rápida 45 min (SUPUESTO)', 'caminata'));
+  assert.ok(C.cumpleAlternativa('kettlebell C liviana / caminata (SUPUESTO)', 'kettlebell'));
+  assert.ok(!C.cumpleAlternativa('caminata rápida', 'bici'));
+  const db2 = { ...db, metas: [{ id: 'w1', persona: 'fede', periodo: 'semana', tipo: 'aerobico_min', min: 150 }, { id: 'w2', persona: 'fede', periodo: 'semana', tipo: 'fuerza_dias', min: 2 }],
+    actividades: [{ id: 'a', persona: 'fede', fecha: '2026-12-07', tipo: 'kettlebell', dur_min: 60 }, { id: 'b', persona: 'fede', fecha: '2026-12-09', tipo: 'kettlebell', dur_min: 60 }, { id: 'c', persona: 'fede', fecha: '2026-12-12', tipo: 'bici', dur_min: 75 }] };
+  const s = C.puntosSemana('fede', '2026-12-07', db2);
+  const v = Object.fromEntries(s.semanales.map((x) => [x.meta.tipo, x.valor]));
+  assert.equal(v.aerobico_min, 75); assert.equal(v.fuerza_dias, 2);
+});
+
+t('gasto por actividad con MET del Compendio', () => {
+  E.setMET(JSON.parse(readFileSync(new URL('../app/data/met_v0.json', import.meta.url))));
+  const k = E.gastoActividad({ tipo: 'kettlebell', dur_min: 60 }, null, { peso_kg: 100 });
+  near(k.kcal, 7.5 * 3.5 * 100 / 200 * 60); near(k.kcal_neta, 6.5 * 3.5 * 100 / 200 * 60);
+  const b = E.gastoActividad({ tipo: 'bici', dur_min: 48, distancia_km: 20 }, null, { peso_kg: 100 }); // 25 km/h → 10 MET
+  assert.equal(b.met, 10);
+  assert.equal(E.gastoActividad({ tipo: 'bici', dur_min: 48 }, null, { peso_kg: 100 }), null); // sin distancia no se elige fila
+  assert.equal(E.gastoActividad({ tipo: 'correr', dur_min: 30 }, null, { peso_kg: 100 }), null);
+  assert.equal(E.gastoActividad({ tipo: 'futbol', dur_min: 60 }, null, null), null); // sin peso no se calcula
+  assert.equal(E.gastoActividad({ tipo: 'futbol', dur_min: 60, kcal: 500, fuente: 'garmin' }, null, null).kcal, 500);
+});
+
+t('minutos equivalentes moderados (OMS) sin contar fuerza', () => {
+  const db2 = { ...db, intensidad: E.intensidad, metas: [{ id: 'w', persona: 'fede', periodo: 'semana', tipo: 'aerobico_eq', min: 150 }],
+    actividades: [{ id: 'a', persona: 'fede', fecha: '2026-12-07', tipo: 'kettlebell', dur_min: 60 }, { id: 'b', persona: 'fede', fecha: '2026-12-12', tipo: 'bici', dur_min: 48 }, { id: 'c', persona: 'fede', fecha: '2026-12-13', tipo: 'caminata', dur_min: 30 }, { id: 'd', persona: 'fede', fecha: '2026-12-13', tipo: 'correr', dur_min: 30 }] };
+  const s = C.puntosSemana('fede', '2026-12-07', db2);
+  assert.equal(s.semanales[0].valor, 48 * 2 + 30); // bici vigorosa ×2, caminata moderada ×1, correr sin MET = 0
 });
 
 console.log(`\n${n} pruebas OK`);

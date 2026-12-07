@@ -75,6 +75,20 @@ try {
   await pg.click('[data-tab="mas"]'); await pg.click('[data-go="cuerpo"]'); await pg.click('#fab'); await fill('peso_kg', '97,5'); await fill('grasa_pct', 28); await save();
   assert.ok((await main()).includes('97,5'), 'medición');
 
+  // Rutina propuesta v0: cargar, ver rutinas de fuerza y registrar una sesión desde el plan con cargas sugeridas
+  await pg.click('[data-tab="actividad"]'); await pg.click('[data-go="plan"]'); await pg.click('[data-rutina]'); await wait(600);
+  assert.ok((await main()).includes('Full body A'), 'rutina cargada');
+  await pg.click('[data-go="plantillas"]'); await wait(200);
+  const tpl = await main(); assert.ok(tpl.includes('Sentadilla goblet') && tpl.includes('Press de piso'), 'plantillas');
+  await pg.click('[data-tab="actividad"]'); await pg.click('[data-persona="fede"]'); await wait(200);
+  const btn = pg.locator('[data-reg-plan="rv0_0"]');
+  if (await btn.count()) {
+    await btn.click(); await wait(300);
+    const txt = await sheet().locator('[data-k="seriesTxt"]').inputValue();
+    assert.ok(/Sentadilla goblet 3×8×10/.test(txt) && !/Press de hombro/.test(txt) && /Press de piso a una mano 3×8×10/.test(txt), txt);
+    await save();
+  }
+
   // Recorrer todas las pantallas
   for (const v of ['hoy', 'comidas', 'actividad', 'competencia', 'mas']) { await pg.click(`[data-tab="${v}"]`); await wait(150); assert.ok(!(await main()).includes('Algo falló'), v); }
   for (const v of ['alimentos', 'recetas', 'cuerpo', 'metas', 'plan', 'suplementos', 'analisis', 'nutrientes', 'perfiles', 'ajustes']) {

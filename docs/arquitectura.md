@@ -1,6 +1,6 @@
 # Arquitectura
 
-Rev. 0 · 2026-12-07
+Rev. 1 · 2026-12-07 (rutina de fuerza, MET y metas OMS)
 
 ## 1. Base técnica (heredada de finanzas-hogar)
 
@@ -21,7 +21,8 @@ Rev. 0 · 2026-12-07
 | `nutrientes.js` | Catálogo de 39 nutrientes con unidad y mapeo a USDA y Open Food Facts |
 | `alimentos.js` | Clientes de USDA FDC y Open Food Facts; conversión de unidades |
 | `calc.js` | **Todos los cálculos** (puros, probados con Node): composición, recetas, totales, cumplimiento, puntos, rachas, plan semanal, desafíos, tendencia de peso |
-| `energia.js` | **Interfaz pendiente**: gasto en reposo, por actividad y objetivo de energía |
+| `energia.js` | Gasto por actividad con MET del Compendio 2024 (`data/met_v0.json`, hilo de ciencia) e intensidad OMS; gasto en reposo y objetivo **pendientes** |
+| `rutina.js` | Importa la rutina propuesta (`data/rutina_v0.json`, hilo de rutina) al plan, rutinas de fuerza y metas OMS |
 | `referencias.js` | **Interfaz pendiente**: ingestas de referencia desde `data/referencias.json` |
 | `forms.js` | Formularios y buscador de alimentos |
 | `views.js` | Pantallas |
@@ -40,7 +41,8 @@ Unidades: masa en g (alimentos) y kg (cuerpo), altura en m, energía en kcal con
 | `suplementos` | `persona`, `nombre`, `dosis` (unidades/día), `diario`, `desde`, `hasta`, `n` {nutriente: valor por unidad} |
 | `tomas` | id `<suplemento>_<fecha>`; `tomado` (excepción al "todos los días") |
 | `actividades` | `persona`, `fecha`, `tipo`, `dur_min`, `rpe` (CR-10), `distancia_km`, `fc_media`, `kcal`, `fuente` (manual/garmin/apple), `series` [{ejercicio, series, reps, kg}] |
-| `plan` | `persona` (fede/april/ambos), `dia` (0 = lunes), `tipo`, `dur_min`, `modo` (autonoma/depende), `alternativa` |
+| `plan` | `persona` (fede/april/ambos), `dia` (0 = lunes), `hora`, `tipo`, `plantilla`, `dur_min`, `distancia_km`, `modo` (autonoma/depende), `alternativa` (tipo, texto o {fede, april}), `clima`, `supuesto` |
+| `plantillas` | Rutinas de fuerza: `nombre`, `ejercicios` [{ejercicio, series, reps (rango: "8-15", "20-45 s", "30-40 m", "c/lado"), kg {fede, april}, descanso_s, regla_progresion, excluir_para, reemplazo_fede, reemplazo_april, estado}] |
 | `mediciones` | `persona`, `fecha`, `peso_kg`, `grasa_pct`, `cintura_cm`, `fuente` |
 | `habitos` | id `<persona>_<fecha>`; `agua_l`, `pasos`, `sueno_h`, `alcohol_u` |
 | `metas` | `persona`, `periodo` (dia/semana), `tipo`, `nutId`/`campo`/`actividad`, `min`, `max`, `peso`, `desde`, `hasta`, `pausada`, `nota` |
@@ -61,9 +63,15 @@ Decisión de diseño (no es un valor científico), para que sea justa con metas 
 - Racha: días seguidos con $\sum w c / \sum w \ge$ umbral (80 % por defecto, configurable).
 - Plan semanal: una sesión "depende de otros" (fútbol, pádel) se cumple también con su alternativa (bici); una sesión hecha otro día de la misma semana cuenta como "movida".
 
+### Actividad: energía, intensidad y progresión
+
+- Energía de una sesión: kcal del reloj si existen; si no, $E = \text{MET} \cdot 3{,}5 \cdot m / 200$ kcal/min con $m$ = último peso medido (neta para sumar al reposo: $(\text{MET}-1)$). MET del Compendio 2024 (Herrmann et al., J Sport Health Sci 13(1):6-12); la bici elige la fila por velocidad = distancia ÷ duración. Sin peso, sin distancia (bici) o sin MET para el tipo, no se estima.
+- Metas semanales OMS 2020 (p. 32): minutos equivalentes moderados ≥ 150 (1 min vigoroso, MET ≥ 6, = 2 moderados: SUPUESTO S-R8; la fuerza no suma: S-R9) y días de fuerza ≥ 2.
+- Doble progresión (S-R2): misma pesa hasta el tope del rango en todas las series; luego pesa siguiente (6 → 8 → 10 kg) y piso del rango; con 10 kg, variante unilateral o tempo. Al registrar desde el plan, la app propone series × reps × kg y aplica exclusiones y reemplazos por persona.
+
 ## 5. Pantallas
 
-Pestañas: **Hoy · Comidas · Actividad · Competencia · Más**. La barra superior cambia de día (o de semana en Actividad y Competencia). Cada pantalla tiene selector Fede / April: los dos ven todo.
+Pestañas: **Hoy · Comidas · Actividad · Competencia · Más**. Actividad → Plan semanal → Rutinas de fuerza. La barra superior cambia de día (o de semana en Actividad y Competencia). Cada pantalla tiene selector Fede / April: los dos ven todo.
 
 ## 6. Interfaces con el hilo de ciencia
 

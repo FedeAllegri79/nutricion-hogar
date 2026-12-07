@@ -5,10 +5,11 @@ import { D, esc } from './util.js';
 import { svg } from './ui.js';
 import { startAutoSync, onSyncStatus, syncStatus } from './sync.js';
 import { cargarReferencias } from './referencias.js';
+import { cargarMET } from './energia.js';
 import * as V from './views.js';
 import * as F from './forms.js';
 
-window.APP_VERSION = '0.1.0';
+window.APP_VERSION = '0.2.0';
 
 const VIEWS = {
   hoy: { t: 'Hoy', f: V.vHoy, dia: true, tab: 'hoy' },
@@ -22,6 +23,7 @@ const VIEWS = {
   cuerpo: { t: 'Cuerpo', f: V.vCuerpo, tab: 'mas' },
   metas: { t: 'Metas', f: V.vMetas, tab: 'mas' },
   plan: { t: 'Plan semanal', f: V.vPlan, tab: 'actividad' },
+  plantillas: { t: 'Rutinas de fuerza', f: V.vPlantillas, tab: 'actividad' },
   suplementos: { t: 'Suplementos', f: V.vSuplementos, tab: 'mas' },
   analisis: { t: 'Análisis', f: V.vAnalisis, tab: 'mas' },
   perfiles: { t: 'Perfiles', f: V.vPerfiles, tab: 'mas' },
@@ -34,6 +36,7 @@ function fab() {
   const v = ctx.view;
   if (v === 'actividad') return F.formActividad();
   if (v === 'plan') return F.formPlan();
+  if (v === 'plantillas') return F.formPlantilla();
   if (v === 'competencia') return F.formDesafio();
   if (v === 'alimentos') return F.formAlimento();
   if (v === 'recetas') return F.formReceta();
@@ -103,7 +106,7 @@ async function init() {
   window.applyTheme();
   shell();
   await load();
-  await cargarReferencias();
+  await Promise.all([cargarReferencias(), cargarMET()]);
   render();
   let t; onChange(() => { clearTimeout(t); t = setTimeout(render, 60); });
   startAutoSync();

@@ -168,7 +168,7 @@ export function formReceta(rec = { items: [] }) {
 export function formActividad(rec = {}) {
   openForm({
     title: rec.id ? 'Actividad' : 'Actividad nueva',
-    rec: { persona: ctx.persona, fecha: ctx.fecha, fuente: 'manual', tipo: 'kettlebell', ...rec },
+    rec: { persona: ctx.persona, fecha: ctx.fecha, fuente: 'manual', tipo: 'kettlebell', ...rec, seriesTxt: rec.seriesTxt ?? (rec.series || []).map((s) => (s.series ? `${s.ejercicio} ${s.series}×${s.reps}${s.kg != null ? '×' + String(s.kg).replace('.', ',') : ''}` : s.ejercicio)).join('\n') },
     groups: [
       { fields: [
         { k: 'tipo', label: 'Actividad', type: 'select', empty: false, opts: ACTIVIDADES },
@@ -183,10 +183,10 @@ export function formActividad(rec = {}) {
         { k: 'kcal', label: 'Energía (reloj)', type: 'num', unit: 'kcal', hint: 'Lo que informa Garmin o Apple. La app no estima energía hasta tener la memoria técnica.' },
         { k: 'fuente', label: 'Origen del dato', type: 'select', empty: false, opts: [{ v: 'manual', l: 'Cargado a mano' }, { v: 'garmin', l: 'Garmin' }, { v: 'apple', l: 'Apple Salud' }] },
       ] },
-      { title: 'Ejercicios (uno por línea: ejercicio series×reps×kg)', show: (v) => ['kettlebell', 'fuerza'].includes(v.tipo), fields: [{ k: 'seriesTxt', type: 'textarea', placeholder: 'swing 4×15×16\ngoblet squat 3×10×16\npress 3×8×12' }] },
+      { title: 'Ejercicios (uno por línea: ejercicio series×reps×kg; en planchas y paseos, reps = segundos o metros)', show: (v) => ['kettlebell', 'fuerza'].includes(v.tipo), fields: [{ k: 'seriesTxt', type: 'textarea', placeholder: 'swing 4×15×16\ngoblet squat 3×10×16\npress 3×8×12' }] },
       { fields: [{ k: 'nota', label: 'Nota' }] },
     ],
-    onSave: (v) => { v.series = parseSeries(v.seriesTxt); upsert('actividades', v); toast('Actividad guardada'); },
+    onSave: (v) => { v.series = parseSeries(v.seriesTxt); delete v.seriesTxt; upsert('actividades', v); toast('Actividad guardada'); },
     onDelete: (r) => remove('actividades', r.id),
   });
 }
@@ -199,25 +199,90 @@ export function parseSeries(txt = '') {
 }
 
 export function formPlan(rec = {}) {
+  const alt = rec.alternativa && typeof rec.alternativa === 'object' ? rec.alternativa : { fede: rec.alternativa || '', april: rec.alternativa || '' };
   openForm({
     title: rec.id ? 'Sesión del plan' : 'Sesión al plan semanal',
-    rec: { persona: ctx.persona, dia: String(D.dow(ctx.fecha)), modo: 'autonoma', tipo: 'kettlebell', ...rec, dia: String(rec.dia ?? D.dow(ctx.fecha)) },
+    rec: { persona: ctx.persona, modo: 'autonoma', tipo: 'kettlebell', ...rec, dia: String(rec.dia ?? D.dow(ctx.fecha)), altFede: alt.fede || '', altApril: alt.april || '' },
     groups: [
       { fields: [
         { k: 'tipo', label: 'Actividad', type: 'select', empty: false, opts: ACTIVIDADES },
+        { k: 'plantilla', label: 'Rutina de fuerza', type: 'select', empty: 'ninguna', opts: () => live('plantillas').map((p) => ({ v: p.id, l: p.nombre })), show: (v) => ['kettlebell', 'fuerza'].includes(v.tipo) },
         { k: 'persona', label: 'Quién', type: 'seg', opts: [...personasOpts, { v: 'ambos', l: 'Los dos' }] },
         { k: 'dia', type: 'seg', opts: D.DIAS.map((l, i) => ({ v: String(i), l })) },
+        { k: 'hora', label: 'Hora', type: 'time' },
         { k: 'dur_min', label: 'Duración', type: 'num', unit: 'min' },
+        { k: 'distancia_km', label: 'Distancia', type: 'num', unit: 'km', show: (v) => ['bici', 'caminata', 'correr'].includes(v.tipo) },
+        { k: 'clima', label: 'Si llueve', show: (v) => ['bici', 'caminata', 'correr'].includes(v.tipo) },
       ] },
-      { note: 'Autónoma: depende solo de ustedes (bici, kettlebell). Depende de otros: si no se arma (fútbol, pádel), se hace la alternativa y cuenta igual.',
+      { note: 'Autónoma: depende solo de ustedes. Depende de otros (fútbol, pádel): si no se arma, se hace la alternativa y cuenta igual.',
         fields: [
           { k: 'modo', type: 'seg', opts: [{ v: 'autonoma', l: 'Autónoma' }, { v: 'depende', l: 'Depende de otros' }] },
-          { k: 'alternativa', label: 'Si no se da', type: 'select', opts: ACTIVIDADES, empty: 'sin alternativa', show: (v) => v.modo === 'depende' },
+          { k: 'altFede', label: `Alternativa ${P('fede')}`, list: 'acts', show: (v) => v.modo === 'depende' && v.persona !== 'april', hint: 'Una actividad (bici, caminata…) o un texto que la nombre.' },
+          { k: 'altApril', label: `Alternativa ${P('april')}`, list: 'acts', show: (v) => v.modo === 'depende' && v.persona !== 'fede' },
         ] },
+      { fields: [{ k: 'supuesto', label: 'Marcado SUPUESTO', type: 'switch' }, { k: 'nota', label: 'Nota' }] },
     ],
-    onSave: (v) => { v.dia = Number(v.dia); upsert('plan', v); toast('Plan actualizado'); },
+    afterRender: (w) => { if (!w.querySelector('#acts')) w.insertAdjacentHTML('beforeend', `<datalist id="acts">${ACTIVIDADES.map((a) => `<option value="${a.v}">`).join('')}</datalist>`); },
+    onSave: (v) => {
+      v.dia = Number(v.dia);
+      v.alternativa = v.modo === 'depende' ? { ...(v.persona !== 'april' && v.altFede ? { fede: v.altFede } : {}), ...(v.persona !== 'fede' && v.altApril ? { april: v.altApril } : {}) } : null;
+      if (v.alternativa && !Object.keys(v.alternativa).length) v.alternativa = null;
+      delete v.altFede; delete v.altApril;
+      upsert('plan', v); toast('Plan actualizado');
+    },
     onDelete: (r) => remove('plan', r.id),
   });
+}
+
+/** Un ejercicio de una rutina de fuerza (plantilla). */
+export function formEjercicio(plantilla, i) {
+  const e = i == null ? { series: 3, reps: '8-12', descanso_s: 90, kg: {}, excluir_para: [], estado: 'SUPUESTO' } : plantilla.ejercicios[i];
+  openForm({
+    title: i == null ? 'Ejercicio nuevo' : e.ejercicio,
+    rec: { ...e, id: i == null ? undefined : `ej${i}`, kgFede: e.kg?.fede ?? '', kgApril: e.kg?.april ?? '', exFede: (e.excluir_para || []).includes('fede'), exApril: (e.excluir_para || []).includes('april'), sup: e.estado === 'SUPUESTO' },
+    groups: [
+      { fields: [
+        { k: 'ejercicio', label: 'Ejercicio', required: true },
+        { k: 'series', label: 'Series', type: 'num' },
+        { k: 'reps', label: 'Rango', placeholder: '8-15 · 8-12 c/lado · 20-45 s · 30-40 m' },
+        { k: 'descanso_s', label: 'Descanso', type: 'num', unit: 's' },
+        { k: 'kgFede', label: `Pesa ${P('fede')}`, type: 'num', unit: 'kg' },
+        { k: 'kgApril', label: `Pesa ${P('april')}`, type: 'num', unit: 'kg' },
+      ] },
+      { fields: [
+        { k: 'exFede', label: `No lo hace ${P('fede')}`, type: 'switch' },
+        { k: 'reemplazo_fede', label: 'Reemplazo', show: (v) => v.exFede, placeholder: 'Ej.: Press de piso a una mano (10 kg)' },
+        { k: 'exApril', label: `No lo hace ${P('april')}`, type: 'switch' },
+        { k: 'reemplazo_april', label: 'Reemplazo', show: (v) => v.exApril },
+        { k: 'sup', label: 'SUPUESTO (a verificar)', type: 'switch' },
+      ] },
+    ],
+    onSave: (v) => {
+      const ej = { ejercicio: v.ejercicio, series: v.series, reps: v.reps, descanso_s: v.descanso_s, regla_progresion: e.regla_progresion || 'doble',
+        kg: { fede: v.kgFede === '' ? null : v.kgFede, april: v.kgApril === '' ? null : v.kgApril },
+        excluir_para: [v.exFede && 'fede', v.exApril && 'april'].filter(Boolean), reemplazo_fede: v.exFede ? v.reemplazo_fede || null : null, reemplazo_april: v.exApril ? v.reemplazo_april || null : null,
+        estado: v.sup ? 'SUPUESTO' : 'verificado' };
+      const ejercicios = [...plantilla.ejercicios];
+      if (i == null) ejercicios.push(ej); else ejercicios[i] = ej;
+      upsert('plantillas', { ...plantilla, ejercicios }); toast('Guardado');
+    },
+    onDelete: i == null ? null : () => upsert('plantillas', { ...plantilla, ejercicios: plantilla.ejercicios.filter((_, j) => j !== i) }),
+    deleteLabel: 'Quitar de la rutina',
+  });
+}
+export function formPlantilla(rec = { ejercicios: [] }) {
+  openForm({
+    title: rec.id ? 'Rutina' : 'Rutina nueva', rec,
+    groups: [{ fields: [{ k: 'nombre', label: 'Nombre', required: true, placeholder: 'Full body A' }] }],
+    onSave: (v) => { upsert('plantillas', { ejercicios: [], ...v }); toast('Rutina guardada'); },
+    onDelete: (r) => remove('plantillas', r.id),
+  });
+}
+
+/** Registrar una sesión del plan: si tiene rutina de fuerza, propone series × reps × kg según la doble progresión. */
+export function registrarDesdePlan(p, fecha, persona, sugeridas) {
+  const seriesTxt = (sugeridas || []).map((s) => `${s.ejercicio} ${s.series || 1}×${s.reps ?? ''}${s.kg != null ? `×${String(s.kg).replace('.', ',')}` : ''}`).join('\n');
+  formActividad({ persona, fecha, tipo: p.tipo, dur_min: p.dur_min, distancia_km: p.distancia_km, plan: p.id, plantilla: p.plantilla, seriesTxt });
 }
 
 /* ---------- Cuerpo y hábitos ---------- */
@@ -259,7 +324,7 @@ export function formHabitos(persona, fecha) {
 /* ---------- Metas y desafíos ---------- */
 const TIPOS_META = {
   dia: [{ v: 'nutriente', l: 'Nutriente en rango' }, { v: 'habito', l: 'Hábito (agua, pasos, sueño, alcohol)' }, { v: 'registro', l: 'Registrar comidas' }, { v: 'actividad_min', l: 'Minutos de actividad' }],
-  semana: [{ v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
+  semana: [{ v: 'aerobico_eq', l: 'Minutos equivalentes moderados (OMS)' }, { v: 'fuerza_dias', l: 'Días de fuerza' }, { v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
 };
 const HABITOS = [{ v: 'agua_l', l: 'Agua (L)' }, { v: 'pasos', l: 'Pasos' }, { v: 'sueno_h', l: 'Sueño (h)' }, { v: 'alcohol_u', l: 'Alcohol (tragos)' }];
 export function formMeta(rec = {}) {

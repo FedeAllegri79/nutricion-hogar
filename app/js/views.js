@@ -8,6 +8,7 @@ import * as C from './calc.js';
 import * as F from './forms.js';
 import { FUENTES } from './alimentos.js';
 import * as E from './energia.js';
+import { cargarRutinaV0 } from './rutina.js';
 import * as R from './referencias.js';
 import { syncCfg, syncStatus, syncNow, link, unlink } from './sync.js';
 
@@ -90,11 +91,13 @@ export function metaLabel(m) {
   const lim = [m.min !== '' && m.min != null ? `≥ ${fmt.n(m.min, 1)}` : '', m.max !== '' && m.max != null ? `≤ ${fmt.n(m.max, 1)}` : ''].filter(Boolean).join(' y ');
   const u = m.tipo === 'nutriente' ? NUT[m.nutId]?.u : m.tipo === 'actividad_min' ? 'min' : m.tipo === 'plan' ? '' : '';
   const t = m.tipo === 'nutriente' ? NUT[m.nutId]?.n : m.tipo === 'habito' ? { agua_l: 'Agua (L)', pasos: 'Pasos', sueno_h: 'Sueño (h)', alcohol_u: 'Alcohol (tragos)' }[m.campo]
-    : m.tipo === 'registro' ? 'Comidas registradas' : m.tipo === 'actividad_min' ? 'Minutos de actividad' : m.tipo === 'sesiones' ? `Sesiones${m.actividad ? ' de ' + F.actLabel(m.actividad) : ''}` : m.tipo === 'plan' ? 'Plan semanal cumplido' : m.tipo;
+    : m.tipo === 'registro' ? 'Comidas registradas' : m.tipo === 'actividad_min' ? 'Minutos de actividad' : m.tipo === 'sesiones' ? `Sesiones${m.actividad ? ' de ' + F.actLabel(m.actividad) : ''}` : m.tipo === 'plan' ? 'Plan semanal cumplido' : m.tipo === 'aerobico_eq' ? 'Min. equivalentes moderados' : m.tipo === 'fuerza_dias' ? 'Días de fuerza' : m.tipo;
   return `${t} ${lim} ${u || ''}`.trim();
 }
 const estadoBadge = (s) => `<span class="badge ${s === 'pendiente' ? '' : 'ok'}">${{ hecho: 'hecho', alternativa: 'alternativa', movida: 'otro día', pendiente: 'pendiente' }[s]}</span>`;
-const actLi = (a) => `<li class="li" data-act-id="${a.id}"><div class="ic" style="background:var(--c-actividad)">${svg('actividad')}</div><div class="grow"><div class="t">${esc(F.actLabel(a.tipo))}</div><div class="d">${[D.fmt(a.fecha), a.dur_min ? `${n0(a.dur_min)} min` : '', a.distancia_km ? `${n1(a.distancia_km)} km` : '', a.rpe ? `RPE ${a.rpe}` : '', a.series?.length ? `${a.series.length} ejercicios` : ''].filter(Boolean).join(' · ')}</div></div><div class="amt small">${a.kcal ? `${n0(a.kcal)} kcal` : ''}<div class="d">${esc(a.fuente && a.fuente !== 'manual' ? a.fuente : '')}</div></div></li>`;
+const kcalAct = (a) => { const g = E.gastoActividad(a, perfil(a.persona), ultimaMedicion(a.persona)); return g ? `${n0(g.kcal)} kcal<div class="d">${g.estado === 'medido' ? esc(a.fuente !== 'manual' ? a.fuente : '') : 'estimado (MET)'}</div>` : ''; };
+const supBadge = (x) => (x ? ' <span class="badge w">SUPUESTO</span>' : '');
+const actLi = (a) => `<li class="li" data-act-id="${a.id}"><div class="ic" style="background:var(--c-actividad)">${svg('actividad')}</div><div class="grow"><div class="t">${esc(F.actLabel(a.tipo))}</div><div class="d">${[D.fmt(a.fecha), a.dur_min ? `${n0(a.dur_min)} min` : '', a.distancia_km ? `${n1(a.distancia_km)} km` : '', a.rpe ? `RPE ${a.rpe}` : '', a.series?.length ? `${a.series.length} ejercicios` : ''].filter(Boolean).join(' · ')}</div></div><div class="amt small">${kcalAct(a)}</div></li>`;
 
 /* ================= COMIDAS ================= */
 export function vComidas(el) {
@@ -163,19 +166,50 @@ export function vActividad(el) {
     <div class="kpis"><div class="kpi"><div class="l">Sesiones</div><div class="v num">${acts.length}</div><div class="s">${D.fmt(lunes)} al ${D.fmt(dom)}</div></div>
       <div class="kpi"><div class="l">Minutos</div><div class="v num">${n0(min)}</div><div class="s">${plan.length ? `plan ${hechas}/${plan.length}` : 'sin plan'}</div></div></div>
     <div class="card"><h3><span class="sect-dot" style="background:var(--c-plan)"></span>Plan de la semana<span class="sp"></span><a data-go="plan">Editar ›</a></h3>
-      ${plan.length ? D.DIAS.map((dl, i) => { const items = plan.filter((x) => x.plan.dia === i); return items.length ? `<div class="plan-day"><div class="small"><b>${dl} ${D.fmt(D.addDays(lunes, i)).slice(0, 5)}</b></div>${items.map((x) => `<div class="row small" style="padding:2px 0"><span class="grow">${esc(F.actLabel(x.plan.tipo))}${x.plan.dur_min ? ` · ${n0(x.plan.dur_min)} min` : ''}${x.plan.persona === 'ambos' ? ' · <span class="mut">los dos</span>' : ''}${x.plan.modo === 'depende' ? ` <span class="tiny mut">depende de otros${x.plan.alternativa ? ` · si no: ${esc(F.actLabel(x.plan.alternativa))}` : ''}</span>` : ''}</span>${estadoBadge(x.estado)}</div>`).join('')}</div>` : ''; }).join('') : '<div class="note">Todavía no hay plan. Armalo con lo que depende solo de ustedes (kettlebell, bici) y sumá lo que depende de otros (fútbol, pádel) con una alternativa.</div>'}
+      ${plan.length ? D.DIAS.map((dl, i) => { const items = plan.filter((x) => x.plan.dia === i); return items.length ? `<div class="plan-day"><div class="small"><b>${dl} ${D.fmt(D.addDays(lunes, i)).slice(0, 5)}</b></div>${items.map((x) => { const alt = C.alternativaDe(x.plan, p); const pl = x.plan.plantilla ? byId('plantillas', x.plan.plantilla) : null; return `<div class="row small" style="padding:3px 0"><span class="grow">${x.plan.hora ? `<b>${esc(x.plan.hora)}</b> ` : ''}${esc(F.actLabel(x.plan.tipo))}${pl ? ` · ${esc(pl.nombre)}` : ''}${x.plan.dur_min ? ` · ${n0(x.plan.dur_min)} min` : ''}${x.plan.persona === 'ambos' ? ' · <span class="mut">los dos</span>' : ''}${x.plan.modo === 'depende' ? ` <span class="tiny mut">depende de otros${alt ? ` · si no: ${esc(F.actLabel(alt))}` : ''}</span>` : ''}${x.plan.clima ? ` <span class="tiny mut">· ${esc(x.plan.clima)}</span>` : ''}${supBadge(x.plan.supuesto)}</span>${x.estado === 'pendiente' ? `<button class="linkbtn" data-reg-plan="${x.plan.id}" data-fecha="${x.fecha}">Registrar</button>` : estadoBadge(x.estado)}</div>`; }).join('')}</div>` : ''; }).join('') : '<div class="note">Todavía no hay plan. Armalo con lo que depende solo de ustedes (kettlebell, bici) y sumá lo que depende de otros (fútbol, pádel) con una alternativa.</div>'}
     </div>
     <div class="card"><h3>Registradas</h3>${acts.length ? `<ul class="list">${acts.map(actLi).join('')}</ul>` : '<div class="empty small">Sin actividades esta semana</div>'}</div>
-    <div class="note">Garmin y Apple Salud: por ahora se cargan a mano (copiando duración y kcal del reloj). La importación automática está en la fase 2.</div>`;
+    <div class="note">Garmin y Apple Salud: por ahora se cargan a mano (copiando duración y kcal del reloj). La importación automática está en la fase 3.</div>`;
   bindPersona(el);
-  el.onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) return ctx.go(g.dataset.go); const a = e.target.closest('[data-act-id]'); if (a) F.formActividad(byId('actividades', a.dataset.actId)); };
+  el.onclick = (e) => {
+    const g = e.target.closest('[data-go]'); if (g) return ctx.go(g.dataset.go);
+    const rp = e.target.closest('[data-reg-plan]');
+    if (rp) { const pl = byId('plan', rp.dataset.regPlan); const t = pl.plantilla ? byId('plantillas', pl.plantilla) : null; return F.registrarDesdePlan(pl, rp.dataset.fecha, p, t ? C.sesionSugerida(t, p, db(), rp.dataset.fecha) : null); }
+    const a = e.target.closest('[data-act-id]'); if (a) F.formActividad(byId('actividades', a.dataset.actId));
+  };
 }
 export function vPlan(el) {
-  const items = live('plan').sort((a, b) => a.dia - b.dia);
-  el.innerHTML = `${back()}<div class="card"><h3>Plan semanal</h3>${items.length ? `<ul class="list">${items.map((x) => `<li class="li" data-id="${x.id}"><div class="ic" style="background:var(--c-plan)">${D.DIAS[x.dia]}</div><div class="grow"><div class="t">${esc(F.actLabel(x.tipo))}${x.dur_min ? ` · ${n0(x.dur_min)} min` : ''}</div><div class="d">${esc(P(x.persona))} · ${x.modo === 'depende' ? `depende de otros${x.alternativa ? ` · alternativa: ${esc(F.actLabel(x.alternativa))}` : ''}` : 'autónoma'}</div></div></li>`).join('')}</ul>` : '<div class="empty small">Tocá + para agregar sesiones</div>'}</div>
-    <div class="note">El plan se repite todas las semanas. Una sesión hecha otro día de la misma semana cuenta como cumplida.</div>`;
+  const items = live('plan').sort((a, b) => a.dia - b.dia || String(a.hora || '').localeCompare(String(b.hora || '')));
+  const altTxt = (x) => { const al = x.alternativa; if (!al) return ''; if (typeof al === 'string') return ` · alternativa: ${esc(F.actLabel(al))}`; return ' · alternativa: ' + Object.entries(al).map(([k, t]) => `${esc(P(k))} ${esc(F.actLabel(t))}`).join(', '); };
+  el.innerHTML = `${back()}
+    <div class="row" style="gap:8px"><button class="btn sm ghost" data-go="plantillas">Rutinas de fuerza</button><button class="btn sm ghost" data-rutina>${items.length ? 'Reemplazar por la propuesta v0' : 'Cargar rutina propuesta v0'}</button></div>
+    <div class="card"><h3>Plan semanal</h3>${items.length ? `<ul class="list">${items.map((x) => `<li class="li" data-id="${x.id}"><div class="ic" style="background:var(--c-plan)">${D.DIAS[x.dia]}</div><div class="grow"><div class="t">${x.hora ? esc(x.hora) + ' · ' : ''}${esc(F.actLabel(x.tipo))}${x.plantilla ? ` · ${esc(byId('plantillas', x.plantilla)?.nombre || '')}` : ''}${x.dur_min ? ` · ${n0(x.dur_min)} min` : ''}${supBadge(x.supuesto)}</div><div class="d">${esc(P(x.persona))} · ${x.modo === 'depende' ? `depende de otros${altTxt(x)}` : 'autónoma'}${x.clima ? ' · ' + esc(x.clima) : ''}</div></div></li>`).join('')}</ul>` : '<div class="empty small">Tocá + para agregar sesiones o cargá la rutina propuesta</div>'}</div>
+    <div class="note">El plan se repite todas las semanas. Una sesión hecha otro día de la misma semana cuenta como cumplida. La propuesta v0 viene del hilo de rutina y trae supuestos (S-R1 a S-R9) que se marcan y se pueden editar.</div>`;
   bindBack(el);
-  el.onclick = (e) => { const li = e.target.closest('[data-id]'); if (li) F.formPlan(byId('plan', li.dataset.id)); };
+  el.onclick = async (e) => {
+    const g = e.target.closest('[data-go]'); if (g) return ctx.go(g.dataset.go);
+    if (e.target.closest('[data-rutina]')) {
+      if (items.length && !confirm('¿Reemplazar el plan actual por la rutina propuesta? Las actividades registradas no se tocan.')) return;
+      try { const r = await cargarRutinaV0(); toast(`Rutina cargada: ${r.plan} sesiones, ${r.plantillas} rutinas de fuerza`); } catch (err) { toast(err.message, 4000); }
+      return;
+    }
+    const li = e.target.closest('[data-id]'); if (li) F.formPlan(byId('plan', li.dataset.id));
+  };
+}
+export function vPlantillas(el) {
+  const ps = live('plantillas').sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const kg = (e, p) => { if ((e.excluir_para || []).includes(p)) return `<span class="mut">${esc(e['reemplazo_' + p] || 'no')}</span>`; const k = C.kgDe(e, p); return k == null ? '—' : `${fmt.n(k, 1)}`; };
+  el.innerHTML = `${back()}${ps.length ? ps.map((p) => `<div class="card"><h3>${esc(p.nombre)}<span class="sp"></span><a data-edit="${p.id}">Renombrar</a></h3>
+    <table class="tbl"><tr><th>Ejercicio</th><th class="r">Series × rango</th><th class="r">${esc(P('fede'))} kg</th><th class="r">${esc(P('april'))} kg</th></tr>
+    ${p.ejercicios.map((e, i) => `<tr data-pl="${p.id}" data-i="${i}"><td>${esc(e.ejercicio)}${e.estado === 'SUPUESTO' ? ' <span class="badge w">S</span>' : ''}<div class="tiny mut">descanso ${n0(e.descanso_s || 0)} s</div></td><td class="r">${e.series}×${esc(e.reps)}</td><td class="r">${kg(e, 'fede')}</td><td class="r">${kg(e, 'april')}</td></tr>`).join('')}</table>
+    <button class="linkbtn" data-add="${p.id}" style="margin-top:8px">+ Ejercicio</button></div>`).join('') : '<div class="empty small">Sin rutinas. Cargá la propuesta desde Plan semanal o tocá +.</div>'}
+    <div class="callout"><b>Doble progresión.</b> Misma pesa hasta completar todas las series en el tope del rango con técnica limpia; entonces pesa siguiente (6 → 8 → 10 kg) y volver al piso del rango. Con 10 kg: versión unilateral o tempo 3-1-1, +1 serie (máx. 5) o menos descanso. Al registrar una sesión desde el plan, la app propone las cargas. <span class="badge w">SUPUESTO S-R2</span></div>`;
+  bindBack(el);
+  el.onclick = (e) => {
+    const r = e.target.closest('[data-pl]'); if (r) return F.formEjercicio(byId('plantillas', r.dataset.pl), Number(r.dataset.i));
+    const a = e.target.closest('[data-add]'); if (a) return F.formEjercicio(byId('plantillas', a.dataset.add), null);
+    const ed = e.target.closest('[data-edit]'); if (ed) F.formPlantilla(byId('plantillas', ed.dataset.edit));
+  };
 }
 
 /* ================= COMPETENCIA ================= */
