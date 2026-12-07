@@ -255,4 +255,26 @@ t('base argentina: búsqueda en español con sinónimos y sin tildes', () => {
   assert.equal(x.fuente, 'argenfoods'); assert.equal(x.fuenteId, 'af:233'); assert.equal(x.n.fe, 2.73); assert.ok(x.heredaDe);
 });
 
+t('rutina v1: bici o correr, movilidad, opcional y descanso', () => {
+  const plan = [
+    { id: 'p1', persona: 'april', dia: 3, tipo: 'bici_o_correr', dur_min: 40, opcional: true },
+    { id: 'p2', persona: 'april', dia: 5, tipo: 'futbol', modo: 'depende', alternativa: { april: 'descanso' } },
+    { id: 'p3', persona: 'ambos', dia: 0, tipo: 'kettlebell', extra: 'pl_M' },
+  ];
+  const acts = [{ id: 'a1', persona: 'april', fecha: '2026-12-10', tipo: 'correr', dur_min: 40 }, { id: 'a2', persona: 'april', fecha: '2026-12-07', tipo: 'kettlebell', dur_min: 60, movilidad: true },
+    { id: 'a3', persona: 'april', fecha: '2026-12-08', tipo: 'movilidad', dur_min: 12 }];
+  const dbr = { ...db, plan, actividades: acts, intensidad: E.intensidad, metas: [
+    { id: 'w1', persona: 'april', periodo: 'semana', tipo: 'plan', min: 0.8 },
+    { id: 'w2', persona: 'april', periodo: 'semana', tipo: 'movilidad_dias', min: 2 },
+    { id: 'w3', persona: 'april', periodo: 'semana', tipo: 'aerobico_min', min: 150 }] };
+  const ps = C.planSemana('april', '2026-12-07', dbr);
+  assert.equal(ps.find((x) => x.plan.id === 'p1').estado, 'hecho'); // correr cumple bici_o_correr
+  const s = C.puntosSemana('april', '2026-12-07', dbr).semanales;
+  near(s[0].valor, 1); // fútbol pendiente con alternativa "descanso" no resta
+  assert.equal(s[1].valor, 2); // kettlebell con movilidad + sesión de movilidad
+  assert.equal(s[2].valor, 40); // movilidad y kettlebell no suman aeróbico
+  const sinCorrer = { ...dbr, actividades: acts.filter((a) => a.id !== 'a1') };
+  near(C.puntosSemana('april', '2026-12-07', sinCorrer).semanales[0].valor, 1); // opcional pendiente no resta
+});
+
 console.log(`\n${n} pruebas OK`);

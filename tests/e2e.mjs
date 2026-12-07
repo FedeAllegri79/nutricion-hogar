@@ -110,11 +110,11 @@ try {
   await pg.click('[data-go="plantillas"]'); await wait(200);
   const tpl = await main(); assert.ok(tpl.includes('Sentadilla goblet') && tpl.includes('Press de piso'), 'plantillas');
   await pg.click('[data-tab="actividad"]'); await pg.click('[data-persona="fede"]'); await wait(200);
-  const btn = pg.locator('[data-reg-plan="rv0_0"]');
+  const btn = pg.locator('[data-reg-plan="rv1_0"]');
   if (await btn.count()) {
     await btn.click(); await wait(300);
     const txt = await sheet().locator('[data-k="seriesTxt"]').inputValue();
-    assert.ok(/Sentadilla goblet 3×8×10/.test(txt) && !/Press de hombro/.test(txt) && /Press de piso a una mano 3×8×10/.test(txt), txt);
+    assert.ok(/Sentadilla goblet 3×8×10/.test(txt) && !/Press de hombro/.test(txt) && /Press de piso a una mano[^\n]* 3×8×10/.test(txt), txt);
     await save();
   }
 

@@ -15,9 +15,10 @@ export const COMIDAS = [
 export const ACTIVIDADES = [
   { v: 'kettlebell', l: 'Kettlebell (full body)' }, { v: 'fuerza', l: 'Musculación (gimnasio)' }, { v: 'bici', l: 'Bici' },
   { v: 'padel', l: 'Pádel' }, { v: 'futbol', l: 'Fútbol' }, { v: 'caminata', l: 'Caminata' }, { v: 'correr', l: 'Correr' },
-  { v: 'otro', l: 'Otro' },
+  { v: 'movilidad', l: 'Movilidad / estiramientos' }, { v: 'otro', l: 'Otro' },
 ];
-export const actLabel = (v) => ACTIVIDADES.find((a) => a.v === v)?.l || v || '—';
+const PLAN_TIPOS = [...ACTIVIDADES.slice(0, -1), { v: 'bici_o_correr', l: 'Bici o correr' }, ACTIVIDADES[ACTIVIDADES.length - 1]];
+export const actLabel = (v) => PLAN_TIPOS.find((a) => a.v === v)?.l || v || '—';
 export const comidaLabel = (v) => COMIDAS.find((c) => c.v === v)?.l || v;
 const personasOpts = [{ v: 'fede', l: P('fede') }, { v: 'april', l: P('april') }];
 const nutOpts = () => Object.entries(GRUPOS).map(([g, l]) => ({ group: l, items: NUTRIENTES.filter((n) => n.g === g).map((n) => ({ v: n.id, l: `${n.n} (${n.u})` })) }));
@@ -197,6 +198,7 @@ export function formActividad(rec = {}) {
         { k: 'fecha', label: 'Fecha', type: 'date' },
         { k: 'dur_min', label: 'Duración', type: 'num', unit: 'min', required: true },
         { k: 'rpe', label: 'Esfuerzo percibido', type: 'num', unit: '1–10', hint: 'Escala de Borg CR-10: 1 muy suave, 10 máximo.' },
+        { k: 'movilidad', label: 'También hice la movilidad (rutina M)', type: 'switch', show: (v) => v.tipo !== 'movilidad' },
       ] },
       { fields: [
         { k: 'distancia_km', label: 'Distancia', type: 'num', unit: 'km', show: (v) => ['bici', 'caminata', 'correr'].includes(v.tipo) },
@@ -226,7 +228,7 @@ export function formPlan(rec = {}) {
     rec: { persona: ctx.persona, modo: 'autonoma', tipo: 'kettlebell', ...rec, dia: String(rec.dia ?? D.dow(ctx.fecha)), altFede: alt.fede || '', altApril: alt.april || '' },
     groups: [
       { fields: [
-        { k: 'tipo', label: 'Actividad', type: 'select', empty: false, opts: ACTIVIDADES },
+        { k: 'tipo', label: 'Actividad', type: 'select', empty: false, opts: PLAN_TIPOS },
         { k: 'plantilla', label: 'Rutina de fuerza', type: 'select', empty: 'ninguna', opts: () => live('plantillas').map((p) => ({ v: p.id, l: p.nombre })), show: (v) => ['kettlebell', 'fuerza'].includes(v.tipo) },
         { k: 'persona', label: 'Quién', type: 'seg', opts: [...personasOpts, { v: 'ambos', l: 'Los dos' }] },
         { k: 'dia', type: 'seg', opts: D.DIAS.map((l, i) => ({ v: String(i), l })) },
@@ -241,7 +243,10 @@ export function formPlan(rec = {}) {
           { k: 'altFede', label: `Alternativa ${P('fede')}`, list: 'acts', show: (v) => v.modo === 'depende' && v.persona !== 'april', hint: 'Una actividad (bici, caminata…) o un texto que la nombre.' },
           { k: 'altApril', label: `Alternativa ${P('april')}`, list: 'acts', show: (v) => v.modo === 'depende' && v.persona !== 'fede' },
         ] },
-      { fields: [{ k: 'supuesto', label: 'Marcado SUPUESTO', type: 'switch' }, { k: 'nota', label: 'Nota' }] },
+      { fields: [
+        { k: 'extra', label: 'Al final', type: 'select', empty: 'nada', opts: () => live('plantillas').map((p) => ({ v: p.id, l: p.nombre })), hint: 'Ej.: la movilidad (rutina M) después de la sesión.' },
+        { k: 'opcional', label: 'Opcional (si no se hace no resta)', type: 'switch' },
+        { k: 'supuesto', label: 'Marcado SUPUESTO', type: 'switch' }, { k: 'nota', label: 'Nota' }] },
     ],
     afterRender: (w) => { if (!w.querySelector('#acts')) w.insertAdjacentHTML('beforeend', `<datalist id="acts">${ACTIVIDADES.map((a) => `<option value="${a.v}">`).join('')}</datalist>`); },
     onSave: (v) => {
@@ -303,7 +308,7 @@ export function formPlantilla(rec = { ejercicios: [] }) {
 /** Registrar una sesión del plan: si tiene rutina de fuerza, propone series × reps × kg según la doble progresión. */
 export function registrarDesdePlan(p, fecha, persona, sugeridas) {
   const seriesTxt = (sugeridas || []).map((s) => `${s.ejercicio} ${s.series || 1}×${s.reps ?? ''}${s.kg != null ? `×${String(s.kg).replace('.', ',')}` : ''}`).join('\n');
-  formActividad({ persona, fecha, tipo: p.tipo, dur_min: p.dur_min, distancia_km: p.distancia_km, plan: p.id, plantilla: p.plantilla, seriesTxt });
+  formActividad({ persona, fecha, tipo: p.tipo === 'bici_o_correr' ? 'bici' : p.tipo, dur_min: p.dur_min, distancia_km: p.distancia_km, plan: p.id, plantilla: p.plantilla, movilidad: !!p.extra, seriesTxt });
 }
 
 /* ---------- Cuerpo y hábitos ---------- */
@@ -345,7 +350,7 @@ export function formHabitos(persona, fecha) {
 /* ---------- Metas y desafíos ---------- */
 const TIPOS_META = {
   dia: [{ v: 'nutriente', l: 'Nutriente en rango' }, { v: 'habito', l: 'Hábito (agua, pasos, sueño, alcohol)' }, { v: 'registro', l: 'Registrar comidas' }, { v: 'actividad_min', l: 'Minutos de actividad' }],
-  semana: [{ v: 'aerobico_eq', l: 'Minutos equivalentes moderados (OMS)' }, { v: 'fuerza_dias', l: 'Días de fuerza' }, { v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'menu', l: 'Cumplir el menú planificado' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
+  semana: [{ v: 'aerobico_eq', l: 'Minutos equivalentes moderados (OMS)' }, { v: 'fuerza_dias', l: 'Días de fuerza' }, { v: 'movilidad_dias', l: 'Días de movilidad' }, { v: 'aerobico_min', l: 'Minutos aeróbicos (sin fuerza ni movilidad)' }, { v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'menu', l: 'Cumplir el menú planificado' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
 };
 const HABITOS = [{ v: 'agua_l', l: 'Agua (L)' }, { v: 'pasos', l: 'Pasos' }, { v: 'sueno_h', l: 'Sueño (h)' }, { v: 'alcohol_u', l: 'Alcohol (tragos)' }];
 export function formMeta(rec = {}) {
@@ -456,6 +461,7 @@ export function formPerfil(persona) {
         { k: 'dieta', label: 'Alimentación', type: 'seg', opts: [{ v: 'omnivora', l: 'Omnívora' }, { v: 'ovolacto', l: 'Ovo-lacto vegetariana' }] },
       ] },
       { fields: [{ k: 'objetivo', label: 'Objetivo', type: 'textarea' }] },
+      { title: 'Aviso de salud', note: 'Se ve en el perfil y se sincroniza cifrado. No se publica en ningún lado.', fields: [{ k: 'aviso', type: 'textarea', placeholder: 'Ej.: indicación del médico o kinesiólogo antes de cargar peso' }] },
       { title: 'No me gusta (uno por línea)', note: 'El menú avisa cuando un plato o un ingrediente contiene alguna de estas palabras.', fields: [{ k: 'noMeGustaTxt', type: 'textarea', placeholder: 'aceitunas\ntomate crudo' }] },
     ],
     onSave: (v) => { v.noMeGusta = String(v.noMeGustaTxt || '').split('\n').map((x) => x.trim()).filter(Boolean); delete v.noMeGustaTxt; upsert('perfiles', v); toast('Perfil guardado'); },

@@ -1,0 +1,627 @@
+{
+ "version": "v1-2026-12-07",
+ "estado": "CONTIENE SUPUESTOS A VERIFICAR",
+ "plan": [
+  {
+   "persona": "ambos",
+   "dia": 0,
+   "hora": "20:00",
+   "tipo": "kettlebell",
+   "plantilla": "A",
+   "extra": "M",
+   "dur_min": 60,
+   "modo": "autonoma",
+   "alternativa": null
+  },
+  {
+   "persona": "fede",
+   "dia": 1,
+   "hora": "20:00",
+   "tipo": "bici",
+   "dur_min": 60,
+   "distancia_km": 25,
+   "modo": "autonoma",
+   "clima": "si llueve: correr suave 30-40 min o caminata rápida",
+   "alternativa": null,
+   "extra": "M"
+  },
+  {
+   "persona": "ambos",
+   "dia": 2,
+   "hora": "20:00",
+   "tipo": "kettlebell",
+   "plantilla": "B",
+   "extra": "M",
+   "dur_min": 60,
+   "modo": "autonoma",
+   "alternativa": null
+  },
+  {
+   "persona": "fede",
+   "dia": 3,
+   "hora": "20:00",
+   "tipo": "bici",
+   "dur_min": 60,
+   "distancia_km": 25,
+   "modo": "autonoma",
+   "clima": "si llueve: correr suave 30-40 min o caminata rápida",
+   "alternativa": null,
+   "extra": "M"
+  },
+  {
+   "persona": "april",
+   "dia": 3,
+   "hora": "20:00",
+   "tipo": "bici_o_correr",
+   "dur_min": 40,
+   "modo": "autonoma",
+   "opcional": true,
+   "alternativa": null
+  },
+  {
+   "persona": "ambos",
+   "dia": 4,
+   "hora": "21:00",
+   "tipo": "padel",
+   "dur_min": 90,
+   "modo": "depende",
+   "alternativa": {
+    "fede": "bici 25 km",
+    "april": "bici o correr 40 min"
+   }
+  },
+  {
+   "persona": "april",
+   "dia": 5,
+   "hora": null,
+   "tipo": "futbol",
+   "dur_min": 60,
+   "modo": "depende",
+   "alternativa": {
+    "april": "descanso"
+   }
+  },
+  {
+   "persona": "fede",
+   "dia": 5,
+   "hora": "09:00",
+   "tipo": "bici",
+   "dur_min": 48,
+   "distancia_km": 20,
+   "modo": "autonoma",
+   "clima": "si llueve: correr suave o caminata",
+   "alternativa": null
+  },
+  {
+   "persona": "ambos",
+   "dia": 6,
+   "hora": "09:30",
+   "tipo": "kettlebell",
+   "plantilla": "C",
+   "extra": "M",
+   "dur_min": 60,
+   "modo": "autonoma",
+   "alternativa": null
+  }
+ ],
+ "plantillas": [
+  {
+   "id": "A",
+   "nombre": "Full body A",
+   "ejercicios": [
+    {
+     "ejercicio": "Sentadilla goblet",
+     "series": 3,
+     "reps": "8-12",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Remo a una mano apoyado (codo pegado al cuerpo)",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Puente de glúteo con KB",
+     "series": 3,
+     "reps": "8-12",
+     "kg": {
+      "fede": 10,
+      "april": 10
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Press de hombro a una mano",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": null,
+      "april": 6
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [
+      "fede"
+     ],
+     "reemplazo_fede": "Press de piso a una mano, agarre neutro, codo a ~45° (10 kg)",
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Plancha frontal",
+     "series": 3,
+     "reps": "20-45 s",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Paseo del granjero",
+     "series": 3,
+     "reps": "30-40 m",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "nombre": "Full body B",
+   "ejercicios": [
+    {
+     "ejercicio": "Peso muerto rumano con KB",
+     "series": 3,
+     "reps": "8-12",
+     "kg": {
+      "fede": 10,
+      "april": 10
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente",
+     "nota": "Fede: RPE ≤ 7 las primeras 2 semanas"
+    },
+    {
+     "ejercicio": "Zancada atrás goblet",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Remo renegado",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": null,
+      "april": 6
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [
+      "fede"
+     ],
+     "reemplazo_fede": "Remo a una mano apoyado (10 kg)",
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Swing a dos manos",
+     "series": 4,
+     "reps": "15-20",
+     "kg": {
+      "fede": null,
+      "april": 10
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [
+      "fede"
+     ],
+     "reemplazo_fede": "Puente de glúteo a una pierna",
+     "estado": "fuente",
+     "nota": "Fede: reintroducir según el hilo de rutina (SUPUESTO S-R1b)"
+    },
+    {
+     "ejercicio": "Flexiones",
+     "series": 3,
+     "reps": "8-12",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [
+      "fede"
+     ],
+     "reemplazo_fede": "Press de piso a una mano (10 kg)",
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Dead bug (brazos verticales, no por encima de la cabeza)",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "nombre": "Full body C (fin de semana)",
+   "ejercicios": [
+    {
+     "ejercicio": "Sentadilla goblet con pausa 2 s",
+     "series": 3,
+     "reps": "8-12",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Peso muerto a una pierna con KB",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Remo a una mano apoyado",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Sentadilla búlgara (pie atrás en silla)",
+     "series": 3,
+     "reps": "8-12 c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 6
+     },
+     "descanso_s": 90,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Plancha lateral (antebrazo)",
+     "series": 3,
+     "reps": "20-40 s c/lado",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [
+      "fede"
+     ],
+     "reemplazo_fede": "Dead bug",
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Paseo de valija (una mano)",
+     "series": 3,
+     "reps": "30-40 m c/lado",
+     "kg": {
+      "fede": 10,
+      "april": 8
+     },
+     "descanso_s": 60,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "nombre": "Movilidad de cadera y espalda (10-12 min)",
+   "ejercicios": [
+    {
+     "ejercicio": "Estiramiento de flexores de cadera en semiarrodillado",
+     "series": 2,
+     "reps": "30 s c/lado",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 0,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Estiramiento de isquiosurales acostado (con toalla)",
+     "series": 2,
+     "reps": "30 s c/lado",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 0,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Postura del niño (rodillas separadas)",
+     "series": 2,
+     "reps": "30 s",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 0,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Rodillas al pecho acostado",
+     "series": 2,
+     "reps": "30 s",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 0,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    },
+    {
+     "ejercicio": "Gato-camello lento, rango sin dolor",
+     "series": 2,
+     "reps": "8-10",
+     "kg": {
+      "fede": null,
+      "april": null
+     },
+     "descanso_s": 0,
+     "regla_progresion": "doble_kb",
+     "excluir_para": [],
+     "reemplazo_fede": null,
+     "estado": "fuente"
+    }
+   ],
+   "dosis_fuente": "Garber 2011: estático 10-30 s, 2-4 repeticiones, 60 s totales por ejercicio, ≥2 d/sem. Selección de ejercicios: SUPUESTO S-R10",
+   "cuando": "Al final de A, B, C y los días de bici (Fede). April: opcional."
+  }
+ ],
+ "progresion": {
+  "doble_kb": {
+   "regla": "Rango objetivo 8-12 reps. Cuando se hacen 1-2 reps por encima del tope en todas las series, en 2 sesiones seguidas, subir carga. Con KB fijas el salto (6→8 = +33 %; 8→10 = +25 %) supera el 2-10 % de ACSM 2009: al subir, volver al piso del rango (8) aunque cueste. Ya en 10 kg: pasar a variante más difícil (unilateral, pausa 2 s, tempo excéntrico 3 s).",
+   "fuente": "ACSM 2009 (MSSE 41:687): 2-10 % de aumento al superar en 1-2 reps el objetivo en 2 sesiones consecutivas (B); 8-12 reps, 1-3 series, 70-85 % 1RM para hipertrofia novato/intermedio (A); descanso 1-2 min; frecuencia 2-3 d/sem cuerpo completo (A).",
+   "si_kb_liviana": "Si con 10 kg se hacen >15 reps, el estímulo queda en resistencia muscular local (ACSM 2009: 40-60 % 1RM, >15 reps, descanso <90 s). Válido, pero no óptimo para fuerza: la app lo marca y sugiere KB más pesada."
+  },
+  "test_carga": "Semana 1: en sentadilla goblet, peso muerto rumano y remo, hacer 1 serie con la KB más pesada hasta dejar 1-2 reps en reserva. Registrar reps. >12 reps = carga insuficiente para 8-12."
+ },
+ "kettlebells": {
+  "fede": {
+   "ahora": "6/8/10 kg: suficiente para remo unilateral, press de piso, variantes a una pierna",
+   "sugerida": [
+    16,
+    20
+   ],
+   "estado": "SUPUESTO"
+  },
+  "april": {
+   "ahora": "6/8/10 kg: cubre la mayoría de los ejercicios",
+   "sugerida": [
+    12
+   ],
+   "estado": "SUPUESTO"
+  },
+  "criterio": "Pesas comerciales habituales: saltos de 4 kg (12, 16, 20, 24). Elegir la KB con la que el test_carga da 8-12 reps. Los valores sugeridos no salen de una fuente: se validan con el test."
+ },
+ "met": {
+  "fuente": "Herrmann SD et al. 2024 Adult Compendium of Physical Activities. J Sport Health Sci 2024;13(1):6-12. doi:10.1016/j.jshs.2023.10.010 (tabla oficial, verificada en sesión)",
+  "valores": {
+   "kettlebell": {
+    "codigo": "02040",
+    "met": 7.5
+   },
+   "swing": {
+    "codigo": "02058",
+    "met": 9.8
+   },
+   "bici": {
+    "codigo": "01040",
+    "met": 10.0,
+    "nota": "14-15,9 mph = 22,5-25,6 km/h"
+   },
+   "futbol": {
+    "codigo": "15610",
+    "met": 7.0,
+    "nota": "casual; competitivo 15605 = 9,5"
+   },
+   "caminata": {
+    "codigo": "17190",
+    "met": 3.8
+   },
+   "padel": {
+    "codigo": "15680",
+    "met": 6.0,
+    "estado": "DECIDIDO por Fede (tenis dobles; pádel no figura)"
+   }
+  },
+  "clasificacion": "OMS 2020 glosario: moderada 3 a <6 MET; vigorosa ≥6 MET"
+ },
+ "cumplimiento": {
+  "referencias": [
+   "WHO guidelines on physical activity and sedentary behaviour, 2020, p. 32 (adultos 18-64: 150-300 min/sem moderada o 75-150 vigorosa; fuerza ≥2 d/sem)",
+   "Garber CE et al. MSSE 2011;43(7):1334-59: fuerza 2-3 d/sem, flexibilidad ≥2 d/sem (60 s por ejercicio), ejercicio neuromotor 2-3 d/sem; 500-1000 MET·min/sem",
+   "Donnelly JE et al. MSSE 2009;41(2):459-71: 150-250 min/sem moderada = pérdida de peso modesta; >250 min/sem asociado a pérdida clínicamente significativa; la fuerza no aumenta la pérdida de peso pero puede aumentar masa libre de grasa"
+  ],
+  "fede_aerobico_min": 258,
+  "april_aerobico_min": 150,
+  "april_aerobico_min_con_opcional": 190,
+  "meta_app": {
+   "fede": "aeróbico ≥250 min/sem (Donnelly 2009, objetivo pérdida de grasa) + fuerza ≥2 d + movilidad ≥2 d",
+   "april": "equiv. moderados ≥150 min/sem (OMS 2020) + fuerza ≥2 d"
+  },
+  "regla_equivalencia": "1 min vigoroso = 2 min moderados (SUPUESTO S-R8, derivado de la proporción 75-150 / 150-300 de OMS 2020 p. 32)",
+  "kettlebell_en_aerobico": "No se suma al aeróbico; cuenta como fuerza (SUPUESTO S-R9)"
+ },
+ "supuestos": [
+  [
+   "S-R1",
+   "Restricciones de ejercicios de Fede",
+   "Reemplazos en las plantillas (excluir_para / reemplazo_fede)",
+   "Detalle en el hilo de rutina (no se publica en el repositorio)",
+   "Plantillas de Fede",
+   "a verificar con médico/kinesiólogo"
+  ],
+  [
+   "S-R1b",
+   "Swing de Fede",
+   "Excluido por ahora",
+   "Detalle en el hilo de rutina (no se publica en el repositorio)",
+   "Plantilla B",
+   "a verificar"
+  ],
+  [
+   "S-R2",
+   "Saltos de carga de KB > 2-10 %",
+   "Volver a 8 reps al subir; variantes al llegar a 10 kg",
+   "Pesas fijas de 6/8/10 kg",
+   "Progresión",
+   "cerrado (desvío declarado de ACSM 2009)"
+  ],
+  [
+   "S-R4",
+   "Horarios",
+   "20:00 entre semana; 09:00-09:30 fin de semana",
+   "Franjas que dio Fede",
+   "Recordatorios",
+   "a confirmar"
+  ],
+  [
+   "S-R6",
+   "KB sugeridas",
+   "Fede 16 y 20 kg; April 12 kg",
+   "Sin fuente; se valida con test de carga",
+   "Compra futura",
+   "a definir"
+  ],
+  [
+   "S-R7",
+   "MET pádel",
+   "6,0 (tenis dobles)",
+   "Ausente del Compendio 2024",
+   "kcal",
+   "cerrado (decidido por Fede: tenis dobles 15680)"
+  ],
+  [
+   "S-R8",
+   "Equivalencia vigoroso/moderado",
+   "1:2",
+   "Interpretación OMS 2020 p. 32",
+   "Cumplimiento April",
+   "a confirmar"
+  ],
+  [
+   "S-R9",
+   "Kettlebell en minutos aeróbicos",
+   "No se cuenta",
+   "Evitar doble conteo",
+   "Cumplimiento",
+   "a confirmar"
+  ],
+  [
+   "S-R10",
+   "Selección de estiramientos (plantilla M)",
+   "5 ejercicios",
+   "Detalle en el hilo de rutina (no se publica en el repositorio)",
+   "Movilidad",
+   "a verificar con kinesiólogo"
+  ],
+  [
+   "S-R11",
+   "Bici entre semana 25 km",
+   "60 min a 25 km/h (25 vueltas al circuito)",
+   "Para pasar 250 min/sem (Donnelly 2009)",
+   "Minutos Fede",
+   "a confirmar"
+  ]
+ ],
+ "nota_publicacion": "Copia para la app: se omitieron los datos de salud de la spec original (aviso_salud y justificaciones). Ver el hilo de rutina."
+}

@@ -130,18 +130,20 @@ export const sesiones = (persona, desde, hasta, db) => (db.actividades || []).fi
 
 /** Plan de la semana que empieza el lunes `lunes`: cada sesión planeada con su estado.
  *  hecho: se registró esa actividad ese día · alternativa: no se dio (depende de otros) y se hizo la alternativa. */
+/** El tipo planeado `bici_o_correr` se cumple con bici o con correr. */
+export const mismoTipo = (plan, hecho) => plan === hecho || (plan === 'bici_o_correr' && ['bici', 'correr'].includes(hecho));
 export function planSemana(persona, lunes, db) {
   const hechas = sesiones(persona, lunes, D.addDays(lunes, 6), db);
   const usadas = new Set();
   const out = [];
   for (const p of (db.plan || []).filter((x) => x.persona === persona || x.persona === 'ambos').sort((a, b) => a.dia - b.dia)) {
     const fecha = D.addDays(lunes, Number(p.dia) || 0);
-    const match = (tipo) => hechas.find((a) => !usadas.has(a.id) && a.fecha === fecha && a.tipo === tipo);
+    const match = (tipo) => hechas.find((a) => !usadas.has(a.id) && a.fecha === fecha && mismoTipo(tipo, a.tipo));
     const alt = alternativaDe(p, persona);
     let a = match(p.tipo), estado = a ? 'hecho' : null;
     if (!a && alt) { a = hechas.find((x) => !usadas.has(x.id) && x.fecha === fecha && cumpleAlternativa(alt, x.tipo)); if (a) estado = 'alternativa'; }
     // Una sesión hecha otro día de la misma semana también cuenta (se movió de día)
-    if (!a) { a = hechas.find((x) => !usadas.has(x.id) && (x.tipo === p.tipo || cumpleAlternativa(alt, x.tipo))); if (a) estado = 'movida'; }
+    if (!a) { a = hechas.find((x) => !usadas.has(x.id) && (mismoTipo(p.tipo, x.tipo) || cumpleAlternativa(alt, x.tipo))); if (a) estado = 'movida'; }
     if (a) usadas.add(a.id);
     out.push({ plan: p, fecha, estado: estado || 'pendiente', actividad: a || null });
   }
@@ -205,18 +207,22 @@ export function sesionSugerida(plantilla, persona, db, fecha) {
 }
 const FUERZA = new Set(['kettlebell', 'fuerza']);
 export const esFuerza = (tipo) => FUERZA.has(tipo);
+// Ni la fuerza ni la movilidad suman minutos aeróbicos (SUPUESTO S-R9).
+const aerobica = (a) => !esFuerza(a.tipo) && a.tipo !== 'movilidad';
 
 /** Valor medido para una meta semanal. */
 function valorSemana(m, persona, lunes, db, hoy) {
   const dom = D.addDays(lunes, 6);
   if (m.tipo === 'sesiones') return sesiones(persona, lunes, dom, db).filter((a) => !m.actividad || a.tipo === m.actividad).length;
   if (m.tipo === 'actividad_min') return sesiones(persona, lunes, dom, db).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
-  if (m.tipo === 'aerobico_min') return sesiones(persona, lunes, dom, db).filter((a) => !esFuerza(a.tipo)).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
+  if (m.tipo === 'aerobico_min') return sesiones(persona, lunes, dom, db).filter(aerobica).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
   // Minutos equivalentes de actividad moderada: 1 min vigoroso = 2 min moderados (SUPUESTO S-R8, de OMS 2020 p. 32).
   // La fuerza (kettlebell) no suma al aeróbico (SUPUESTO S-R9). db.intensidad(a) → 'moderada'|'vigorosa'|'ligera'|null.
-  if (m.tipo === 'aerobico_eq') return sesiones(persona, lunes, dom, db).filter((a) => !esFuerza(a.tipo)).reduce((acc, a) => { const i = db.intensidad?.(a); return acc + (Number(a.dur_min) || 0) * (i === 'vigorosa' ? 2 : i === 'moderada' ? 1 : 0); }, 0);
+  if (m.tipo === 'aerobico_eq') return sesiones(persona, lunes, dom, db).filter(aerobica).reduce((acc, a) => { const i = db.intensidad?.(a); return acc + (Number(a.dur_min) || 0) * (i === 'vigorosa' ? 2 : i === 'moderada' ? 1 : 0); }, 0);
+  // Días con movilidad: sesión de tipo movilidad o sesión que marcó la movilidad (plantilla M) como hecha.
+  if (m.tipo === 'movilidad_dias') return new Set(sesiones(persona, lunes, dom, db).filter((a) => a.tipo === 'movilidad' || a.movilidad).map((a) => a.fecha)).size;
   if (m.tipo === 'fuerza_dias') return new Set(sesiones(persona, lunes, dom, db).filter((a) => esFuerza(a.tipo)).map((a) => a.fecha)).size;
-  if (m.tipo === 'plan') { const p = planSemana(persona, lunes, db); return p.length ? p.filter((x) => x.estado !== 'pendiente').length / p.length : null; }
+  if (m.tipo === 'plan') { const p = planSemana(persona, lunes, db).filter((x) => !((x.plan.opcional || norm(alternativaDe(x.plan, persona)) === 'descanso') && x.estado === 'pendiente')); return p.length ? p.filter((x) => x.estado !== 'pendiente').length / p.length : null; }
   if (m.tipo === 'nutriente') return promedio(persona, lunes, dom, db).n[m.nutId] ?? null;
   // Fracción del menú planeado que se registró como comido (días hasta hoy).
   if (m.tipo === 'menu') return cumplimientoMenu(persona, lunes, db, hoy);
