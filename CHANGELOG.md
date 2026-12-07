@@ -1,5 +1,8 @@
 # Cambios
 
+## 0.3.1 — 2026-12-07
+- Perfiles: lista de datos para el cálculo de metabolismo y nutrientes (perfil, peso y % de grasa medidos, análisis, suplementos con dosis), con dónde cargar cada uno.
+
 ## 0.3.0 — 2026-12-07
 - Menú semanal (Comidas → Menú semanal): platos por día y comida, compartidos (cantidad de cada uno) o individuales; quitar un plato solo para una persona; repetir de lunes a viernes (vianda) o toda la semana.
 - Semanas tipo reutilizables y «Copiar semana anterior».

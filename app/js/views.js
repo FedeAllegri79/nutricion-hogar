@@ -326,10 +326,22 @@ export function vAnalisis(el) {
   bindBack(el); bindPersona(el);
   el.onclick = (e) => { const tr = e.target.closest('[data-id]'); if (tr) F.formAnalisis(byId('analisis', tr.dataset.id)); };
 }
+/** Qué datos del cálculo de metabolismo y nutrientes ya están cargados (se completan cuando se tengan). */
+function datosCalculo(p, x) {
+  const m = ultimaMedicion(p), an = live('analisis').filter((a) => a.persona === p), su = live('suplementos').filter((s) => s.persona === p);
+  const it = [
+    [x.sexo && x.nacimiento && x.altura_m, 'Sexo, nacimiento y altura medida', 'Perfil (tocá la tarjeta)'],
+    [m?.peso_kg > 0, m?.peso_kg > 0 ? `Peso medido: ${n1(m.peso_kg)} kg el ${D.fmt(m.fecha)}` : 'Peso medido', 'Más → Cuerpo'],
+    [m?.grasa_pct > 0, m?.grasa_pct > 0 ? `% de grasa: ${n1(m.grasa_pct)} %` : '% de grasa (opcional)', 'Más → Cuerpo'],
+    [an.length > 0, an.length ? `Análisis de sangre: ${an.length} resultados` : 'Análisis de sangre', 'Más → Análisis'],
+    [su.length > 0 && su.every((s) => s.dosis), su.length ? `Suplementos con dosis: ${su.map((s) => esc(s.nombre)).join(', ')}` : 'Suplementos y dosis', 'Más → Suplementos'],
+  ];
+  return `<div class="small" style="margin-top:8px">${it.map(([ok, t, d]) => `<div>${ok ? '✓' : '○'} ${t}${ok ? '' : ` <span class="mut">· ${d}</span>`}</div>`).join('')}</div>`;
+}
 export function vPerfiles(el) {
   el.innerHTML = `${back()}${PERSONAS.map((p) => { const x = perfil(p) || {}; const ed = edad(p, D.today()); return `<div class="card" data-p="${p}" style="cursor:pointer"><h3><span class="sect-dot" style="background:${COLOR[p]}"></span>${esc(P(p))}<span class="sp"></span><a>Editar ›</a></h3>
-    <div class="small">${[x.sexo ? (x.sexo === 'm' ? 'masculino' : 'femenino') : 'sexo sin cargar', ed != null ? `${ed} años` : 'sin fecha de nacimiento', x.altura_m ? `${fmt.n(x.altura_m, 2)} m` : 'sin altura', x.dieta === 'ovolacto' ? 'ovo-lacto vegetariana' : x.dieta === 'omnivora' ? 'omnívora' : 'alimentación sin cargar'].join(' · ')}</div>${x.objetivo ? `<div class="small mut" style="margin-top:4px">${esc(x.objetivo)}</div>` : ''}</div>`; }).join('')}
-    <div class="note">Estos datos los usa el cálculo de gasto energético y las referencias de nutrientes (memoria técnica). La altura va medida, no estimada.</div>`;
+    <div class="small">${[x.sexo ? (x.sexo === 'm' ? 'masculino' : 'femenino') : 'sexo sin cargar', ed != null ? `${ed} años` : 'sin fecha de nacimiento', x.altura_m ? `${fmt.n(x.altura_m, 2)} m` : 'sin altura', x.dieta === 'ovolacto' ? 'ovo-lacto vegetariana' : x.dieta === 'omnivora' ? 'omnívora' : 'alimentación sin cargar'].join(' · ')}</div>${x.objetivo ? `<div class="small mut" style="margin-top:4px">${esc(x.objetivo)}</div>` : ''}${datosCalculo(p, x)}</div>`; }).join('')}
+    <div class="note">Estos datos los usa el cálculo de gasto energético y las referencias de nutrientes (memoria técnica). Se completan cuando los tengan: el cálculo se rehace solo cada vez que se cargan. La altura y el peso van medidos, no estimados.</div>`;
   bindBack(el);
   el.onclick = (e) => { const c = e.target.closest('[data-p]'); if (c) F.formPerfil(c.dataset.p); };
 }
