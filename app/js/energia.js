@@ -13,6 +13,7 @@
 //   objetivoEnergia(perfil, medicion, fecha) → { kcal, metodo, referencia } | null
 export const ESTADO = { listo: true, nota: 'Reposo: Mifflin-St Jeor 1990. Objetivo: EER de NASEM 2023. Actividad: MET del Compendio 2024.' };
 import { tendencia, totalesDia } from './calc.js';
+import { creatinaEnVentana } from './suplementos.js';
 import { D } from './util.js';
 export const KJ = 4.184;
 
@@ -113,6 +114,9 @@ export function objetivoEnergia(perfil, medicion, fecha) {
  *  la app lo muestra como sugerencia y no cambia el objetivo sola. */
 export function ajusteAdaptativo(persona, fecha, db, deficit = 0) {
   const desde = D.addDays(fecha, -14), hasta = D.addDays(fecha, -1);
+  // Retención de agua al empezar creatina: no se ajusta con esa ventana (SUPUESTO S-SU1, 14 días).
+  const cr = creatinaEnVentana(persona, desde, hasta, db);
+  if (cr) return { motivo: `creatina iniciada el ${D.fmt(cr.desde)}: el peso sube por agua las primeras 2 semanas` };
   let ing = 0;
   for (let f = desde; f <= hasta; f = D.addDays(f, 1)) {
     const t = totalesDia(persona, f, db);

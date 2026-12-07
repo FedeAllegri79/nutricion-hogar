@@ -7,6 +7,7 @@ import { NUT } from './nutrientes.js';
 import { recetaPor100 } from './calc.js';
 import * as M from './menu.js';
 import * as F from './forms.js';
+import * as SU from './suplementos.js';
 
 const n0 = (x) => fmt.n(x, 0), n1 = (x) => fmt.n(x, 1);
 const back = () => `<button class="linkbtn" data-back style="margin:4px 2px 0">${svg('left')} Volver</button>`;
@@ -187,6 +188,7 @@ export function vCompras(el) {
   const L = M.listaCompras(lunes, d);
   const A = new Map(live('alimentos').map((a) => [a.id, a]));
   const cant = (it) => it.manual ? '' : `${kg(it.g)}${it.paquetes ? `<div class="d">${it.paquetes} ${esc(it.paqueteNombre)}${it.paquetes > 1 ? 's' : ''} de ${n0(it.paquete_g)} g</div>` : ''}`;
+  const rep = SU.porReponer(D.today(), d);
   const faltan = L.grupos.reduce((a, g) => a + g.items.filter((x) => !x.tildado).length, 0);
   el.innerHTML = `${back()}
     ${L.tandas.length ? `<div class="card"><h3>Cocinar en tanda</h3><ul class="list">${L.tandas.map((t) => `<li class="li" style="display:block"><div class="t">${esc(t.receta.nombre)}</div>
@@ -197,6 +199,7 @@ export function vCompras(el) {
       ${L.grupos.length ? L.grupos.map((g) => `<div class="gt small mut" style="margin:10px 0 2px;font-weight:650">${esc(sectorL(g.sector))}</div><ul class="list">${g.items.map((it) => `<li class="li" data-al="${it.alimentoId || ''}" ${it.manual ? `data-man="${it.id}"` : ''}><input type="checkbox" data-tilde="${it.id}" ${it.tildado ? 'checked' : ''} style="width:22px;height:22px"><div class="grow"><div class="t" style="${it.tildado ? 'text-decoration:line-through;opacity:.55' : ''}">${esc(it.nombre)}</div></div><div class="amt small">${cant(it)}</div></li>`).join('')}</ul>`).join('')
         : '<div class="empty small">El menú de esta semana está vacío. Armalo en Menú semanal y la lista sale sola.</div>'}
       <button class="linkbtn" data-extra style="margin-top:8px">+ Agregar algo a mano</button></div>
+    ${rep.length ? `<div class="card"><h3>Suplementos por reponer</h3><ul class="list">${rep.map(({ s, st }) => `<li class="li" data-sup="${s.id}"><div class="grow"><div class="t">${esc(s.nombre)}</div><div class="d">${esc(P(s.persona))} · quedan ${n0(Math.max(0, st.quedan))} ${esc(st.unidad)} (${n0(Math.max(0, st.dias))} días)</div></div></li>`).join('')}</ul></div>` : ''}
     <div class="row" style="gap:8px"><button class="btn" data-compartir>Compartir lista</button></div>
     <div class="note">Las cantidades son crudas y se redondean hacia arriba a 10 g. Para que diga cuántos paquetes comprar y en qué sector va, completá «Compras» en cada alimento (tocá el nombre).</div>`;
   el.querySelector('[data-back]').onclick = () => ctx.back();
@@ -204,7 +207,8 @@ export function vCompras(el) {
   el.onclick = async (e) => {
     if (e.target.closest('[data-tilde]')) return;
     if (e.target.closest('[data-compartir]')) {
-      const txt = M.textoLista(M.listaCompras(lunes, db()), lunes);
+      const rp = SU.porReponer(D.today(), db());
+      const txt = M.textoLista(M.listaCompras(lunes, db()), lunes) + (rp.length ? `\n\n*Suplementos*\n${rp.map(({ s }) => `• ${s.nombre}`).join('\n')}` : '');
       if (navigator.share) { try { await navigator.share({ text: txt }); } catch { /* cancelado */ } }
       else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
       return;
@@ -213,6 +217,7 @@ export function vCompras(el) {
       return openForm({ title: 'Agregar a la lista', rec: { sector: 'supermercado' }, groups: [{ fields: [{ k: 'texto', label: 'Qué', required: true, placeholder: 'Ej.: papel de cocina' }, { k: 'sector', label: 'Dónde', type: 'select', empty: false, opts: M.SECTORES }] }],
         onSave: (v) => { upsert('compras', { id: `${lunes}_m_${uid()}`, lunes, manual: true, texto: v.texto, sector: v.sector, tildado: false }); } });
     }
+    const su = e.target.closest('[data-sup]'); if (su) return F.formSuplemento(byId('suplementos', su.dataset.sup));
     const man = e.target.closest('[data-man]');
     if (man) { if (confirm('¿Quitar de la lista?')) remove('compras', man.dataset.man); return; }
     const li = e.target.closest('[data-al]');

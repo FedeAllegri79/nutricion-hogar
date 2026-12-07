@@ -25,3 +25,4 @@
 | S-AL4 | Categoría de cortes que la nota de SARA 2 no nombra (colita, corazón y tapa de cuadril, marucha, brazuelo, pecho, bife sin especificar, costilla) | La de grasa medida más cercana al promedio crudo (magros 5,5 g; semigrasos 10,1 g; grasos 14,4 g) | Criterio de diseño | Qué promedio heredan | a validar con Fede |
 | S-AL5 | Estado de los cortes INTA (gordura 1 y 2) y de cerdo/cordero/pollo con notas (1)–(3) | Crudos | ARGENFOODS no informa el estado; los valores son de tejido sin grasa externa | Heredan del promedio crudo | a verificar |
 | S-AL6 | Suplementos de SARA 2 (Tabla 26) | Excluidos de la base de la app | Vienen cada 100 unidades, no cada 100 g; los maneja el módulo de suplementos | 24 ítems | cerrado |
+| S-SU | Suplementos (S-SU1 a S-SU8) | Ver `app/data/suplementos_v0.json` → supuestos | Hilo de suplementación | Avisos, stock y ajuste de energía | a verificar |

@@ -11,6 +11,7 @@ import * as E from './energia.js';
 import { cargarRutina } from './rutina.js';
 import * as R from './referencias.js';
 import * as MU from './menu-ui.js';
+import * as SU from './suplementos.js';
 import { syncCfg, syncStatus, syncNow, link, unlink } from './sync.js';
 
 const COLOR = { fede: 'var(--c-fede)', april: 'var(--c-april)' };
@@ -37,6 +38,11 @@ function nutBar(id, v, persona, fecha) {
 }
 
 /* ================= HOY ================= */
+const NIVEL = { rojo: 'bad', amarillo: 'w', info: '' };
+function alertasHtml(p, f) {
+  const al = SU.alertasSuplementos(p, f, db());
+  return al.length ? `<div class="card"><h3>Avisos de suplementos</h3>${al.map((a) => `<div class="small" style="padding:3px 0"><span class="badge ${NIVEL[a.nivel] ?? ''}">${esc(a.id)}</span> ${esc(a.texto)}</div>`).join('')}<div class="note">Información educativa del hilo de suplementación, no reemplaza al médico.</div></div>` : '';
+}
 export function vHoy(el) {
   const p = ctx.persona, f = ctx.fecha, d = db();
   const evs = Object.fromEntries(PERSONAS.map((x) => [x, C.evaluarDia(x, f, d)]));
@@ -75,6 +81,7 @@ export function vHoy(el) {
       ${acts.length ? `<ul class="list">${acts.map(actLi).join('')}</ul>` : `<div class="note">Nada registrado. <button class="linkbtn" data-new="act">+ Registrar actividad</button></div>`}
     </div>
 
+    ${alertasHtml(p, f)}
     <div class="card"><h3><span class="sect-dot" style="background:var(--c-suple)"></span>Suplementos y hábitos<span class="sp"></span><a data-hab>Hábitos ›</a></h3>
       ${sups.map((s) => `<div class="row small" style="padding:4px 0"><span class="grow">${esc(s.nombre)}</span><label class="switch"><input type="checkbox" data-toma="${s.id}" ${tomados.has(s.id) ? 'checked' : ''}><span></span></label></div>`).join('') || '<div class="note">Sin suplementos cargados.</div>'}
       <div class="small mut" style="margin-top:6px">${hab ? [['agua_l', 'L agua'], ['pasos', 'pasos'], ['sueno_h', 'h sueño'], ['alcohol_u', 'tragos']].filter(([k]) => hab[k] !== '' && hab[k] != null).map(([k, l]) => `${fmt.n(hab[k], 1)} ${l}`).join(' · ') : 'Hábitos del día sin cargar.'}</div>
@@ -318,7 +325,10 @@ export function vMetas(el) {
 }
 export function vSuplementos(el) {
   const ss = live('suplementos');
-  el.innerHTML = `${back()}${PERSONAS.map((p) => `<div class="card"><h3>${esc(P(p))}</h3>${ss.filter((s) => s.persona === p).map((s) => `<div class="li" data-id="${s.id}"><div class="grow"><div class="t">${esc(s.nombre)}</div><div class="d">${fmt.n(s.dosis || 1, 1)} por día${s.diario ? ' · todos los días' : ''} · ${Object.entries(s.n || {}).map(([k, v]) => `${esc(NUT[k]?.n || k)} ${fmt.n(v, 1)} ${NUT[k]?.u || ''}`).join(', ')}</div></div></div>`).join('') || '<div class="small mut">Sin suplementos</div>'}</div>`).join('')}`;
+  const hoy = D.today();
+  const stk = (s) => { const x = SU.stock(s, hoy, db()); return x ? ` · quedan ${n0(x.quedan)} ${esc(x.unidad)}${x.dias != null ? ` (${n0(x.dias)} días)` : ''}` : ''; };
+  el.innerHTML = `${back()}${PERSONAS.map((p) => `<div class="card"><h3>${esc(P(p))}</h3>${ss.filter((s) => s.persona === p).map((s) => `<div class="li" data-id="${s.id}"><div class="grow"><div class="t">${esc(s.nombre)}${s.indicacion_medica ? ' <span class="badge">indicado</span>' : ''}</div><div class="d">${fmt.n(s.dosis || 1, 1)} porción${Number(s.dosis) > 1 ? 'es' : ''} por día${s.diario ? ' · todos los días' : ''}${stk(s)} · ${Object.entries(s.n || {}).map(([k, v]) => `${esc(NUT[k]?.n || k)} ${fmt.n(v, 1)} ${NUT[k]?.u || ''}`).join(', ')}</div></div></div>`).join('') || '<div class="small mut">Sin suplementos</div>'}</div>${alertasHtml(p, hoy)}`).join('')}
+    <div class="note">${esc(SU.catalogo().leyenda || '')} Catálogo: productos Star Nutrition con el aporte de la etiqueta (hilo de suplementación, ${esc(SU.catalogo().fecha || '')}).</div>`;
   bindBack(el);
   el.onclick = (e) => { const li = e.target.closest('[data-id]'); if (li) F.formSuplemento(byId('suplementos', li.dataset.id)); };
 }

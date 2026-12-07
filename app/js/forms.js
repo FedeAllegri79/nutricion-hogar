@@ -8,6 +8,7 @@ import { buscarFDC, buscarCodigo, FUENTES, cargarAR, buscarLocal, alimentoDeAR, 
 import { recetaPor100 } from './calc.js';
 import { SECTORES } from './menu.js';
 import { PAL } from './energia.js';
+import * as SU from './suplementos.js';
 
 export const COMIDAS = [
   { v: 'desayuno', l: 'Desayuno' }, { v: 'almuerzo', l: 'Almuerzo' }, { v: 'merienda', l: 'Merienda' },
@@ -413,16 +414,21 @@ export function formDesafio(rec = {}) {
 export function formSuplemento(rec = {}) {
   openForm({
     title: rec.id ? 'Suplemento' : 'Suplemento nuevo',
-    rec: { persona: ctx.persona, diario: true, dosis: 1, desde: D.today(), ...rec, ...unpackN(rec.n, 's_') },
+    rec: { persona: ctx.persona, diario: true, dosis: 1, desde: D.today(), envases: 1, ...rec, ...unpackN(rec.n, 's_') },
     groups: [
       { fields: [
+        { k: 'productoId', label: 'Producto', type: 'select', empty: 'otro (cargar a mano)', opts: () => SU.catalogo().productos.map((p) => ({ v: p.id, l: p.nombre })),
+          onChange: (v) => { const p = SU.producto(v.productoId); if (!p) return; v.nombre = p.nombre; v.porcion = p.porcion; v.unidades_envase = p.unidades_envase; v.vegetariano = p.vegetariano;
+            for (const x of NUTRIENTES) delete v['s_' + x.id]; Object.assign(v, unpackN(Object.fromEntries(Object.entries(p.aporte).filter(([k]) => NUT[k])), 's_')); } },
         { k: 'nombre', label: 'Nombre', required: true, placeholder: 'Ej.: B12 1000 µg' },
         { k: 'persona', label: 'De quién', type: 'seg', opts: personasOpts },
-        { k: 'dosis', label: 'Unidades por día', type: 'num' },
+        { k: 'dosis', label: 'Porciones por día', type: 'num', hint: (v) => v.porcion?.cantidad ? `1 porción = ${fmt.n(v.porcion.cantidad, 1)} ${esc(v.porcion.unidad)} (etiqueta).` : '' },
+        { k: 'indicacion_medica', label: 'Indicado por el médico', type: 'switch' },
+        { k: 'envases', label: 'Envases comprados', type: 'num', show: (v) => v.unidades_envase > 0, hint: 'Para avisar en la lista de compras cuando quedan menos de 7 días.' },
         { k: 'diario', label: 'Todos los días', type: 'switch', hint: 'Si está activo cuenta solo; un día que no lo tomes, desmarcalo en Hoy.' },
         { k: 'desde', label: 'Desde', type: 'date' }, { k: 'hasta', label: 'Hasta', type: 'date' },
       ] },
-      { title: 'Contenido por unidad (de la etiqueta)', fields: [] },
+      { title: 'Contenido por porción (de la etiqueta)', note: (v) => SU.producto(v.productoId)?.nota ? esc(SU.producto(v.productoId).nota) : '', fields: [] },
       ...nutrientFields('s_').filter((g) => g.title !== GRUPOS.macro),
     ],
     onSave: (v) => { v.n = packN(v, 's_'); upsert('suplementos', v); toast('Suplemento guardado'); },
@@ -460,6 +466,7 @@ export function formPerfil(persona) {
         { k: 'nacimiento', label: 'Nacimiento', type: 'date' },
         { k: 'altura_m', label: 'Altura', type: 'num', unit: 'm', hint: 'Medida descalzo, en metros (ej. 1,76).' },
         { k: 'dieta', label: 'Alimentación', type: 'seg', opts: [{ v: 'omnivora', l: 'Omnívora' }, { v: 'ovolacto', l: 'Ovo-lacto vegetariana' }] },
+        { k: 'salYodada', label: 'Usa sal yodada', type: 'switch' },
       ] },
       { title: 'Energía', note: 'Actividad física diaria según NASEM 2023 (Tabla 5-4: rangos de PAL). No hay una herramienta válida para clasificarla (NASEM p. 147): elegí la que mejor te describa; el peso real corrige el objetivo.', fields: [
         { k: 'pal', label: 'Actividad diaria', type: 'select', opts: PAL.map((x) => ({ v: x.v, l: `${x.l} (PAL ${x.pal})` })) },

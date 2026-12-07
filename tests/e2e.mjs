@@ -89,6 +89,12 @@ try {
   await pg.click('[data-meta-energia="april"]'); await wait(200);
   assert.ok(!(await main()).includes('Usar el objetivo como meta diaria'), 'meta energía');
   if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: `${SHOTS}/perfiles.png`, fullPage: true }); }
+  // Suplemento desde el catálogo: D3+K2 sin indicación médica → aviso A-SU3 en Hoy
+  await pg.click('[data-back]'); await pg.click('[data-go="suplementos"]'); await pg.click('#fab'); await wait(300);
+  await sheet().locator('select[data-k="productoId"]').selectOption('sn_d3k2'); await wait(200);
+  assert.equal(await sheet().locator('[data-k="nombre"]').inputValue(), 'Vitaminas K2+D3 - 60 Cápsulas');
+  await save();
+  assert.ok((await main()).includes('A-SU3'), 'alerta A-SU3 ' + (await main()));
 
   // Menú semanal: plato compartido, lista de compras con tilde, "lo comí" y meta de competencia
   await pg.click('[data-tab="comidas"]'); await pg.click('[data-go="menu"]'); await wait(200);

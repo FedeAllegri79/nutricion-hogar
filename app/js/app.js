@@ -6,11 +6,12 @@ import { svg } from './ui.js';
 import { startAutoSync, onSyncStatus, syncStatus } from './sync.js';
 import { cargarReferencias } from './referencias.js';
 import { cargarMET } from './energia.js';
+import { cargarCatalogo } from './suplementos.js';
 import * as V from './views.js';
 import * as F from './forms.js';
 import * as MU from './menu-ui.js';
 
-window.APP_VERSION = '0.3.4';
+window.APP_VERSION = '0.3.5';
 
 const VIEWS = {
   hoy: { t: 'Hoy', f: V.vHoy, dia: true, tab: 'hoy' },
@@ -111,7 +112,7 @@ async function init() {
   window.applyTheme();
   shell();
   await load();
-  await Promise.all([cargarReferencias(), cargarMET()]);
+  await Promise.all([cargarReferencias(), cargarMET(), cargarCatalogo()]);
   render();
   let t; onChange(() => { clearTimeout(t); t = setTimeout(render, 60); });
   startAutoSync();

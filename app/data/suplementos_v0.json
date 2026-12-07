@@ -1,0 +1,541 @@
+{
+ "version": "v0",
+ "fecha": "2026-12-07",
+ "leyenda": "CONTIENE SUPUESTOS A VERIFICAR: S-SU1 a S-SU8. Información educativa, no reemplaza al médico. Antes de dosis altas (vit D) o con medicación: análisis y consulta.",
+ "fuentes": {
+  "EFSA_DRV": "EFSA 2017, Dietary Reference Values for nutrients. Summary report. doi:10.2903/sp.efsa.2017.e15121",
+  "EFSA_UL": "EFSA 2025, Overview on Tolerable Upper Intake Levels, Version 11 (ago 2025)",
+  "EFSA_N3": "EFSA NDA 2012, Scientific Opinion on the Tolerable Upper Intake Level of EPA, DHA and DPA. EFSA Journal 10(7):2815, resumen. doi:10.2903/j.efsa.2012.2815",
+  "ISSN_CR": "Kreider RB et al. 2017, ISSN position stand: safety and efficacy of creatine supplementation. JISSN 14:18. doi:10.1186/s12970-017-0173-z (PMC5469049)",
+  "ANTONIO_CR": "Antonio J et al. 2021, Common questions and misconceptions about creatine supplementation. JISSN 18:13. doi:10.1186/s12970-021-00412-w (PMC7871530)",
+  "ISSN_PROT": "Jäger R et al. 2017, ISSN Position Stand: protein and exercise. JISSN 14:20. doi:10.1186/s12970-017-0177-8 (PMC5477153)",
+  "MORTON": "Morton RW et al. 2018, Systematic review, meta-analysis and meta-regression of protein supplementation on RET-induced gains. Br J Sports Med 52:376-384. doi:10.1136/bjsports-2017-097608 (PMC5867436)",
+  "ENDO_D": "Demay MB et al. 2024, Vitamin D for the Prevention of Disease: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab 109:1907-1947. doi:10.1210/clinem/dgae290 (resumen)",
+  "DH_FAT": "Dawson-Hughes B et al. 2015, Dietary fat increases vitamin D-3 absorption. J Acad Nutr Diet 115:225-230. doi:10.1016/j.jand.2014.09.014 (resumen)",
+  "RIZZO_B12": "Rizzo G et al. 2016, Vitamin B12 among Vegetarians: Status, Assessment and Supplementation. Nutrients 8:767. doi:10.3390/nu8120767 (PMC5188422)",
+  "ARTERBURN": "Arterburn LM et al. 2008, Algal-oil capsules and cooked salmon: nutritionally equivalent sources of DHA. J Am Diet Assoc 108:1204-1209. doi:10.1016/j.jada.2008.04.020 (resumen)",
+  "STAR": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)"
+ },
+ "productos": [
+  {
+   "id": "sn_mg_caps",
+   "marca": "Star Nutrition",
+   "nombre": "Citrato de Magnesio - 60 Cápsulas",
+   "url": "https://starnutrition.com.ar/products/citrato-de-magnesio-60capsulas",
+   "porcion": {
+    "cantidad": 2,
+    "unidad": "cápsula"
+   },
+   "aporte": {
+    "mg": 160
+   },
+   "precio_ars": 14587,
+   "unidades_envase": 60,
+   "nota": "Etiqueta: 2 cápsulas = 160 mg Mg (1000 mg citrato). La etiqueta dice 60 porciones por envase con 60 cápsulas: inconsistente (serían 30). Usar unidades.",
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 486,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_mg_polvo",
+   "marca": "Star Nutrition",
+   "nombre": "Citrato de Magnesio - Polvo 210 g",
+   "url": "https://starnutrition.com.ar/products/citrato-de-magnesio-polvo-sinsabor-210-gr",
+   "porcion": {
+    "cantidad": 3.5,
+    "unidad": "g"
+   },
+   "aporte": {
+    "mg": 397
+   },
+   "precio_ars": 16085,
+   "unidades_envase": 210,
+   "nota": "Etiqueta: 3,5 g = 397 mg Mg. UNA porción de etiqueta supera el UL de EFSA para Mg suplementario (250 mg).",
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 268,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_omega3",
+   "marca": "Star Nutrition",
+   "nombre": "Omega 3 Fish Oil - 60 Cápsulas",
+   "url": "https://starnutrition.com.ar/products/omega3-fish-oil-x-60-caps",
+   "porcion": {
+    "cantidad": 2,
+    "unidad": "cápsula"
+   },
+   "aporte": {
+    "epa": 360,
+    "dha": 240
+   },
+   "unidades_aporte": {
+    "epa": "mg",
+    "dha": "mg"
+   },
+   "precio_ars": 37876,
+   "unidades_envase": 60,
+   "nota": "Aceite de pescado: NO apto para April (vegetariana). Star no vende omega-3 de algas (catálogo revisado).",
+   "vegetariano": false,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 1263,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_creatina",
+   "marca": "Star Nutrition",
+   "nombre": "Creatina Monohidrato 300 g Doypack Sin Sabor",
+   "url": "https://starnutrition.com.ar/products/creatina-monohidrato-300g-sinsabor-doypack",
+   "porcion": {
+    "cantidad": 5,
+    "unidad": "g"
+   },
+   "aporte": {
+    "creatina_g": 5
+   },
+   "precio_ars": 26819,
+   "unidades_envase": 300,
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 447,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_d3k2",
+   "marca": "Star Nutrition",
+   "nombre": "Vitaminas K2+D3 - 60 Cápsulas",
+   "url": "https://starnutrition.com.ar/products/vitamina-k2-d3-60-capsulas",
+   "porcion": {
+    "cantidad": 1,
+    "unidad": "cápsula"
+   },
+   "aporte": {
+    "vitd": 100,
+    "vitk": 100
+   },
+   "unidades_aporte": {
+    "vitd": "µg",
+    "vitk": "µg (menaquinona-7)"
+   },
+   "precio_ars": 27909,
+   "unidades_envase": 60,
+   "nota": "1 cápsula = 100 µg D3 = 4000 UI = el UL de EFSA completo, sin contar alimentos. Solo con indicación médica tras análisis.",
+   "vegetariano": null,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 465,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_multi",
+   "marca": "Star Nutrition",
+   "nombre": "All in One Multivitamin - 60 comprimidos",
+   "url": "https://starnutrition.com.ar/products/allinonemultivitamin",
+   "porcion": {
+    "cantidad": 1,
+    "unidad": "comprimido"
+   },
+   "aporte": {
+    "vita": 1512,
+    "vitc": 60,
+    "vitd": 10,
+    "vite": 30,
+    "vitk": 25,
+    "b1": 1.5,
+    "b2": 1.7,
+    "b3": 30,
+    "b6": 2,
+    "b9": 200,
+    "b12": 6,
+    "b5": 10,
+    "ca": 170,
+    "p": 125,
+    "i": 25,
+    "mg": 40,
+    "zn": 5,
+    "se": 3,
+    "cu": 2,
+    "mn": 1,
+    "k": 23
+   },
+   "unidades_aporte": "µg: vita, vitd, vitk, b9, b12, i, se; mg: resto. Vit A informada como acetato + betacaroteno sin separar fracciones (S-SU4). b9 = ácido fólico.",
+   "precio_ars": 23359,
+   "unidades_envase": 60,
+   "vegetariano": null,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 389,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_just_whey",
+   "marca": "Star Nutrition",
+   "nombre": "Just Whey Sin Sabor - 2 Lb",
+   "url": "https://starnutrition.com.ar/products/just-whey-2lb",
+   "porcion": {
+    "cantidad": null,
+    "unidad": "g"
+   },
+   "aporte": {
+    "prot": 25
+   },
+   "precio_ars": 107088,
+   "unidades_envase": null,
+   "nota": "Solo verificado el sello '25 g protein' del envase; tamaño de porción y tabla completa A VERIFICAR (S-SU5). Sin endulzantes: el mejor para cocinar. Lácteo: apto ovo-lacto.",
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": null,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_just_plant",
+   "marca": "Star Nutrition",
+   "nombre": "Just Plant Sin Sabor - 2 Lb (proteína de arveja)",
+   "url": "https://starnutrition.com.ar/products/just-plant-x-2lb",
+   "porcion": {
+    "cantidad": 30,
+    "unidad": "g"
+   },
+   "aporte": {
+    "energia": 122,
+    "prot": 24,
+    "hc": 1,
+    "gras": 2.4,
+    "sat": 0,
+    "fibra": 0.15,
+    "na": 110
+   },
+   "precio_ars": 51059,
+   "unidades_envase": 900,
+   "nota": "Etiqueta: 30 g = 122 kcal, 24 g proteína, 2,4 g grasa, 110 mg Na. 30 porciones (900 g).",
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 1702,
+   "precio_fecha": "2026-12-07"
+  },
+  {
+   "id": "sn_whey_isolate",
+   "marca": "Star Nutrition",
+   "nombre": "Platinum Whey Isolate 2 Lb",
+   "url": "https://starnutrition.com.ar/products/premium-whey-isolate-x-2-lbs",
+   "porcion": {
+    "cantidad": 30,
+    "unidad": "g"
+   },
+   "aporte": {
+    "energia": 108,
+    "prot": 27,
+    "hc": 0.5,
+    "gras": 0.5,
+    "sat": 0,
+    "na": 150,
+    "k": 180
+   },
+   "precio_ars": 130410,
+   "unidades_envase": 900,
+   "nota": "Etiqueta: 30 g = 108 kcal, 27 g proteína; HC y grasa '<1 g' (se carga 0,5 g, S-SU6).",
+   "vegetariano": true,
+   "cita": "Star Nutrition, starnutrition.com.ar, imagen de información nutricional del producto (leída 2026-12-07)",
+   "costo_porcion_ars": 4347,
+   "precio_fecha": "2026-12-07"
+  }
+ ],
+ "alertas": [
+  {
+   "id": "A-SU1",
+   "cuando": "suma diaria de Mg de origen suplemento > 250 mg",
+   "nivel": "rojo",
+   "texto": "Pasaste el límite seguro de magnesio de suplementos (250 mg/día, EFSA). Puede dar diarrea. Bajá la dosis."
+  },
+  {
+   "id": "A-SU2",
+   "cuando": "vitd total del día > 100 µg",
+   "nivel": "rojo",
+   "texto": "Superaste el límite superior de vitamina D (100 µg = 4000 UI/día, EFSA). Solo con indicación médica."
+  },
+  {
+   "id": "A-SU3",
+   "cuando": "se registra sn_d3k2 y no hay 'indicacion_medica' cargada en el suplemento",
+   "nivel": "amarillo",
+   "texto": "Esta cápsula trae 4000 UI de vitamina D, el máximo diario. Usala solo si te la indicó el médico con un análisis."
+  },
+  {
+   "id": "A-SU4",
+   "cuando": "persona=april y promedio 7 d de epa+dha < 250 mg",
+   "nivel": "amarillo",
+   "texto": "Tu omega-3 EPA+DHA está debajo de 250 mg/día (EFSA). Opción vegetariana: aceite de algas."
+  },
+  {
+   "id": "A-SU5",
+   "cuando": "persona=april y 3 días seguidos sin registro de B12 (suplemento)",
+   "nivel": "amarillo",
+   "texto": "No registraste tu B12 hace 3 días."
+  },
+  {
+   "id": "A-SU6",
+   "cuando": "creatina iniciada hace ≤ 14 días (S-SU1)",
+   "nivel": "info",
+   "texto": "Primeras semanas de creatina: es normal subir algo de peso por agua. El ajuste automático de calorías ignora esta suba."
+  },
+  {
+   "id": "A-SU7",
+   "cuando": "hay creatina activa y se carga un análisis con creatinina",
+   "nivel": "info",
+   "texto": "La creatina sube la creatinina en sangre sin dañar el riñón. Contale al médico que la tomás."
+  },
+  {
+   "id": "A-SU8",
+   "cuando": "vitd: último análisis 25(OH)D > 180 días o inexistente y la persona toma vit D > 15 µg/d",
+   "nivel": "amarillo",
+   "texto": "Tomás vitamina D por encima de la recomendación sin análisis reciente. Pedí 25(OH)D."
+  },
+  {
+   "id": "A-SU9",
+   "cuando": "producto con vegetariano=false asignado a april",
+   "nivel": "rojo",
+   "texto": "Este producto no es vegetariano."
+  }
+ ],
+ "referencias_extra": [
+  {
+   "nut": "epa_dha",
+   "sexo": "m",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "AI",
+   "valor": 250,
+   "unidad": "mg",
+   "cita": "EFSA 2017, Dietary Reference Values for nutrients. Summary report. doi:10.2903/sp.efsa.2017.e15121, Tabla de grasas (EPA+DHA 250 mg/d)"
+  },
+  {
+   "nut": "epa_dha",
+   "sexo": "f",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "AI",
+   "valor": 250,
+   "unidad": "mg",
+   "cita": "EFSA 2017, Dietary Reference Values for nutrients. Summary report. doi:10.2903/sp.efsa.2017.e15121, Tabla de grasas (EPA+DHA 250 mg/d)"
+  },
+  {
+   "nut": "epa_dha",
+   "sexo": "m",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "SEGURO",
+   "valor": 5000,
+   "unidad": "mg",
+   "cita": "EFSA NDA 2012, Scientific Opinion on the Tolerable Upper Intake Level of EPA, DHA and DPA. EFSA Journal 10(7):2815, resumen. doi:10.2903/j.efsa.2012.2815",
+   "nota": "Sin UL; hasta 5 g/d EPA+DHA suplementario sin problemas de seguridad en adultos",
+   "fraccion": "suplemento"
+  },
+  {
+   "nut": "epa_dha",
+   "sexo": "f",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "SEGURO",
+   "valor": 5000,
+   "unidad": "mg",
+   "cita": "EFSA NDA 2012, Scientific Opinion on the Tolerable Upper Intake Level of EPA, DHA and DPA. EFSA Journal 10(7):2815, resumen. doi:10.2903/j.efsa.2012.2815",
+   "nota": "Sin UL; hasta 5 g/d EPA+DHA suplementario sin problemas de seguridad en adultos",
+   "fraccion": "suplemento"
+  },
+  {
+   "nut": "vitd",
+   "sexo": "m",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "AI",
+   "valor": 15,
+   "unidad": "µg",
+   "cita": "EFSA 2017, Dietary Reference Values for nutrients. Summary report. doi:10.2903/sp.efsa.2017.e15121, Tabla 9; meta 25(OH)D ≥ 50 nmol/L"
+  },
+  {
+   "nut": "vitd",
+   "sexo": "f",
+   "edadMin": 18,
+   "edadMax": 200,
+   "dieta": "todas",
+   "tipo": "AI",
+   "valor": 15,
+   "unidad": "µg",
+   "cita": "EFSA 2017, Dietary Reference Values for nutrients. Summary report. doi:10.2903/sp.efsa.2017.e15121, Tabla 11; meta 25(OH)D ≥ 50 nmol/L"
+  }
+ ],
+ "regla_fraccion_suplemento": {
+  "descripcion": "Cada registro guarda origen: 'alimento' | 'suplemento'. Los UL con fraccion='suplemento' (Mg 250 mg, ácido fólico 1000 µg, EPA+DHA 5 g) se comparan SOLO contra la suma de registros de origen 'suplemento'. Resuelve el pendiente de UL parciales de referencias_efsa_v0.",
+  "nutrientes": {
+   "mg": "suplemento",
+   "b9": "suplemento",
+   "epa_dha": "suplemento",
+   "vita": "preformada (S-SU4: multivitamínico no separa)"
+  }
+ },
+ "recetas": [
+  {
+   "id": "r_leche_proteica",
+   "nombre": "Leche proteica",
+   "porciones": 1,
+   "ingredientes_g": {
+    "leche descremada": 250,
+    "proteína en polvo (sn_just_whey o sn_just_plant)": 30,
+    "cacao amargo en polvo": 5
+   },
+   "pasos": [
+    "Licuar o batir en shaker 20 s."
+   ]
+  },
+  {
+   "id": "r_mousse_choco",
+   "nombre": "Mousse proteica de chocolate",
+   "porciones": 2,
+   "ingredientes_g": {
+    "yogur griego natural": 340,
+    "proteína en polvo sin sabor": 30,
+    "cacao amargo en polvo": 15,
+    "edulcorante": null
+   },
+   "pasos": [
+    "Mezclar todo hasta que quede liso.",
+    "Heladera 30 min."
+   ]
+  },
+  {
+   "id": "r_mousse_tofu",
+   "nombre": "Mousse de chocolate sin lácteos",
+   "porciones": 3,
+   "ingredientes_g": {
+    "tofu sedoso": 300,
+    "sn_just_plant": 30,
+    "cacao amargo en polvo": 15,
+    "edulcorante": null
+   },
+   "pasos": [
+    "Procesar hasta cremoso.",
+    "Heladera 1 h."
+   ]
+  },
+  {
+   "id": "r_budin_banana",
+   "nombre": "Budín proteico de banana y avena",
+   "porciones": 8,
+   "ingredientes_g": {
+    "banana madura": 240,
+    "huevo": 100,
+    "avena": 80,
+    "proteína en polvo sin sabor": 60,
+    "leche": 100,
+    "polvo de hornear": 5,
+    "cacao amargo en polvo (opcional)": 10
+   },
+   "pasos": [
+    "Pisar bananas, mezclar con huevo y leche.",
+    "Agregar secos.",
+    "Molde chico, horno 180 °C ~35 min (S-SU6: tiempo orientativo)."
+   ]
+  },
+  {
+   "id": "r_panqueques",
+   "nombre": "Panqueques proteicos",
+   "porciones": 1,
+   "ingredientes_g": {
+    "huevo": 50,
+    "avena": 40,
+    "proteína en polvo": 30,
+    "leche": 80
+   },
+   "pasos": [
+    "Licuar.",
+    "Sartén antiadherente, vuelta y vuelta."
+   ]
+  },
+  {
+   "id": "r_overnight",
+   "nombre": "Avena de la noche proteica",
+   "porciones": 1,
+   "ingredientes_g": {
+    "avena": 50,
+    "leche": 150,
+    "yogur natural": 100,
+    "proteína en polvo": 30,
+    "chía": 10
+   },
+   "pasos": [
+    "Mezclar en frasco.",
+    "Heladera toda la noche."
+   ]
+  }
+ ],
+ "recetas_nota": "Los nutrientes de cada receta los calcula la app desde su base de alimentos (ingredientes en g) + la etiqueta del polvo. Ningún valor de receta está escrito a mano.",
+ "supuestos": [
+  {
+   "id": "S-SU1",
+   "dato": "Ventana de retención de agua por creatina excluida de la tendencia de peso",
+   "valor": "14 días",
+   "fuente": "Antonio 2021: retención en los 'primeros días'; Kreider 2017: carga 5-7 d. Ventana de 14 d es decisión de diseño",
+   "estado": "a validar"
+  },
+  {
+   "id": "S-SU2",
+   "dato": "Beneficio de Mg más allá de cubrir la AI; momento de toma",
+   "valor": "Sin beneficio asumido; momento indiferente",
+   "fuente": "NIH ODS no accesible (403); no se leyó metaanálisis",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU3",
+   "dato": "Producto de omega-3 de algas para April",
+   "valor": "Sin elegir",
+   "fuente": "Star no lo vende",
+   "estado": "a definir"
+  },
+  {
+   "id": "S-SU4",
+   "dato": "Fracción de vit A preformada del multivitamínico",
+   "valor": "Desconocida (etiqueta suma acetato + betacaroteno)",
+   "fuente": "Etiqueta Star",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU5",
+   "dato": "Porción y tabla de Just Whey",
+   "valor": "25 g proteína/porción (sello del envase)",
+   "fuente": "Imagen del envase",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU6",
+   "dato": "HC y grasa '<1 g' del isolate; tiempos de horno",
+   "valor": "0,5 g; tiempos orientativos",
+   "fuente": "Etiqueta; práctica culinaria",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU7",
+   "dato": "Intervalo de control de 25(OH)D",
+   "valor": "~3 meses",
+   "fuente": "No leído en fuente primaria esta sesión; lo decide el médico",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU8",
+   "dato": "Conversión 25(OH)D",
+   "valor": "1 ng/mL = 2,496 nmol/L (PM 400,64 g/mol)",
+   "fuente": "Cálculo por masa molar; verificar contra laboratorio",
+   "estado": "a verificar"
+  },
+  {
+   "id": "S-SU9",
+   "dato": "Interacciones con medicamentos (anticoagulantes con K2/omega-3, antibióticos con Mg)",
+   "valor": "No cargadas",
+   "fuente": "NIH ODS bloqueado (403); sin fuente leída",
+   "estado": "a verificar"
+  }
+ ],
+ "nota_publicacion": "Copia para la app (hilo de suplementación). Sin recomendaciones personales; ver el hilo."
+}

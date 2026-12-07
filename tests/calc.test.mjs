@@ -5,6 +5,7 @@ import { nutrientesFDC, nutrientesOFF, convertir, prepararAR, buscarLocal, varia
 import { NUT } from '../app/js/nutrientes.js';
 import * as E from '../app/js/energia.js';
 import * as M from '../app/js/menu.js';
+import * as SU from '../app/js/suplementos.js';
 import { readFileSync } from 'node:fs';
 
 let n = 0;
@@ -305,6 +306,30 @@ t('energía: Mifflin-St Jeor, EER NASEM, objetivo, ajuste y meta automática', (
     metas: [{ id: 'e', persona: 'fede', tipo: 'nutriente', nutId: 'energia', auto: 'energia', min: '', max: '' }] };
   const m = C.metasDe('fede', '2026-12-07', dbM, 'dia')[0]; near(m.max, 3040.6, 0.05); near(m.min, 0.9 * m.max);
   assert.equal(C.metasDe('fede', '2026-12-07', { ...dbM, perfiles: [] }, 'dia').length, 0);
+});
+
+t('suplementos: alertas A-SU, stock y creatina', () => {
+  SU.setCatalogo(JSON.parse(readFileSync(new URL('../app/data/suplementos_v0.json', import.meta.url))));
+  const mgP = SU.producto('sn_mg_polvo'); assert.equal(mgP.aporte.mg, 397);
+  const base = { ...db, registros: [], analisis: [], habitos: [] };
+  const sups = [
+    { id: 'mg', persona: 'fede', nombre: 'Mg polvo', productoId: 'sn_mg_polvo', diario: true, dosis: 1, n: { mg: 397 }, desde: '2026-12-01' },
+    { id: 'd', persona: 'fede', nombre: 'D3K2', productoId: 'sn_d3k2', diario: true, dosis: 1, n: { vitd: 100, vitk: 100 }, desde: '2026-12-01' },
+    { id: 'cr', persona: 'fede', nombre: 'Creatina', productoId: 'sn_creatina', diario: true, dosis: 1, n: {}, desde: '2026-12-01', porcion: { cantidad: 5, unidad: 'g' }, unidades_envase: 300, envases: 1 },
+    { id: 'o3', persona: 'april', nombre: 'Omega 3', productoId: 'sn_omega3', vegetariano: false, diario: true, dosis: 1, n: { epa: 360, dha: 240 }, desde: '2026-12-01' },
+  ];
+  const dbS = { ...base, suplementos: sups, analisis: [{ id: 'a', persona: 'fede', fecha: '2026-12-05', marcador: 'Creatinina', valor: 1.1 }] };
+  const ids = SU.alertasSuplementos('fede', '2026-12-07', dbS).map((a) => a.id);
+  assert.deepEqual(ids, ['A-SU1', 'A-SU3', 'A-SU6', 'A-SU7', 'A-SU8']); // vit D 100 µg no supera 100
+  const idsA = SU.alertasSuplementos('april', '2026-12-07', dbS).map((a) => a.id);
+  assert.deepEqual(idsA, ['A-SU5', 'A-SU9']); // sin comidas no hay promedio de omega-3
+  // stock: 300 g, 5 g/día desde el 1 → al 7 usó 35 g, quedan 265 g = 53 días
+  const st = SU.stock(sups[2], '2026-12-07', dbS); near(st.quedan, 265); near(st.dias, 53);
+  assert.equal(SU.porReponer('2026-12-07', dbS).length, 0);
+  assert.equal(SU.porReponer('2026-12-07', { ...dbS, suplementos: [{ ...sups[2], unidades_envase: 60 }] }).length, 1); // 25 g = 5 días
+  // creatina iniciada el 1/12: la ventana de 14 días toca el ajuste hasta el 15/12
+  assert.ok(SU.creatinaEnVentana('fede', '2026-11-20', '2026-12-03', dbS));
+  assert.equal(SU.creatinaEnVentana('fede', '2026-12-15', '2026-12-28', dbS), null);
 });
 
 console.log(`\n${n} pruebas OK`);

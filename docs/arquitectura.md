@@ -52,6 +52,10 @@ Unidades: masa en g (alimentos) y kg (cuerpo), altura en m, energía en kcal con
 
 Una ausencia de dato **no es cero**: los alimentos guardan solo los nutrientes que informa la fuente, y la pantalla de nutrientes muestra qué fracción de lo comido tiene dato.
 
+### Suplementos (v0.3.5, `suplementos.js`)
+- Catálogo `data/suplementos_v0.json`; suplemento: {productoId, dosis = porciones/día, n = aporte por porción, indicacion_medica, envases, unidades_envase, porcion}.
+- La fracción de suplementos ya está separada en `totalesDia().desdeSup`: los UL de fracción «suplemento» se comparan contra ella (A-SU1).
+
 ### Menú y compras (v0.3.0, `menu.js` puro + `menu-ui.js`)
 - `menu`: {fecha, comida, persona, tipo, refId, g, grupo}. Compartido = un registro por persona con el mismo `grupo`.
 - `semanas`: semanas tipo {nombre, persona|null, items[{dow, comida, persona, tipo, refId, g, grupo}]}.

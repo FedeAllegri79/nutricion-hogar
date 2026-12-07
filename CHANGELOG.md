@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.5 — 2026-12-07
+- Suplementos (spec del hilo de suplementación v0): catálogo Star Nutrition con el aporte de etiqueta por porción, dosis en porciones, «indicado por el médico», envases comprados y stock.
+- Avisos A-SU1 a A-SU9 en Hoy y en Suplementos (magnesio de suplementos > 250 mg, vitamina D, omega-3 y B12 de April, creatina y creatinina, 25(OH)D, productos no vegetarianos).
+- Lista de compras: suplementos con menos de 7 días de stock.
+- Ajuste de energía: no usa los 14 días posteriores al inicio de la creatina (SUPUESTO S-SU1).
+- Perfil: «usa sal yodada».
+
 ## 0.3.4 — 2026-12-07
 - Energía (spec del hilo de ciencia v1): gasto en reposo por Mifflin-St Jeor (alternativas Harris-Benedict revisada, y con % de grasa, MSJ por masa magra y Cunningham), requerimiento EER de NASEM 2023 por categoría de actividad con ± SEPV, objetivo por meta (mantener o bajar con ritmo % del peso por semana) y ajuste por peso real de 14 días, que solo se sugiere.
 - Perfil: actividad diaria (PAL), meta y ritmo. Comidas: marca de día incompleto.

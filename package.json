@@ -1,6 +1,6 @@
 {
   "name": "nutricion-hogar",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "description": "PWA de nutrición y actividad de Fede y April: comidas pesadas, macro y micronutrientes, ejercicio, plan semanal y competencia por cumplimiento de metas, con sincronización cifrada.",
   "type": "module",
