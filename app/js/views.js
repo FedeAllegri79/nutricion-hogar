@@ -10,6 +10,7 @@ import { FUENTES } from './alimentos.js';
 import * as E from './energia.js';
 import { cargarRutinaV0 } from './rutina.js';
 import * as R from './referencias.js';
+import * as MU from './menu-ui.js';
 import { syncCfg, syncStatus, syncNow, link, unlink } from './sync.js';
 
 const COLOR = { fede: 'var(--c-fede)', april: 'var(--c-april)' };
@@ -91,7 +92,7 @@ export function metaLabel(m) {
   const lim = [m.min !== '' && m.min != null ? `≥ ${fmt.n(m.min, 1)}` : '', m.max !== '' && m.max != null ? `≤ ${fmt.n(m.max, 1)}` : ''].filter(Boolean).join(' y ');
   const u = m.tipo === 'nutriente' ? NUT[m.nutId]?.u : m.tipo === 'actividad_min' ? 'min' : m.tipo === 'plan' ? '' : '';
   const t = m.tipo === 'nutriente' ? NUT[m.nutId]?.n : m.tipo === 'habito' ? { agua_l: 'Agua (L)', pasos: 'Pasos', sueno_h: 'Sueño (h)', alcohol_u: 'Alcohol (tragos)' }[m.campo]
-    : m.tipo === 'registro' ? 'Comidas registradas' : m.tipo === 'actividad_min' ? 'Minutos de actividad' : m.tipo === 'sesiones' ? `Sesiones${m.actividad ? ' de ' + F.actLabel(m.actividad) : ''}` : m.tipo === 'plan' ? 'Plan semanal cumplido' : m.tipo === 'aerobico_eq' ? 'Min. equivalentes moderados' : m.tipo === 'fuerza_dias' ? 'Días de fuerza' : m.tipo;
+    : m.tipo === 'registro' ? 'Comidas registradas' : m.tipo === 'actividad_min' ? 'Minutos de actividad' : m.tipo === 'sesiones' ? `Sesiones${m.actividad ? ' de ' + F.actLabel(m.actividad) : ''}` : m.tipo === 'plan' ? 'Plan semanal cumplido' : m.tipo === 'menu' ? 'Menú cumplido' : m.tipo === 'aerobico_eq' ? 'Min. equivalentes moderados' : m.tipo === 'fuerza_dias' ? 'Días de fuerza' : m.tipo;
   return `${t} ${lim} ${u || ''}`.trim();
 }
 const estadoBadge = (s) => `<span class="badge ${s === 'pendiente' ? '' : 'ok'}">${{ hecho: 'hecho', alternativa: 'alternativa', movida: 'otro día', pendiente: 'pendiente' }[s]}</span>`;
@@ -106,6 +107,7 @@ export function vComidas(el) {
   const A = new Map(live('alimentos').map((a) => [a.id, a])), Rc = new Map(live('recetas').map((r) => [r.id, r]));
   const cache = {};
   el.innerHTML = `${personaSeg()}
+    <div class="row" style="gap:8px"><button class="btn sm ghost" data-go="menu">Menú semanal</button><button class="btn sm ghost" data-go="compras">Lista de compras</button></div>
     <div class="card hero"><div class="lbl">${esc(P(p))} · ${esc(D.dayLabel(f))}</div><div class="big num">${n0(t.total.energia || 0)} <span class="small mut">kcal</span></div>
       <div class="small mut">${n0((t.total.energia || 0) * KJ_POR_KCAL)} kJ · P ${n0(t.total.prot || 0)} g · HC ${n0(t.total.hc || 0)} g · G ${n0(t.total.gras || 0)} g · Fibra ${n0(t.total.fibra || 0)} g</div></div>
     ${F.COMIDAS.map((c) => {
@@ -113,11 +115,13 @@ export function vComidas(el) {
       const sub = t.comida[c.v] || {};
       return `<div class="card"><h3>${esc(c.l)}<span class="sp"></span>${regs.length ? `<span class="mut">${n0(sub.energia || 0)} kcal</span>` : ''}<a data-add="${c.v}">+ Agregar</a></h3>
         ${regs.length ? `<ul class="list">${regs.map((r) => { const it = r.tipo === 'receta' ? Rc.get(r.refId) : A.get(r.refId); const nn = C.deRegistro(r, d, cache); return `<li class="li" data-reg="${r.id}"><div class="grow"><div class="t">${esc(it?.nombre || '¿borrado?')}</div><div class="d">${n0(r.g)} g${r.tipo === 'receta' ? ' · receta' : ''}${r.nota ? ' · ' + esc(r.nota) : ''}</div></div><div class="amt small">${n0(nn.energia || 0)} kcal<div class="d">P ${n1(nn.prot || 0)} g</div></div></li>`; }).join('')}</ul>`
-          : `<div class="small mut">Nada todavía. ${c.v !== 'colacion' ? `<button class="linkbtn" data-copiar="${c.v}">Copiar de ayer</button>` : ''}</div>`}</div>`;
+          : `<div class="small mut">Nada todavía. ${c.v !== 'colacion' ? `<button class="linkbtn" data-copiar="${c.v}">Copiar de ayer</button>` : ''}</div>`}${MU.pendientesHtml(p, f, c.v)}</div>`;
     }).join('')}
     ${t.suplementos.length ? `<div class="note">Suplementos del día incluidos en los totales: ${t.suplementos.map((s) => esc(s.nombre)).join(', ')}.</div>` : ''}`;
   bindPersona(el);
   el.onclick = (e) => {
+    const go = e.target.closest('[data-go]'); if (go) return ctx.go(go.dataset.go);
+    const cm = e.target.closest('[data-comi]'); if (cm) return MU.comiLoPlaneado(p, f, cm.dataset.comi);
     const a = e.target.closest('[data-add]'); if (a) return F.nuevoRegistro({ comida: a.dataset.add });
     const r = e.target.closest('[data-reg]'); if (r) return F.formRegistro(byId('registros', r.dataset.reg));
     const cp = e.target.closest('[data-copiar]');
@@ -241,6 +245,7 @@ export function vCompetencia(el) {
 
 /* ================= MÁS ================= */
 const MENU = [
+  ['menu', 'Menú semanal', 'Qué comer, tandas y lista de compras', 'recetas'],
   ['alimentos', 'Alimentos', 'Tu base: USDA, código de barras y propios', 'alimentos'],
   ['recetas', 'Recetas', 'Ingredientes pesados y peso cocido', 'recetas'],
   ['cuerpo', 'Cuerpo', 'Peso, % de grasa y cintura', 'cuerpo'],

@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.3.0 — 2026-12-07
+- Menú semanal (Comidas → Menú semanal): platos por día y comida, compartidos (cantidad de cada uno) o individuales; quitar un plato solo para una persona; repetir de lunes a viernes (vianda) o toda la semana.
+- Semanas tipo reutilizables y «Copiar semana anterior».
+- «Cómo viene la semana»: promedio diario previsto contra las metas diarias de nutrientes (solo avisa) y avisos de «no me gusta» (lista por persona en Perfiles).
+- Lista de compras: suma de ingredientes crudos del menú (las recetas se escalan por gramos planeados ÷ peso cocido), por sector (verdulería, pollería, supermercado, dietética), con paquetes, tildes, agregados a mano y compartir por WhatsApp.
+- Cocinar en tanda: cuántas veces hacer cada receta y sus ingredientes.
+- «Lo comí»: registra lo planeado con un toque. Meta semanal «Cumplir el menú planificado» (≥ 80 %) para la competencia.
+- Arreglo: tamaño de la flecha de «Volver».
+
 ## 0.2.0 — 2026-12-07
 - Rutinas de fuerza (plantillas A/B/C) con cargas por persona, exclusiones y reemplazos, y doble progresión: al registrar desde el plan se proponen series × reps × kg.
 - Plan semanal con hora, rutina, distancia, plan de lluvia, alternativa por persona y marca SUPUESTO. Botón para cargar la rutina propuesta v0.

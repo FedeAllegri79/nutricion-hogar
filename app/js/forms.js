@@ -6,6 +6,7 @@ import { D, esc, fmt } from './util.js';
 import { NUTRIENTES, NUT, GRUPOS } from './nutrientes.js';
 import { buscarFDC, buscarCodigo, FUENTES } from './alimentos.js';
 import { recetaPor100 } from './calc.js';
+import { SECTORES } from './menu.js';
 
 export const COMIDAS = [
   { v: 'desayuno', l: 'Desayuno' }, { v: 'almuerzo', l: 'Almuerzo' }, { v: 'merienda', l: 'Merienda' },
@@ -43,6 +44,11 @@ export function formAlimento(rec = {}) {
         { k: 'nombreOrig', label: 'Nombre en la fuente', show: (v) => v.nombreOrig },
         { k: 'codigo', label: 'Código de barras' },
         { k: 'vegetariano', label: 'Apto ovo-lacto vegetariano', type: 'switch' },
+      ] },
+      { title: 'Compras', fields: [
+        { k: 'sector', label: 'Dónde se compra', type: 'select', opts: SECTORES },
+        { k: 'paquete_g', label: 'Paquete', type: 'num', unit: 'g', hint: 'Peso neto del envase, para que la lista diga cuántos comprar. Vacío = suelto.' },
+        { k: 'paqueteNombre', label: 'Nombre del envase', placeholder: 'paquete, caja, bandeja…', show: (v) => v.paquete_g > 0 },
       ] },
       { title: 'Porciones caseras (una por línea: nombre = gramos)', fields: [{ k: 'porcionesTxt', type: 'textarea', placeholder: 'huevo mediano = 50\ntaza = 160' }] },
       { title: 'Composición por 100 g', note: 'Dejá vacío lo que la fuente no informa: vacío no es cero.', fields: [] },
@@ -324,7 +330,7 @@ export function formHabitos(persona, fecha) {
 /* ---------- Metas y desafíos ---------- */
 const TIPOS_META = {
   dia: [{ v: 'nutriente', l: 'Nutriente en rango' }, { v: 'habito', l: 'Hábito (agua, pasos, sueño, alcohol)' }, { v: 'registro', l: 'Registrar comidas' }, { v: 'actividad_min', l: 'Minutos de actividad' }],
-  semana: [{ v: 'aerobico_eq', l: 'Minutos equivalentes moderados (OMS)' }, { v: 'fuerza_dias', l: 'Días de fuerza' }, { v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
+  semana: [{ v: 'aerobico_eq', l: 'Minutos equivalentes moderados (OMS)' }, { v: 'fuerza_dias', l: 'Días de fuerza' }, { v: 'sesiones', l: 'Sesiones de ejercicio' }, { v: 'actividad_min', l: 'Minutos de actividad' }, { v: 'plan', l: 'Cumplir el plan semanal' }, { v: 'menu', l: 'Cumplir el menú planificado' }, { v: 'nutriente', l: 'Promedio semanal de un nutriente' }],
 };
 const HABITOS = [{ v: 'agua_l', l: 'Agua (L)' }, { v: 'pasos', l: 'Pasos' }, { v: 'sueno_h', l: 'Sueño (h)' }, { v: 'alcohol_u', l: 'Alcohol (tragos)' }];
 export function formMeta(rec = {}) {
@@ -340,7 +346,7 @@ export function formMeta(rec = {}) {
         { k: 'campo', label: 'Hábito', type: 'select', opts: HABITOS, show: (v) => v.tipo === 'habito' },
         { k: 'actividad', label: 'Actividad', type: 'select', opts: ACTIVIDADES, empty: 'cualquiera', show: (v) => v.tipo === 'sesiones' },
       ] },
-      { note: (v) => v.tipo === 'plan' ? 'Para el plan, el valor es la fracción de sesiones hechas: mínimo 0,8 = 80 %.' : v.tipo === 'registro' ? 'Cantidad de comidas distintas registradas en el día.' : 'Dejá vacío el lado que no aplique (por ej. solo máximo para alcohol o sodio).',
+      { note: (v) => ['plan', 'menu'].includes(v.tipo) ? 'El valor es la fracción cumplida (sesiones hechas o comidas del menú registradas): mínimo 0,8 = 80 %.' : v.tipo === 'registro' ? 'Cantidad de comidas distintas registradas en el día.' : 'Dejá vacío el lado que no aplique (por ej. solo máximo para alcohol o sodio).',
         fields: [
           { k: 'min', label: 'Mínimo', type: 'num' },
           { k: 'max', label: 'Máximo', type: 'num' },
@@ -426,7 +432,7 @@ export function formAnalisis(rec = {}) {
 export function formPerfil(persona) {
   openForm({
     title: `Perfil de ${P(persona)}`,
-    rec: { id: persona, ...(byId('perfiles', persona) || {}) },
+    rec: { id: persona, ...(byId('perfiles', persona) || {}), noMeGustaTxt: (byId('perfiles', persona)?.noMeGusta || []).join('\n') },
     groups: [
       { fields: [
         { k: 'sexo', label: 'Sexo', type: 'seg', opts: [{ v: 'm', l: 'Masculino' }, { v: 'f', l: 'Femenino' }] },
@@ -435,8 +441,9 @@ export function formPerfil(persona) {
         { k: 'dieta', label: 'Alimentación', type: 'seg', opts: [{ v: 'omnivora', l: 'Omnívora' }, { v: 'ovolacto', l: 'Ovo-lacto vegetariana' }] },
       ] },
       { fields: [{ k: 'objetivo', label: 'Objetivo', type: 'textarea' }] },
+      { title: 'No me gusta (uno por línea)', note: 'El menú avisa cuando un plato o un ingrediente contiene alguna de estas palabras.', fields: [{ k: 'noMeGustaTxt', type: 'textarea', placeholder: 'aceitunas\ntomate crudo' }] },
     ],
-    onSave: (v) => { upsert('perfiles', v); toast('Perfil guardado'); },
+    onSave: (v) => { v.noMeGusta = String(v.noMeGustaTxt || '').split('\n').map((x) => x.trim()).filter(Boolean); delete v.noMeGustaTxt; upsert('perfiles', v); toast('Perfil guardado'); },
   });
 }
 export function formNombres() {

@@ -13,3 +13,5 @@
 | S-09 | Rutina propuesta v0 (plan, rutinas A/B/C, cargas, horarios, alternativas) | `app/data/rutina_v0.json` | Hilo de rutina; supuestos S-R1 a S-R9 en ese archivo | Plan y metas de actividad | a verificar (se ven con badge SUPUESTO y son editables) |
 | S-10 | MET por actividad | `app/data/met_v0.json` (Compendio 2024); pádel = tenis dobles 15680, 6,0 MET (confirmado por Fede) | Hilo de ciencia | kcal estimadas e intensidad | cerrado |
 | S-11 | Referencias EFSA v0 | No cargadas en la app | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
+| S-12 | Lista de compras | Gramos crudos redondeados hacia arriba a 10 g; receta escalada por g planeados ÷ peso cocido cargado (si falta, peso crudo) | Decisión de diseño | Cantidades a comprar | a verificar con el uso |
+| S-13 | Meta del menú | ≥ 80 % de los ítems del menú registrados (días ≤ hoy), peso 1 | Mismo criterio que el plan semanal | Puntos semanales | a confirmar con Fede |

@@ -230,3 +230,4 @@ main img, main table, main svg { max-width: 100%; }
 .plan-day:last-child { border-bottom: 0; }
 .pending { border: 1px dashed var(--warn); }
 #dlabel { text-transform: none; }
+.linkbtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }

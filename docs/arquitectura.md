@@ -52,6 +52,13 @@ Unidades: masa en g (alimentos) y kg (cuerpo), altura en m, energía en kcal con
 
 Una ausencia de dato **no es cero**: los alimentos guardan solo los nutrientes que informa la fuente, y la pantalla de nutrientes muestra qué fracción de lo comido tiene dato.
 
+### Menú y compras (v0.3.0, `menu.js` puro + `menu-ui.js`)
+- `menu`: {fecha, comida, persona, tipo, refId, g, grupo}. Compartido = un registro por persona con el mismo `grupo`.
+- `semanas`: semanas tipo {nombre, persona|null, items[{dow, comida, persona, tipo, refId, g, grupo}]}.
+- `compras`: tildes `<lunes>_<alimentoId>` y agregados a mano `<lunes>_m_<uid>`.
+- Alimentos suman `sector`, `paquete_g`, `paqueteNombre`; perfiles suman `noMeGusta[]`; registros pueden llevar `menuId`.
+- Un ítem del menú cuenta como comido si hay un registro con su `menuId` o del mismo alimento, persona, fecha y comida.
+
 ## 4. Competencia
 
 Decisión de diseño (no es un valor científico), para que sea justa con metas distintas: cada uno compite contra **sus propias metas**.

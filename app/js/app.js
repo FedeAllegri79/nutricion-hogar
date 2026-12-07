@@ -8,8 +8,9 @@ import { cargarReferencias } from './referencias.js';
 import { cargarMET } from './energia.js';
 import * as V from './views.js';
 import * as F from './forms.js';
+import * as MU from './menu-ui.js';
 
-window.APP_VERSION = '0.2.0';
+window.APP_VERSION = '0.3.0';
 
 const VIEWS = {
   hoy: { t: 'Hoy', f: V.vHoy, dia: true, tab: 'hoy' },
@@ -22,6 +23,8 @@ const VIEWS = {
   recetas: { t: 'Recetas', f: V.vRecetas, tab: 'mas' },
   cuerpo: { t: 'Cuerpo', f: V.vCuerpo, tab: 'mas' },
   metas: { t: 'Metas', f: V.vMetas, tab: 'mas' },
+  menu: { t: 'Menú semanal', f: MU.vMenu, dia: true, tab: 'comidas' },
+  compras: { t: 'Lista de compras', f: MU.vCompras, dia: true, tab: 'comidas' },
   plan: { t: 'Plan semanal', f: V.vPlan, tab: 'actividad' },
   plantillas: { t: 'Rutinas de fuerza', f: V.vPlantillas, tab: 'actividad' },
   suplementos: { t: 'Suplementos', f: V.vSuplementos, tab: 'mas' },
@@ -29,6 +32,7 @@ const VIEWS = {
   perfiles: { t: 'Perfiles', f: V.vPerfiles, tab: 'mas' },
   ajustes: { t: 'Ajustes', f: V.vAjustes, tab: 'mas' },
 };
+const SEMANAL = ['actividad', 'competencia', 'menu', 'compras'];
 const TABS = [['hoy', 'Hoy', 'hoy'], ['comidas', 'Comidas', 'comidas'], ['actividad', 'Actividad', 'actividad'], ['competencia', 'Competencia', 'competencia'], ['mas', 'Más', 'mas']];
 
 // Qué crea el botón "+" según la pantalla
@@ -36,6 +40,7 @@ function fab() {
   const v = ctx.view;
   if (v === 'actividad') return F.formActividad();
   if (v === 'plan') return F.formPlan();
+  if (v === 'menu' || v === 'compras') return MU.nuevoItemMenu();
   if (v === 'plantillas') return F.formPlantilla();
   if (v === 'competencia') return F.formDesafio();
   if (v === 'alimentos') return F.formAlimento();
@@ -57,7 +62,7 @@ function shell() {
   document.querySelector('nav.tabs').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) { ctx.stack = []; ctx.go(b.dataset.tab, {}, false); } };
   document.getElementById('dbar').onclick = (e) => {
     const b = e.target.closest('[data-d]'); if (!b) return;
-    const paso = ['actividad', 'competencia'].includes(ctx.view) ? 7 : 1;
+    const paso = SEMANAL.includes(ctx.view) ? 7 : 1;
     ctx.fecha = D.addDays(ctx.fecha, Number(b.dataset.d) * paso); render();
   };
   document.getElementById('dlabel').onclick = () => { ctx.fecha = D.today(); render(); };
@@ -68,7 +73,7 @@ function paintSync() { const d = document.getElementById('sdot'); if (d) d.class
 
 function etiquetaFecha() {
   const hoy = D.today();
-  if (['actividad', 'competencia'].includes(ctx.view)) { const l = D.lunes(ctx.fecha); return `Semana del ${D.fmt(l).slice(0, 5)} al ${D.fmt(D.addDays(l, 6)).slice(0, 5)}${l !== D.lunes(hoy) ? ' <span class="tiny mut">· volver a hoy</span>' : ''}`; }
+  if (SEMANAL.includes(ctx.view)) { const l = D.lunes(ctx.fecha); return `Semana del ${D.fmt(l).slice(0, 5)} al ${D.fmt(D.addDays(l, 6)).slice(0, 5)}${l !== D.lunes(hoy) ? ' <span class="tiny mut">· volver a hoy</span>' : ''}`; }
   const rel = ctx.fecha === hoy ? 'Hoy, ' : ctx.fecha === D.addDays(hoy, -1) ? 'Ayer, ' : '';
   return `${rel}${esc(D.dayLabel(ctx.fecha))}${ctx.fecha !== hoy ? ' <span class="tiny mut">· volver a hoy</span>' : ''}`;
 }

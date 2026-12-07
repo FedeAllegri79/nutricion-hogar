@@ -5,6 +5,7 @@
 // (listas sin lápidas). Las cantidades de comida van en gramos; los nutrientes en la unidad de nutrientes.js.
 import { NUTRIENTES } from './nutrientes.js';
 import { D } from './util.js';
+import { cumplimientoMenu } from './menu.js';
 
 const IDS = NUTRIENTES.map((x) => x.id);
 const vacio = () => ({});
@@ -206,7 +207,7 @@ const FUERZA = new Set(['kettlebell', 'fuerza']);
 export const esFuerza = (tipo) => FUERZA.has(tipo);
 
 /** Valor medido para una meta semanal. */
-function valorSemana(m, persona, lunes, db) {
+function valorSemana(m, persona, lunes, db, hoy) {
   const dom = D.addDays(lunes, 6);
   if (m.tipo === 'sesiones') return sesiones(persona, lunes, dom, db).filter((a) => !m.actividad || a.tipo === m.actividad).length;
   if (m.tipo === 'actividad_min') return sesiones(persona, lunes, dom, db).reduce((a, s) => a + (Number(s.dur_min) || 0), 0);
@@ -217,6 +218,8 @@ function valorSemana(m, persona, lunes, db) {
   if (m.tipo === 'fuerza_dias') return new Set(sesiones(persona, lunes, dom, db).filter((a) => esFuerza(a.tipo)).map((a) => a.fecha)).size;
   if (m.tipo === 'plan') { const p = planSemana(persona, lunes, db); return p.length ? p.filter((x) => x.estado !== 'pendiente').length / p.length : null; }
   if (m.tipo === 'nutriente') return promedio(persona, lunes, dom, db).n[m.nutId] ?? null;
+  // Fracción del menú planeado que se registró como comido (días hasta hoy).
+  if (m.tipo === 'menu') return cumplimientoMenu(persona, lunes, db, hoy);
   return null;
 }
 
@@ -261,7 +264,7 @@ export function puntosSemana(persona, lunes, db, hoy = '9999-12-31') {
     diarios += e.puntos; dias.push({ fecha: f, puntos: e.puntos, score: e.score });
   }
   const semanales = metasDe(persona, lunes, db, 'semana').map((m) => {
-    const valor = valorSemana(m, persona, lunes, db);
+    const valor = valorSemana(m, persona, lunes, db, hoy);
     const c = valor == null ? 0 : cumplimiento(valor, m.min, m.max);
     return { meta: m, valor, c, puntos: Math.round(100 * (Number(m.peso) || 1) * c) };
   });

@@ -75,6 +75,26 @@ try {
   await pg.click('[data-tab="mas"]'); await pg.click('[data-go="cuerpo"]'); await pg.click('#fab'); await fill('peso_kg', '97,5'); await fill('grasa_pct', 28); await save();
   assert.ok((await main()).includes('97,5'), 'medición');
 
+  // Menú semanal: plato compartido, lista de compras con tilde, "lo comí" y meta de competencia
+  await pg.click('[data-tab="comidas"]'); await pg.click('[data-go="menu"]'); await wait(200);
+  await pg.click('#fab'); await wait(300); await sheet().locator('[data-i]').last().click(); await wait(300);
+  await fill('g_fede', 300); await fill('g_april', 180); await save();
+  let mtxt = await main();
+  assert.ok(/Fede 300 g/.test(mtxt) && /April 180 g/.test(mtxt), 'plato compartido');
+  await pg.click('[data-competir]'); await wait(200);
+  assert.ok(!(await main()).includes('¿Suma a la competencia?'), 'meta menú');
+  await pg.click('[data-go="compras"]'); await wait(200);
+  mtxt = await main(); assert.ok(/480 g/.test(mtxt), 'lista: 300 + 180 g ' + mtxt);
+  await pg.locator('[data-tilde]').first().check(); await wait(200);
+  mtxt = await main(); assert.ok(/0 por comprar/i.test(mtxt), 'tilde ' + mtxt);
+  if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: `${SHOTS}/compras.png`, fullPage: true }); }
+  await pg.click('[data-back]'); await wait(200);
+  if (SHOTS) await pg.screenshot({ path: `${SHOTS}/menu.png`, fullPage: true });
+  await pg.click('[data-tab="comidas"]'); await pg.click('[data-persona="fede"]'); await wait(200);
+  assert.ok((await main()).includes('Del menú'), 'pendiente del menú');
+  await pg.click('[data-comi="cena"]'); await wait(300);
+  assert.ok(!(await main()).includes('Del menú'), 'lo comí');
+
   // Rutina propuesta v0: cargar, ver rutinas de fuerza y registrar una sesión desde el plan con cargas sugeridas
   await pg.click('[data-tab="actividad"]'); await pg.click('[data-go="plan"]'); await pg.click('[data-rutina]'); await wait(600);
   assert.ok((await main()).includes('Full body A'), 'rutina cargada');
@@ -91,7 +111,7 @@ try {
 
   // Recorrer todas las pantallas
   for (const v of ['hoy', 'comidas', 'actividad', 'competencia', 'mas']) { await pg.click(`[data-tab="${v}"]`); await wait(150); assert.ok(!(await main()).includes('Algo falló'), v); }
-  for (const v of ['alimentos', 'recetas', 'cuerpo', 'metas', 'plan', 'suplementos', 'analisis', 'nutrientes', 'perfiles', 'ajustes']) {
+  for (const v of ['menu', 'alimentos', 'recetas', 'cuerpo', 'metas', 'plan', 'suplementos', 'analisis', 'nutrientes', 'perfiles', 'ajustes']) {
     await pg.click('[data-tab="mas"]'); await pg.click(`[data-go="${v}"]`); await wait(150); assert.ok(!(await main()).includes('Algo falló'), v);
   }
   if (SHOTS) {

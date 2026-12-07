@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as C from '../app/js/calc.js';
 import { nutrientesFDC, nutrientesOFF, convertir } from '../app/js/alimentos.js';
 import * as E from '../app/js/energia.js';
+import * as M from '../app/js/menu.js';
 import { readFileSync } from 'node:fs';
 
 let n = 0;
@@ -171,6 +172,56 @@ t('minutos equivalentes moderados (OMS) sin contar fuerza', () => {
     actividades: [{ id: 'a', persona: 'fede', fecha: '2026-12-07', tipo: 'kettlebell', dur_min: 60 }, { id: 'b', persona: 'fede', fecha: '2026-12-12', tipo: 'bici', dur_min: 48 }, { id: 'c', persona: 'fede', fecha: '2026-12-13', tipo: 'caminata', dur_min: 30 }, { id: 'd', persona: 'fede', fecha: '2026-12-13', tipo: 'correr', dur_min: 30 }] };
   const s = C.puntosSemana('fede', '2026-12-07', db2);
   assert.equal(s.semanales[0].valor, 48 * 2 + 30); // bici vigorosa ×2, caminata moderada ×1, correr sin MET = 0
+});
+
+t('menú: ingredientes, tandas y lista de compras', () => {
+  // receta: 200 g lenteja + 100 g arroz → 250 g cocidos. Planeado: 125 + 375 g = 500 g = 2 veces la receta.
+  const lenS = { ...lenteja, nombre: 'Lenteja', sector: 'dietetica', paquete_g: 500, paqueteNombre: 'bolsa' };
+  const arrS = { ...arroz, nombre: 'Arroz', sector: 'supermercado' };
+  const db3 = { ...db, alimentos: [lenS, arrS], compras: [{ id: '2026-12-07_arr', lunes: '2026-12-07', tildado: true }], menu: [
+    { id: 'm1', persona: 'april', fecha: '2026-12-07', comida: 'cena', tipo: 'receta', refId: 'rec', g: 125, grupo: 'x' },
+    { id: 'm2', persona: 'fede', fecha: '2026-12-07', comida: 'cena', tipo: 'receta', refId: 'rec', g: 375, grupo: 'x' },
+    { id: 'm3', persona: 'april', fecha: '2026-12-08', comida: 'almuerzo', tipo: 'alimento', refId: 'len', g: 150 },
+    { id: 'm4', persona: 'april', fecha: '2026-12-14', comida: 'almuerzo', tipo: 'alimento', refId: 'len', g: 999 }, // otra semana
+  ] };
+  const { crudos, tandas } = M.ingredientes(M.menuSemana('2026-12-07', db3), db3);
+  near(crudos.get('len'), 400 + 150); near(crudos.get('arr'), 200);
+  assert.equal(tandas.length, 1); near(tandas[0].factor, 2); assert.equal(tandas[0].porciones, 2);
+  const L = M.listaCompras('2026-12-07', db3);
+  assert.deepEqual(L.grupos.map((g) => g.sector), ['supermercado', 'dietetica']);
+  const len = L.grupos[1].items[0]; assert.equal(len.g, 550); assert.equal(len.paquetes, 2);
+  assert.equal(L.grupos[0].items[0].tildado, true);
+  assert.match(M.textoLista(L, '2026-12-07'), /Lenteja — 550 g \(2 bolsas de 500 g\)/);
+});
+
+t('menú: comí lo planeado, cumplimiento y avisos', () => {
+  const db4 = { ...db, menu: [
+    { id: 'm1', persona: 'april', fecha: '2026-12-07', comida: 'almuerzo', tipo: 'alimento', refId: 'len', g: 150 }, // coincide con r1
+    { id: 'm2', persona: 'april', fecha: '2026-12-07', comida: 'merienda', tipo: 'alimento', refId: 'arr', g: 100 },
+    { id: 'm3', persona: 'april', fecha: '2026-12-09', comida: 'cena', tipo: 'alimento', refId: 'arr', g: 100 },
+  ] };
+  assert.equal(M.pendientes('april', '2026-12-07', db4).map((m) => m.id).join(), 'm2');
+  near(M.cumplimientoMenu('april', '2026-12-07', db4, '2026-12-07'), 0.5); // m3 es futuro: no cuenta
+  near(M.cumplimientoMenu('april', '2026-12-07', db4), 1 / 3);
+  const db5 = { ...db4, metas: [...db4.metas, { id: 'mm', persona: 'april', periodo: 'semana', tipo: 'menu', min: 0.8 }] };
+  near(C.puntosSemana('april', '2026-12-07', db5, '2026-12-07').semanales[0].valor, 0.5);
+  // previsto: día 7 = 150 g lenteja + 100 g arroz; día 9 = 100 g arroz → prot media = (13,53 + 2,69 + 2,69) / 2
+  const a = M.avisosMenu('april', '2026-12-07', db4);
+  assert.equal(a.dias, 2); near(a.prom.prot, (13.53 + 2.69 + 2.69) / 2, 1e-9);
+  assert.equal(a.avisos.find((x) => x.meta.nutId === 'prot').falta.toFixed(3), (20 - a.prom.prot).toFixed(3));
+});
+
+t('menú: no me gusta y semanas tipo', () => {
+  const dbx = { ...db, alimentos: [{ ...lenteja, nombre: 'Lentejas' }, { ...arroz, nombre: 'Aceitunas verdes' }], menu: [] };
+  const its = [{ persona: 'fede', tipo: 'receta', refId: 'rec', fecha: '2026-12-07' }, { persona: 'april', tipo: 'alimento', refId: 'arr', fecha: '2026-12-07' }];
+  assert.equal(M.noMeGusta('fede', its, dbx, ['aceitunas']).length, 1); // ingrediente de la receta
+  assert.equal(M.noMeGusta('april', its, dbx, []).length, 0);
+  const dby = { menu: [{ id: 'a', persona: 'fede', fecha: '2026-12-09', comida: 'cena', tipo: 'alimento', refId: 'len', g: 200, grupo: 'g1' }] };
+  const tipo = { items: M.semanaATipo('2026-12-07', dby) };
+  assert.equal(tipo.items[0].dow, 2);
+  const nueva = M.tipoASemana(tipo, '2026-12-14');
+  assert.equal(nueva[0].fecha, '2026-12-16'); assert.equal(nueva[0].grupo, 'g1@2026-12-14');
+  assert.equal(M.tipoASemana({ items: [{ ...tipo.items[0], grupo: nueva[0].grupo }] }, '2026-12-21')[0].grupo, 'g1@2026-12-21');
 });
 
 console.log(`\n${n} pruebas OK`);

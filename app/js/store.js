@@ -18,6 +18,9 @@ export const COLLS = [
   'metas',        // metas propias que suman puntos (nutriente en rango, sesiones por semana, hábitos)
   'desafios',     // desafíos semanales entre los dos
   'analisis',     // análisis de sangre: marcador, valor, unidad, rango del laboratorio
+  'menu',         // menú planeado: persona, fecha, comida, alimento o receta, gramos; compartido = mismo grupo
+  'semanas',      // semanas tipo reutilizables (ítems por día de la semana)
+  'compras',      // tildes y agregados a mano de la lista de compras; id = '<lunes>_<alimento>'
 ];
 
 export const DEFAULT_CONFIG = {
