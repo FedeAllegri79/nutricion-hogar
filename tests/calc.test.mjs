@@ -1,7 +1,8 @@
 // Pruebas de cálculo (Node 18+, sin dependencias). Datos ficticios.
 import assert from 'node:assert/strict';
 import * as C from '../app/js/calc.js';
-import { nutrientesFDC, nutrientesOFF, convertir } from '../app/js/alimentos.js';
+import { nutrientesFDC, nutrientesOFF, convertir, prepararAR, buscarLocal, variantes, alimentoDeAR, normTxt } from '../app/js/alimentos.js';
+import { NUT } from '../app/js/nutrientes.js';
 import * as E from '../app/js/energia.js';
 import * as M from '../app/js/menu.js';
 import { readFileSync } from 'node:fs';
@@ -222,6 +223,36 @@ t('menú: no me gusta y semanas tipo', () => {
   const nueva = M.tipoASemana(tipo, '2026-12-14');
   assert.equal(nueva[0].fecha, '2026-12-16'); assert.equal(nueva[0].grupo, 'g1@2026-12-14');
   assert.equal(M.tipoASemana({ items: [{ ...tipo.items[0], grupo: nueva[0].grupo }] }, '2026-12-21')[0].grupo, 'g1@2026-12-21');
+});
+
+t('base argentina: estructura, claves y unidades de nutrientes.js', () => {
+  const j = JSON.parse(readFileSync(new URL('../app/data/alimentos_ar_v0.json', import.meta.url)));
+  assert.ok(j.alimentos.length > 1300);
+  const ids = new Set();
+  for (const a of j.alimentos) {
+    assert.ok(!ids.has(a.id), `id repetido ${a.id}`); ids.add(a.id);
+    assert.ok(a.n && a.g && (a.b === 'SARA 2' || a.b === 'ARGENFOODS'));
+    for (const [k, v] of Object.entries(a.v)) { assert.ok(NUT[k], `${a.id}: nutriente desconocido ${k}`); assert.ok(Number.isFinite(v) && v >= 0, `${a.id}.${k}=${v}`); assert.ok(a.o[k], `${a.id}.${k} sin origen`); }
+  }
+  // valores de control leídos en las fuentes
+  const by = Object.fromEntries(j.alimentos.map((a) => [a.id, a]));
+  assert.equal(by['af:504'].v.energia, 114); assert.equal(by['af:504'].v.prot, 22); assert.equal(by['af:504'].o.prot, 'AF'); // ARGENFOODS Carnes.xls
+  assert.equal(by['af:233'].v.fe, 2.73); assert.equal(by['af:233'].o.fe, 'AF'); assert.equal(by['af:233'].o.b12, 'H');
+  const semi = j.alimentos.find((a) => a.n.startsWith('Vacuno, cortes semigrasos') && a.n.endsWith('crudo'));
+  assert.equal(semi.v.energia, 176); assert.equal(semi.v.fe, 2.07); assert.equal(semi.v.zn, 4.82); // SARA 2, Tabla 7.A y 7.B
+  assert.equal(by['af:233'].v.zn, semi.v.zn); // lomo hereda zinc del promedio semigraso
+});
+t('base argentina: búsqueda en español con sinónimos y sin tildes', () => {
+  const b = prepararAR(JSON.parse(readFileSync(new URL('../app/data/alimentos_ar_v0.json', import.meta.url))));
+  assert.equal(normTxt('Vacío, Ñandú'), 'vacio nandu');
+  assert.ok(variantes('bife de chorizo', b.sin).some((v) => v.join(' ') === 'bife angosto'));
+  assert.ok(buscarLocal(b, 'bife de chorizo', 5).every((a) => /bife angosto/i.test(a.n)));
+  assert.ok(buscarLocal(b, 'lomo', 3).some((a) => /^Vacuno, lomo/.test(a.n)));
+  assert.ok(buscarLocal(b, 'aguacate', 3).some((a) => /^Palta/.test(a.n)));
+  assert.ok(buscarLocal(b, 'acelga cruda', 3)[0].n.startsWith('Acelga, cruda'));
+  assert.equal(buscarLocal(b, 'zzzz').length, 0);
+  const x = alimentoDeAR(b.alimentos.find((a) => a.id === 'af:233'));
+  assert.equal(x.fuente, 'argenfoods'); assert.equal(x.fuenteId, 'af:233'); assert.equal(x.n.fe, 2.73); assert.ok(x.heredaDe);
 });
 
 console.log(`\n${n} pruebas OK`);

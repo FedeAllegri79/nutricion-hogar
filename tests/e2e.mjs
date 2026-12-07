@@ -59,6 +59,15 @@ try {
   await sheet().locator('[data-i="0"]').click(); await wait(300); await fill('g', 200); await save();
   assert.ok((await main()).includes('Yogur entero'), 'yogur');
 
+  // Base argentina local (SARA 2 + ARGENFOODS): búsqueda en español con sinónimo
+  await pg.click('#fab'); await sheet().locator('[data-s="ar"]').click(); await sheet().locator('#q').fill('bife de chorizo novillito'); await wait(1500);
+  assert.ok((await sheet().locator('#res').innerText()).includes('bife angosto'), 'sinónimo bife de chorizo');
+  await sheet().locator('#q').fill('lomo fresco'); await wait(1500);
+  assert.ok((await sheet().locator('[data-i="0"]').innerText()).includes('Vacuno, lomo, fresco, crudo'), 'lomo primero');
+  await sheet().locator('[data-i="0"]').click(); await wait(300);
+  await fill('g', 100); await save();
+  assert.ok((await main()).includes('Vacuno, lomo'), 'lomo registrado');
+
   // Puntos del día
   await pg.click('[data-tab="hoy"]'); await wait(300);
   const duo = await pg.locator('.duo').first().innerText();
