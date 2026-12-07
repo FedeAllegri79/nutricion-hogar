@@ -89,6 +89,7 @@ export function vHoy(el) {
   el.querySelectorAll('[data-toma]').forEach((i) => (i.onchange = () => upsert('tomas', { id: `${i.dataset.toma}_${f}`, tomado: i.checked })));
 }
 export function metaLabel(m) {
+  if (m.auto === 'energia') return 'Energía en el objetivo (automática)';
   const lim = [m.min !== '' && m.min != null ? `≥ ${fmt.n(m.min, 1)}` : '', m.max !== '' && m.max != null ? `≤ ${fmt.n(m.max, 1)}` : ''].filter(Boolean).join(' y ');
   const u = m.tipo === 'nutriente' ? NUT[m.nutId]?.u : m.tipo === 'actividad_min' ? 'min' : m.tipo === 'plan' ? '' : '';
   const t = m.tipo === 'nutriente' ? NUT[m.nutId]?.n : m.tipo === 'habito' ? { agua_l: 'Agua (L)', pasos: 'Pasos', sueno_h: 'Sueño (h)', alcohol_u: 'Alcohol (tragos)' }[m.campo]
@@ -117,8 +118,10 @@ export function vComidas(el) {
         ${regs.length ? `<ul class="list">${regs.map((r) => { const it = r.tipo === 'receta' ? Rc.get(r.refId) : A.get(r.refId); const nn = C.deRegistro(r, d, cache); return `<li class="li" data-reg="${r.id}"><div class="grow"><div class="t">${esc(it?.nombre || '¿borrado?')}</div><div class="d">${n0(r.g)} g${r.tipo === 'receta' ? ' · receta' : ''}${r.nota ? ' · ' + esc(r.nota) : ''}</div></div><div class="amt small">${n0(nn.energia || 0)} kcal<div class="d">P ${n1(nn.prot || 0)} g</div></div></li>`; }).join('')}</ul>`
           : `<div class="small mut">Nada todavía. ${c.v !== 'colacion' ? `<button class="linkbtn" data-copiar="${c.v}">Copiar de ayer</button>` : ''}</div>`}${MU.pendientesHtml(p, f, c.v)}</div>`;
     }).join('')}
+    <label class="small mut" style="display:flex;gap:8px;align-items:center;margin:6px 4px"><input type="checkbox" id="incompleto" ${byId('habitos', `${p}_${f}`)?.diaIncompleto ? 'checked' : ''}> Día incompleto (no se usa para ajustar el objetivo de energía)</label>
     ${t.suplementos.length ? `<div class="note">Suplementos del día incluidos en los totales: ${t.suplementos.map((s) => esc(s.nombre)).join(', ')}.</div>` : ''}`;
   bindPersona(el);
+  el.querySelector('#incompleto').onchange = (e) => upsert('habitos', { persona: p, fecha: f, ...(byId('habitos', `${p}_${f}`) || {}), id: `${p}_${f}`, diaIncompleto: e.target.checked });
   el.onclick = (e) => {
     const go = e.target.closest('[data-go]'); if (go) return ctx.go(go.dataset.go);
     const cm = e.target.closest('[data-comi]'); if (cm) return MU.comiLoPlaneado(p, f, cm.dataset.comi);
@@ -259,7 +262,7 @@ const MENU = [
 ];
 export function vMas(el) {
   el.innerHTML = `<div class="grid-menu">${MENU.map(([v, t, s, ic]) => `<button data-go="${v}"><span class="ico" style="background:var(--c-${ic === 'config' ? 'metas' : ic === 'perfil' ? 'hoy' : ic})">${svg(ic)}</span><b>${t}</b><span>${s}</span></button>`).join('')}</div>
-    <div class="callout pending"><b>Pendiente de la memoria técnica:</b> gasto energético (TMB y actividad) y referencias de nutrientes (DRI/EFSA). Hasta entonces las metas se cargan a mano.</div>`;
+    <div class="callout pending"><b>Pendiente de la memoria técnica:</b> referencias de nutrientes (DRI/EFSA). Hasta entonces las metas de nutrientes se cargan a mano. La energía ya se calcula en Perfiles.</div>`;
   el.onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) ctx.go(g.dataset.go); };
 }
 
@@ -326,6 +329,24 @@ export function vAnalisis(el) {
   bindBack(el); bindPersona(el);
   el.onclick = (e) => { const tr = e.target.closest('[data-id]'); if (tr) F.formAnalisis(byId('analisis', tr.dataset.id)); };
 }
+/** Gasto en reposo, requerimiento y objetivo de energía con los datos cargados (spec de ciencia v1). */
+function energiaHtml(p, x) {
+  const hoy = D.today(), m = ultimaMedicion(p);
+  const g = E.gastoReposo(x, m, hoy), o = E.objetivoEnergia(x, m, hoy);
+  if (!g) return '<div class="small mut" style="margin-top:8px">Energía: falta sexo, nacimiento, altura o peso.</div>';
+  const kj = (k) => `${n0(k)} kcal (${fmt.n(k * E.KJ / 1000, 1)} MJ)`;
+  const aj = o ? E.ajusteAdaptativo(p, hoy, db(), o.deficit || 0) : null;
+  const auto = live('metas').some((mm) => mm.persona === p && mm.auto === 'energia');
+  return `<div class="small" style="margin-top:8px"><b>Energía por día</b>
+    <div>En reposo: ${kj(g.kcal)} · ${esc(g.metodo)}</div>
+    ${g.alternativas.map((a) => `<div class="mut">${esc(a.metodo)}: ${n0(a.kcal)} kcal${a.aviso ? ` · ${esc(a.aviso)}` : ''}</div>`).join('')}
+    ${o ? `<div>Requerimiento (EER, ${esc(E.PAL.find((z) => z.v === o.categoria)?.l || '')}): ${kj(o.eer)} ± ${n0(o.sepv)}</div>
+      <div><b>Objetivo: ${o.kcal ? kj(o.kcal) : 'falta el ritmo de pérdida'}</b>${o.deficit ? ` <span class="mut">(déficit ${n0(o.deficit)} kcal)</span>` : ''}</div>
+      ${aj?.get ? `<div>Ajuste por tu peso real (14 días): gasto observado ${n0(aj.get)} kcal → objetivo sugerido ${n0(aj.objetivo)} kcal</div>` : aj?.motivo ? `<div class="mut">Ajuste por peso real: todavía no (${esc(aj.motivo)}).</div>` : ''}
+      ${o.kcal && !auto ? `<button class="linkbtn" data-meta-energia="${p}">Usar el objetivo como meta diaria</button>` : ''}`
+      : '<div class="mut">Requerimiento: elegí la actividad diaria en el perfil.</div>'}
+    <div class="tiny mut">NASEM 2023 (Tabla 5-5) y Mifflin-St Jeor 1990. El gasto de las actividades no se suma: la EER ya lo incluye por la categoría de actividad.</div></div>`;
+}
 /** Qué datos del cálculo de metabolismo y nutrientes ya están cargados (se completan cuando se tengan). */
 function datosCalculo(p, x) {
   const m = ultimaMedicion(p), an = live('analisis').filter((a) => a.persona === p), su = live('suplementos').filter((s) => s.persona === p);
@@ -340,10 +361,14 @@ function datosCalculo(p, x) {
 }
 export function vPerfiles(el) {
   el.innerHTML = `${back()}${PERSONAS.map((p) => { const x = perfil(p) || {}; const ed = edad(p, D.today()); return `<div class="card" data-p="${p}" style="cursor:pointer"><h3><span class="sect-dot" style="background:${COLOR[p]}"></span>${esc(P(p))}<span class="sp"></span><a>Editar ›</a></h3>
-    <div class="small">${[x.sexo ? (x.sexo === 'm' ? 'masculino' : 'femenino') : 'sexo sin cargar', ed != null ? `${ed} años` : 'sin fecha de nacimiento', x.altura_m ? `${fmt.n(x.altura_m, 2)} m` : 'sin altura', x.dieta === 'ovolacto' ? 'ovo-lacto vegetariana' : x.dieta === 'omnivora' ? 'omnívora' : 'alimentación sin cargar'].join(' · ')}</div>${x.objetivo ? `<div class="small mut" style="margin-top:4px">${esc(x.objetivo)}</div>` : ''}${x.aviso ? `<div class="callout pending" style="margin-top:8px"><b>Aviso de salud:</b> ${esc(x.aviso)}</div>` : ''}${datosCalculo(p, x)}</div>`; }).join('')}
+    <div class="small">${[x.sexo ? (x.sexo === 'm' ? 'masculino' : 'femenino') : 'sexo sin cargar', ed != null ? `${ed} años` : 'sin fecha de nacimiento', x.altura_m ? `${fmt.n(x.altura_m, 2)} m` : 'sin altura', x.dieta === 'ovolacto' ? 'ovo-lacto vegetariana' : x.dieta === 'omnivora' ? 'omnívora' : 'alimentación sin cargar'].join(' · ')}</div>${x.objetivo ? `<div class="small mut" style="margin-top:4px">${esc(x.objetivo)}</div>` : ''}${x.aviso ? `<div class="callout pending" style="margin-top:8px"><b>Aviso de salud:</b> ${esc(x.aviso)}</div>` : ''}${datosCalculo(p, x)}${energiaHtml(p, x)}</div>`; }).join('')}
     <div class="note">Estos datos los usa el cálculo de gasto energético y las referencias de nutrientes (memoria técnica). Se completan cuando los tengan: el cálculo se rehace solo cada vez que se cargan. La altura y el peso van medidos, no estimados.</div>`;
   bindBack(el);
-  el.onclick = (e) => { const c = e.target.closest('[data-p]'); if (c) F.formPerfil(c.dataset.p); };
+  el.onclick = (e) => {
+    const me = e.target.closest('[data-meta-energia]');
+    if (me) { const p = me.dataset.metaEnergia; upsert('metas', { id: `energia_${p}`, persona: p, periodo: 'dia', tipo: 'nutriente', nutId: 'energia', auto: 'energia', min: '', max: '', peso: 1, desde: D.today(), nota: 'Automática: entre 90 % y 100 % del objetivo de energía, que se recalcula con cada dato nuevo (SUPUESTO S-E6).' }); toast('Meta de energía creada'); return; }
+    const c = e.target.closest('[data-p]'); if (c) F.formPerfil(c.dataset.p);
+  };
 }
 
 export function vAjustes(el) {

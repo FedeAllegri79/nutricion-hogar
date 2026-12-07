@@ -15,3 +15,8 @@
 | S-11 | Referencias EFSA v0 | No cargadas en la app | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
 | S-12 | Lista de compras | Gramos crudos redondeados hacia arriba a 10 g; receta escalada por g planeados ÷ peso cocido cargado (si falta, peso crudo) | Decisión de diseño | Cantidades a comprar | a verificar con el uso |
 | S-13 | Meta del menú | ≥ 80 % de los ítems del menú registrados (días ≤ hoy), peso 1 | Mismo criterio que el plan semanal | Puntos semanales | a confirmar con Fede |
+| S-E1 | Energía por kg de peso perdido | 7000 kcal/kg | Garthe et al. 2011 p. 99 (hilo de ciencia, spec_energia_v1) | Déficit y ajuste adaptativo | a verificar |
+| S-E2 | Suavizado del peso | Media móvil exponencial α = 0,1 (misma que S-06) | Criterio de método | Ajuste adaptativo | a definir |
+| S-E3 | Propuesta de categoría de actividad (PAL) | No implementada: la elige cada uno | NASEM p. 147: no hay herramienta válida | Objetivo de energía | a aprobar por Fede |
+| S-E4 | Tope de cambio semanal del objetivo | Sin aplicar: el ajuste solo se muestra como sugerencia | Sin fuente | Objetivo de energía | a definir |
+| S-E6 | Rango de la meta automática de energía | 90 % a 100 % del objetivo | Decisión de diseño de la app (puntaje) | Puntos diarios | a confirmar con Fede |

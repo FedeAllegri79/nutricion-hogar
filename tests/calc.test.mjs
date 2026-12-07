@@ -246,4 +246,34 @@ t('rutina v1: bici o correr, movilidad, opcional y descanso', () => {
   near(C.puntosSemana('april', '2026-12-07', sinCorrer).semanales[0].valor, 1); // opcional pendiente no resta
 });
 
+t('energía: Mifflin-St Jeor, EER NASEM, objetivo, ajuste y meta automática', () => {
+  const pf = { id: 'fede', sexo: 'm', nacimiento: '1981-01-01', altura_m: 1.75, pal: 'poco_activo', metaPeso: 'mantener' };
+  const med = { peso_kg: 100 };
+  // Ejemplo NASEM p. 156: varón 45 a, 1,75 m, 100 kg, poco activo → 3040,6 kcal/d
+  const o = E.objetivoEnergia(pf, med, '2026-12-07');
+  near(o.eer, 3040.6, 0.05); near(o.kcal, o.eer); near(o.descenso_casi_todos, 3040.6 - 1.96 * 342, 0.05);
+  near(E.gastoReposo(pf, med, '2026-12-07').kcal, 10 * 100 + 6.25 * 175 - 5 * 45 + 5);
+  near(E.gastoReposo({ ...pf, sexo: 'f' }, med, '2026-12-07').kcal, 10 * 100 + 6.25 * 175 - 5 * 45 - 161);
+  const b = E.objetivoEnergia({ ...pf, metaPeso: 'bajar', ritmo_pct: 0.7 }, med, '2026-12-07');
+  near(b.deficit, 0.007 * 100 * 7000 / 7); near(b.kcal, b.eer - 700);
+  assert.equal(E.objetivoEnergia({ ...pf, metaPeso: 'bajar' }, med, '2026-12-07').kcal, null); // sin ritmo
+  assert.equal(E.gastoReposo({ ...pf, altura_m: '' }, med, '2026-12-07'), null);
+  assert.equal(E.objetivoEnergia({ ...pf, pal: '' }, med, '2026-12-07'), null);
+  // Ajuste: 14 días de 2500 kcal y la tendencia baja → gasto observado = 2500 − Δ·7000/14
+  const al = { id: 'x', n: { energia: 100 } };
+  const regs = [], meds = [];
+  for (let i = 1; i <= 15; i++) { const f = `2026-11-${String(i + 8).padStart(2, '0')}`; if (i > 1) regs.push({ id: 'r' + i, persona: 'fede', fecha: f, comida: 'cena', tipo: 'alimento', refId: 'x', g: 2500 }); }
+  meds.push({ id: 'm0', persona: 'fede', fecha: '2026-11-09', peso_kg: 100 }, { id: 'm1', persona: 'fede', fecha: '2026-11-23', peso_kg: 99 });
+  const dbE = { ...db, alimentos: [al], registros: regs, mediciones: meds, suplementos: [], habitos: [] };
+  const a = E.ajusteAdaptativo('fede', '2026-11-24', dbE, 500);
+  const delta = C.tendencia(meds).at(-1).t - 100; // α = 0,1 → −0,1 kg
+  near(a.delta_kg, delta); near(a.get, 2500 - delta * 7000 / 14); near(a.objetivo, a.get - 500);
+  assert.match(E.ajusteAdaptativo('fede', '2026-11-24', { ...dbE, habitos: [{ id: 'fede_2026-11-15', diaIncompleto: true }] }).motivo, /incompleto/);
+  // Meta automática: rango [0,9·objetivo, objetivo]
+  const dbM = { ...db, perfiles: [pf], mediciones: [{ persona: 'fede', fecha: '2026-12-01', peso_kg: 100 }], metaEnergia: E.metaEnergia,
+    metas: [{ id: 'e', persona: 'fede', tipo: 'nutriente', nutId: 'energia', auto: 'energia', min: '', max: '' }] };
+  const m = C.metasDe('fede', '2026-12-07', dbM, 'dia')[0]; near(m.max, 3040.6, 0.05); near(m.min, 0.9 * m.max);
+  assert.equal(C.metasDe('fede', '2026-12-07', { ...dbM, perfiles: [] }, 'dia').length, 0);
+});
+
 console.log(`\n${n} pruebas OK`);

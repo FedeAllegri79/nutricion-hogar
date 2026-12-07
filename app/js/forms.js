@@ -7,6 +7,7 @@ import { NUTRIENTES, NUT, GRUPOS } from './nutrientes.js';
 import { buscarFDC, buscarCodigo, FUENTES } from './alimentos.js';
 import { recetaPor100 } from './calc.js';
 import { SECTORES } from './menu.js';
+import { PAL } from './energia.js';
 
 export const COMIDAS = [
   { v: 'desayuno', l: 'Desayuno' }, { v: 'almuerzo', l: 'Almuerzo' }, { v: 'merienda', l: 'Merienda' },
@@ -444,6 +445,11 @@ export function formPerfil(persona) {
         { k: 'nacimiento', label: 'Nacimiento', type: 'date' },
         { k: 'altura_m', label: 'Altura', type: 'num', unit: 'm', hint: 'Medida descalzo, en metros (ej. 1,76).' },
         { k: 'dieta', label: 'Alimentación', type: 'seg', opts: [{ v: 'omnivora', l: 'Omnívora' }, { v: 'ovolacto', l: 'Ovo-lacto vegetariana' }] },
+      ] },
+      { title: 'Energía', note: 'Actividad física diaria según NASEM 2023 (Tabla 5-4: rangos de PAL). No hay una herramienta válida para clasificarla (NASEM p. 147): elegí la que mejor te describa; el peso real corrige el objetivo.', fields: [
+        { k: 'pal', label: 'Actividad diaria', type: 'select', opts: PAL.map((x) => ({ v: x.v, l: `${x.l} (PAL ${x.pal})` })) },
+        { k: 'metaPeso', label: 'Meta', type: 'seg', opts: [{ v: 'mantener', l: 'Mantener' }, { v: 'bajar', l: 'Bajar grasa' }] },
+        { k: 'ritmo_pct', label: 'Ritmo', type: 'num', unit: '% peso/sem', show: (v) => v.metaPeso === 'bajar', hint: 'Fracción del peso a perder por semana. El hilo de ciencia recomienda 0,7 %; lo decidís vos.' },
       ] },
       { fields: [{ k: 'objetivo', label: 'Objetivo', type: 'textarea' }] },
       { title: 'Aviso de salud', note: 'Se ve en el perfil y se sincroniza cifrado. No se publica en ningún lado.', fields: [{ k: 'aviso', type: 'textarea', placeholder: 'Ej.: indicación del médico o kinesiólogo antes de cargar peso' }] },

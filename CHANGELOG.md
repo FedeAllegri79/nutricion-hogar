@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.3.4 — 2026-12-07
+- Energía (spec del hilo de ciencia v1): gasto en reposo por Mifflin-St Jeor (alternativas Harris-Benedict revisada, y con % de grasa, MSJ por masa magra y Cunningham), requerimiento EER de NASEM 2023 por categoría de actividad con ± SEPV, objetivo por meta (mantener o bajar con ritmo % del peso por semana) y ajuste por peso real de 14 días, que solo se sugiere.
+- Perfil: actividad diaria (PAL), meta y ritmo. Comidas: marca de día incompleto.
+- Meta diaria automática de energía que se recalcula con cada dato nuevo (90–100 % del objetivo, SUPUESTO S-E6).
+
 ## 0.3.2 — 2026-12-07
 - Rutina propuesta v1 (hilo de rutina): bici de Fede martes y jueves, alternativas por persona, sesión opcional de April, tipo «bici o correr», rutina M de movilidad al final de las sesiones, reemplazos de ejercicios de Fede.
 - Metas por persona: Fede aeróbico ≥ 250 min, fuerza ≥ 2 d y movilidad ≥ 2 d; April ≥ 150 min equivalentes moderados y fuerza ≥ 2 d.

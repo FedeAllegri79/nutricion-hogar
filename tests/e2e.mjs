@@ -37,7 +37,7 @@ try {
   // Perfil de April
   await pg.click('[data-tab="mas"]'); await pg.click('[data-go="perfiles"]'); await pg.click('[data-p="april"]');
   await sheet().locator('[data-segk="sexo"][data-val="f"]').click(); await sheet().locator('[data-segk="dieta"][data-val="ovolacto"]').click();
-  await fill('altura_m', '1,67'); await save();
+  await fill('altura_m', '1,67'); await fill('nacimiento', '2000-06-25'); await sheet().locator('select[data-k="pal"]').selectOption('activo'); await save();
   assert.ok((await main()).includes('ovo-lacto'), 'perfil');
 
   // Meta diaria de proteína para April
@@ -74,6 +74,12 @@ try {
   // Medición
   await pg.click('[data-tab="mas"]'); await pg.click('[data-go="cuerpo"]'); await pg.click('#fab'); await fill('peso_kg', '97,5'); await fill('grasa_pct', 28); await save();
   assert.ok((await main()).includes('97,5'), 'medición');
+  await pg.click('[data-persona="april"]'); await pg.click('#fab'); await fill('peso_kg', 58); await save();
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="perfiles"]'); await wait(200);
+  let ptxt = await main(); assert.ok(/En reposo: [\d.]+ kcal/.test(ptxt) && /Requerimiento \(EER, Activo\)/.test(ptxt), 'energía ' + ptxt);
+  await pg.click('[data-meta-energia="april"]'); await wait(200);
+  assert.ok(!(await main()).includes('Usar el objetivo como meta diaria'), 'meta energía');
+  if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: `${SHOTS}/perfiles.png`, fullPage: true }); }
 
   // Menú semanal: plato compartido, lista de compras con tilde, "lo comí" y meta de competencia
   await pg.click('[data-tab="comidas"]'); await pg.click('[data-go="menu"]'); await wait(200);

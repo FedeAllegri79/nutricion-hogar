@@ -1,7 +1,7 @@
 // Estado de la app, persistencia en IndexedDB y fusión por registro (para sincronizar dos teléfonos).
 // Misma arquitectura que finanzas-hogar: cada registro lleva id, updatedAt (reloj híbrido), by y, si se borró, deleted.
 import { uid } from './util.js';
-import { intensidad } from './energia.js';
+import { intensidad, metaEnergia } from './energia.js';
 
 export const COLLS = [
   'perfiles',     // id = 'fede' | 'april': sexo, nacimiento, altura_m, dieta, objetivo
@@ -200,6 +200,6 @@ export async function load() {
 /** Todas las colecciones sin lápidas, en la forma que espera calc.js. Se recalcula solo si hubo cambios. */
 let dbCache = null, dbRev = -1;
 export function db() {
-  if (dbRev !== rev || !dbCache) { dbCache = Object.fromEntries(COLLS.map((c) => [c, live(c)])); dbCache.intensidad = intensidad; dbRev = rev; }
+  if (dbRev !== rev || !dbCache) { dbCache = Object.fromEntries(COLLS.map((c) => [c, live(c)])); dbCache.intensidad = intensidad; dbCache.metaEnergia = metaEnergia; dbRev = rev; }
   return dbCache;
 }

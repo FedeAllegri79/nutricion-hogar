@@ -100,8 +100,12 @@ export function cumplimiento(valor, min, max) {
 }
 
 const vigente = (m, fecha) => !m.pausada && (!m.desde || fecha >= m.desde) && (!m.hasta || fecha <= m.hasta);
+/** Metas vigentes. Las automáticas de energía (auto = 'energia') toman el rango del objetivo calculado con los datos
+ *  cargados ese día; si faltan datos, no cuentan. */
 export const metasDe = (persona, fecha, db, periodo) =>
-  (db.metas || []).filter((m) => m.persona === persona && vigente(m, fecha) && (periodo ? (m.periodo || 'dia') === periodo : true));
+  (db.metas || []).filter((m) => m.persona === persona && vigente(m, fecha) && (periodo ? (m.periodo || 'dia') === periodo : true))
+    .map((m) => { if (m.auto !== 'energia') return m; const r = db.metaEnergia?.(persona, fecha, db); return r ? { ...m, ...r } : null; })
+    .filter(Boolean);
 
 /** Valor medido para una meta diaria. null = sin dato. */
 function valorDia(m, persona, fecha, db, tot) {
