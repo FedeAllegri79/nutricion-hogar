@@ -6,6 +6,8 @@ import { NUT } from '../app/js/nutrientes.js';
 import * as E from '../app/js/energia.js';
 import * as M from '../app/js/menu.js';
 import * as SU from '../app/js/suplementos.js';
+import * as R from '../app/js/referencias.js';
+import { alertasNutrientes, FACTOR_FE_VEG } from '../app/js/criticos.js';
 import { readFileSync } from 'node:fs';
 
 let n = 0;
@@ -330,6 +332,29 @@ t('suplementos: alertas A-SU, stock y creatina', () => {
   // creatina iniciada el 1/12: la ventana de 14 días toca el ajuste hasta el 15/12
   assert.ok(SU.creatinaEnVentana('fede', '2026-11-20', '2026-12-03', dbS));
   assert.equal(SU.creatinaEnVentana('fede', '2026-12-15', '2026-12-28', dbS), null);
+});
+
+t('referencias NASEM y críticos vegetarianos', () => {
+  R.setReferencias(JSON.parse(readFileSync(new URL('../app/data/referencias.json', import.meta.url))));
+  const april = { id: 'april', sexo: 'f', dieta: 'ovolacto', salYodada: false };
+  const r = R.referencia('fe', april, 26); assert.equal(r.RDA.valor, 18); assert.equal(r.UL.valor, 45);
+  assert.equal(R.referencia('fe', april, 35).RDA, undefined); // la tabla cargada es solo 19-30 años
+  assert.equal(R.referencia('agua', april, 26).AI, undefined); // agua en L ≠ g de la app
+  assert.equal(R.fraccionUL(R.referencia('mg', april, 26).UL), 'suplemento');
+  assert.equal(R.fraccionUL(R.referencia('b9', april, 26).UL), 'suplemento');
+  assert.equal(R.fraccionUL(R.referencia('fe', april, 26).UL), 'total');
+  assert.equal(R.referencia('na', april, 26).CDRR.valor, 2300);
+  near(18 * FACTOR_FE_VEG, 32.4, 1e-9);
+  // Día con 150 g de lenteja (Fe 5 mg) + suplemento de Mg 397 mg: UL de Mg (solo suplementos) superado; críticos bajos
+  const dbA = { ...db, registros: [db.registros[0]], analisis: [], habitos: [],
+    suplementos: [{ id: 'mg', persona: 'april', nombre: 'Mg', diario: true, dosis: 1, n: { mg: 397 }, desde: '2026-12-01' }] };
+  const ref = (id) => R.referencia(id, april, 26);
+  const ids = alertasNutrientes('april', '2026-12-07', dbA, april, ref, R.fraccionUL).map((a) => a.id);
+  assert.deepEqual(ids, ['UL-mg', 'V-B12', 'V-FE', 'V-ALA', 'V-VITD', 'V-I']);
+  const conB12 = { ...dbA, suplementos: [...dbA.suplementos, { id: 'b', persona: 'april', nombre: 'B12', diario: true, dosis: 1, n: { b12: 1000 }, desde: '2026-12-01' }] };
+  assert.ok(!alertasNutrientes('april', '2026-12-07', conB12, { ...april, salYodada: true }, ref, R.fraccionUL).some((a) => ['V-B12', 'V-I'].includes(a.id)));
+  // omnívoro: solo límites, sin reglas de vegetarianos
+  assert.deepEqual(alertasNutrientes('april', '2026-12-07', dbA, { ...april, dieta: 'omnivora' }, ref, R.fraccionUL).map((a) => a.id), ['UL-mg']);
 });
 
 console.log(`\n${n} pruebas OK`);

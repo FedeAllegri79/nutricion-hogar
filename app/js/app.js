@@ -11,7 +11,7 @@ import * as V from './views.js';
 import * as F from './forms.js';
 import * as MU from './menu-ui.js';
 
-window.APP_VERSION = '0.3.5';
+window.APP_VERSION = '0.3.6';
 
 const VIEWS = {
   hoy: { t: 'Hoy', f: V.vHoy, dia: true, tab: 'hoy' },

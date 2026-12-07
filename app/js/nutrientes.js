@@ -18,6 +18,7 @@ export const NUTRIENTES = [
   { id: 'mono', n: 'Monoinsaturadas', u: 'g', g: 'lipido', fdc: ['645'], off: ['monounsaturated-fat', 1] },
   { id: 'poli', n: 'Poliinsaturadas', u: 'g', g: 'lipido', fdc: ['646'], off: ['polyunsaturated-fat', 1] },
   { id: 'trans', n: 'Grasas trans', u: 'g', g: 'lipido', fdc: ['605'], off: ['trans-fat', 1] },
+  { id: 'la', n: 'Omega-6 linoleico LA (18:2)', u: 'g', g: 'lipido', fdc: ['675', '618'], off: ['linoleic-acid', 1] },
   { id: 'ala', n: 'Omega-3 ALA (18:3)', u: 'g', g: 'lipido', fdc: ['851', '619'], off: ['alpha-linolenic-acid', 1] },
   { id: 'epa', n: 'Omega-3 EPA (20:5)', u: 'g', g: 'lipido', fdc: ['629'], off: ['eicosapentaenoic-acid', 1] },
   { id: 'dha', n: 'Omega-3 DHA (22:6)', u: 'g', g: 'lipido', fdc: ['621'], off: ['docosahexaenoic-acid', 1] },
@@ -52,7 +53,7 @@ export const NUTRIENTES = [
 export const NUT = Object.fromEntries(NUTRIENTES.map((x) => [x.id, x]));
 export const GRUPOS = { macro: 'Energía y macros', lipido: 'Lípidos', mineral: 'Minerales', vitamina: 'Vitaminas' };
 /** Nutrientes críticos en dietas ovo-lacto vegetarianas: se destacan en la vista de April.
- *  SUPUESTO S-04: lista a confirmar con las fuentes del hilo de ciencia (no es un valor normativo). */
+ *  Lista confirmada por el hilo de ciencia (spec_vegetariana_v1, Melina 2016); reglas de alerta en criticos.js. */
 export const CRITICOS_VEG = ['b12', 'fe', 'zn', 'i', 'ca', 'vitd', 'ala', 'epa', 'dha', 'prot'];
 /** 1 kcal = 4,184 kJ (caloría termoquímica). La app guarda kcal porque así vienen todas las fuentes y se muestra también en kJ. */
 export const KJ_POR_KCAL = 4.184;

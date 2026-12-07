@@ -12,7 +12,7 @@
 | S-08 | Perímetro de cintura en cm | cm | Unidad habitual de la cinta | Ninguno | a confirmar |
 | S-09 | Rutina propuesta v1 (plan, rutinas A/B/C y movilidad M, cargas, horarios, alternativas por persona) | `app/data/rutina_v1.json` (copia sin datos de salud) | Hilo de rutina; supuestos S-R1 a S-R11 en ese archivo | Plan y metas de actividad | a verificar (se ven con badge SUPUESTO y son editables) |
 | S-10 | MET por actividad | `app/data/met_v0.json` (Compendio 2024); pádel = tenis dobles 15680, 6,0 MET (confirmado por Fede) | Hilo de ciencia | kcal estimadas e intensidad | cerrado |
-| S-11 | Referencias EFSA v0 | No cargadas en la app | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
+| S-11 | Referencias | NASEM 2019 cargadas (v0.3.6, solo 19-30 años); EFSA solo como comparación en el hilo de ciencia | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
 | S-12 | Lista de compras | Gramos crudos redondeados hacia arriba a 10 g; receta escalada por g planeados ÷ peso cocido cargado (si falta, peso crudo) | Decisión de diseño | Cantidades a comprar | a verificar con el uso |
 | S-13 | Meta del menú | ≥ 80 % de los ítems del menú registrados (días ≤ hoy), peso 1 | Mismo criterio que el plan semanal | Puntos semanales | a confirmar con Fede |
 | S-E1 | Energía por kg de peso perdido | 7000 kcal/kg | Garthe et al. 2011 p. 99 (hilo de ciencia, spec_energia_v1) | Déficit y ajuste adaptativo | a verificar |
@@ -26,3 +26,5 @@
 | S-AL5 | Estado de los cortes INTA (gordura 1 y 2) y de cerdo/cordero/pollo con notas (1)–(3) | Crudos | ARGENFOODS no informa el estado; los valores son de tejido sin grasa externa | Heredan del promedio crudo | a verificar |
 | S-AL6 | Suplementos de SARA 2 (Tabla 26) | Excluidos de la base de la app | Vienen cada 100 unidades, no cada 100 g; los maneja el módulo de suplementos | 24 ítems | cerrado |
 | S-SU | Suplementos (S-SU1 a S-SU8) | Ver `app/data/suplementos_v0.json` → supuestos | Hilo de suplementación | Avisos, stock y ajuste de energía | a verificar |
+| S-V1 | Factor de hierro ×1,8 para vegetarianos | Se muestra, no se aplica | IOM 2001 vía Melina 2016 p. 1971 | Aviso de hierro de April | a definir por Fede |
+| S-V3 | Alertas de críticos | Promedio de los últimos 7 días con comidas registradas | Criterio de la app | Avisos de Hoy | a confirmar |

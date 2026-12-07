@@ -12,6 +12,7 @@ import { cargarRutina } from './rutina.js';
 import * as R from './referencias.js';
 import * as MU from './menu-ui.js';
 import * as SU from './suplementos.js';
+import { alertasNutrientes } from './criticos.js';
 import { syncCfg, syncStatus, syncNow, link, unlink } from './sync.js';
 
 const COLOR = { fede: 'var(--c-fede)', april: 'var(--c-april)' };
@@ -33,15 +34,17 @@ function nutBar(id, v, persona, fecha) {
   const obj = m?.min || m?.max || ref.RDA?.valor || ref.PRI?.valor || ref.AI?.valor;
   const c = m ? C.cumplimiento(v, m.min, m.max) : null;
   const color = c == null ? 'var(--c-nutrientes)' : c >= 1 ? 'var(--pos)' : c >= 0.8 ? 'var(--warn)' : 'var(--neg)';
-  const obTxt = m ? [m.min ? `≥ ${fmt.n(m.min, 1)}` : '', m.max ? `≤ ${fmt.n(m.max, 1)}` : ''].filter(Boolean).join(' y ') : obj ? `ref. ${fmt.n(obj, 1)}` : '';
+  const lim = ref.CDRR ? `reducir > ${fmt.n(ref.CDRR.valor, 0)}` : ref.UL && R.fraccionUL(ref.UL) === 'total' ? `máx. ${fmt.n(ref.UL.valor, 1)}` : '';
+  const obTxt = m ? [m.min ? `≥ ${fmt.n(m.min, 1)}` : '', m.max ? `≤ ${fmt.n(m.max, 1)}` : ''].filter(Boolean).join(' y ') : [obj ? `${ref.RDA ? 'RDA' : ref.AI ? 'AI' : 'ref.'} ${fmt.n(obj, 1)}` : '', lim].filter(Boolean).join(' · ');
   return `<div class="nut-row"><div><div>${esc(NUT[id].n)}</div>${obj ? progress((v || 0) / obj, color) : ''}</div><div class="right num">${conU(id, v)}</div><div class="right tiny mut">${esc(obTxt)}</div></div>`;
 }
 
 /* ================= HOY ================= */
 const NIVEL = { rojo: 'bad', amarillo: 'w', info: '' };
 function alertasHtml(p, f) {
-  const al = SU.alertasSuplementos(p, f, db());
-  return al.length ? `<div class="card"><h3>Avisos de suplementos</h3>${al.map((a) => `<div class="small" style="padding:3px 0"><span class="badge ${NIVEL[a.nivel] ?? ''}">${esc(a.id)}</span> ${esc(a.texto)}</div>`).join('')}<div class="note">Información educativa del hilo de suplementación, no reemplaza al médico.</div></div>` : '';
+  const pf = perfil(p), ed = edad(p, f);
+  const al = [...alertasNutrientes(p, f, db(), pf, (id) => R.referencia(id, pf, ed), R.fraccionUL), ...SU.alertasSuplementos(p, f, db())];
+  return al.length ? `<div class="card"><h3>Avisos de nutrientes y suplementos</h3>${al.map((a) => `<div class="small" style="padding:3px 0"><span class="badge ${NIVEL[a.nivel] ?? ''}">${esc(a.id)}</span> ${esc(a.texto)}</div>`).join('')}<div class="note">Referencias NASEM 2019; reglas de vegetarianos de Melina 2016; suplementos del hilo de suplementación. Información educativa, no reemplaza al médico.</div></div>` : '';
 }
 export function vHoy(el) {
   const p = ctx.persona, f = ctx.fecha, d = db();
@@ -70,7 +73,7 @@ export function vHoy(el) {
 
     ${veg ? `<div class="card"><h3><span class="sect-dot" style="background:var(--c-nutrientes)"></span>Críticos en dieta vegetariana</h3>
       ${CRITICOS_VEG.filter((id) => id !== 'prot').map((id) => nutBar(id, tot[id], p, f)).join('')}
-      <div class="note">${R.listo() ? 'Referencias según la tabla cargada.' : 'Las referencias (DRI/EFSA) las carga la memoria técnica; hasta entonces solo se ven tus metas.'} Incluye suplementos.</div></div>` : ''}
+      <div class="note">${R.listo() ? 'Referencias: NASEM 2019 (RDA o AI; UL y CDRR como límite).' : 'Las referencias (DRI/EFSA) las carga la memoria técnica; hasta entonces solo se ven tus metas.'} Incluye suplementos.</div></div>` : ''}
 
     <div class="card"><h3><span class="sect-dot" style="background:var(--c-metas)"></span>Metas del día<span class="sp"></span><a data-go="metas">Editar ›</a></h3>
       ${ev.items.length ? ev.items.map((x) => `<div class="row small" style="padding:4px 0"><span class="grow">${esc(metaLabel(x.meta))}</span><span class="num">${x.valor == null ? '<span class="mut">sin dato</span>' : fmt.n(x.valor, 1)}</span><span class="badge ${x.c >= 1 ? 'ok' : x.c >= 0.8 ? 'w' : 'bad'}">${Math.round(x.c * 100)} %</span></div>`).join('') : '<div class="empty small">Sin metas diarias</div>'}
@@ -269,7 +272,7 @@ const MENU = [
 ];
 export function vMas(el) {
   el.innerHTML = `<div class="grid-menu">${MENU.map(([v, t, s, ic]) => `<button data-go="${v}"><span class="ico" style="background:var(--c-${ic === 'config' ? 'metas' : ic === 'perfil' ? 'hoy' : ic})">${svg(ic)}</span><b>${t}</b><span>${s}</span></button>`).join('')}</div>
-    <div class="callout pending"><b>Pendiente de la memoria técnica:</b> referencias de nutrientes (DRI/EFSA). Hasta entonces las metas de nutrientes se cargan a mano. La energía ya se calcula en Perfiles.</div>`;
+    <div class="callout pending"><b>Ciencia cargada:</b> energía (Perfiles) y referencias de nutrientes NASEM 2019 para 19 a 30 años (barras de Nutrientes y avisos de Hoy).</div>`;
   el.onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) ctx.go(g.dataset.go); };
 }
 

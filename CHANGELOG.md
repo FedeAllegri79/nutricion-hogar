@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.3.6 — 2026-12-07
+- Referencias de nutrientes NASEM 2019 (DRI Summary Tables, 19 a 30 años; hilo de ciencia): RDA o AI en las barras de Nutrientes, UL como máximo y CDRR de sodio como «reducir si supera». Los UL de fracción (Mg, niacina, folato, vit E) se comparan solo con suplementos y formas sintéticas; el de vit A preformada no se evalúa (la app no separa esa fracción).
+- Avisos de críticos en dieta ovo-lacto (Melina 2016): B12 sin suplemento, hierro (con el dato ×1,8 aparte, S-V1), omega-3 ALA y cociente LA/ALA, vitamina D y yodo sin sal yodada. Promedio de 7 días.
+- Nutriente nuevo: ácido linoleico (LA).
+
 ## 0.3.5 — 2026-12-07
 - Suplementos (spec del hilo de suplementación v0): catálogo Star Nutrition con el aporte de etiqueta por porción, dosis en porciones, «indicado por el médico», envases comprados y stock.
 - Avisos A-SU1 a A-SU9 en Hoy y en Suplementos (magnesio de suplementos > 250 mg, vitamina D, omega-3 y B12 de April, creatina y creatinina, 25(OH)D, productos no vegetarianos).
