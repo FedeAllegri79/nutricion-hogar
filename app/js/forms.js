@@ -4,7 +4,7 @@ import { openForm, openSheet, toast, parseNum } from './ui.js';
 import { ctx } from './ctx.js';
 import { D, esc, fmt } from './util.js';
 import { NUTRIENTES, NUT, GRUPOS } from './nutrientes.js';
-import { buscarFDC, buscarCodigo, FUENTES } from './alimentos.js';
+import { buscarFDC, buscarCodigo, FUENTES, cargarAR, buscarLocal, alimentoDeAR, resumenOrigen } from './alimentos.js';
 import { recetaPor100 } from './calc.js';
 import { SECTORES } from './menu.js';
 
@@ -65,15 +65,21 @@ export function formAlimento(rec = {}) {
   });
 }
 
-/** Buscador: alimentos y recetas propios, USDA por nombre y Open Food Facts por código. Llama onPick({tipo, item}). */
+/** Buscador: alimentos y recetas propios, base argentina (SARA 2 + ARGENFOODS), USDA por nombre y Open Food Facts por código. Llama onPick({tipo, item}). */
 export function elegirAlimento(onPick, { soloAlimentos = false } = {}) {
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="search"><input id="q" placeholder="Buscar (ej. lentejas, huevo)…" autocomplete="off"></div>
-    <div class="seg" id="src"><button data-s="mios" class="on">Mis alimentos</button><button data-s="usda">USDA</button><button data-s="codigo">Código</button></div>
+    <div class="seg" id="src"><button data-s="mios" class="on">Mis alimentos</button><button data-s="ar">Argentina</button><button data-s="usda">USDA</button><button data-s="codigo">Código</button></div>
     <div id="res" class="card" style="padding:4px 12px"></div><div class="note" id="nota"></div>`;
   let src = 'mios', t;
   const res = wrap.querySelector('#res'), q = wrap.querySelector('#q'), nota = wrap.querySelector('#nota');
-  const item = (x, i, tipo) => `<li class="li" data-i="${i}" data-tipo="${tipo}"><div class="grow"><div class="t">${esc(x.nombre)}</div><div class="d">${esc([x.marca, tipo === 'receta' ? 'receta' : FUENTES[x.fuente] || '', x.n?.energia != null ? `${fmt.n(x.n.energia, 0)} kcal/100 g` : ''].filter(Boolean).join(' · '))}</div></div></li>`;
+  const item = (x, i, tipo) => `<li class="li" data-i="${i}" data-tipo="${tipo}"><div class="grow"><div class="t">${esc(x.nombre)}</div><div class="d">${esc([x.marca, tipo === 'receta' ? 'receta' : FUENTES[x.fuente] || '', x.n?.energia != null ? `${fmt.n(x.n.energia, 0)} kcal/100 g` : '', x._origen || ''].filter(Boolean).join(' · '))}</div></div></li>`;
+  // Resultados de la base argentina que todavía no están en "Mis alimentos" (se guardan al elegirlos).
+  const deAR = async (s, max) => {
+    const base = await cargarAR();
+    const ya = new Set(live('alimentos').filter((a) => a.fuente === 'sara2' || a.fuente === 'argenfoods').map((a) => a.fuenteId));
+    return buscarLocal(base, s, max).filter((a) => !ya.has(a.id)).map((a) => ({ tipo: 'nuevo', item: { ...alimentoDeAR(a, base.meta), _origen: resumenOrigen(a) } }));
+  };
   let lista = [];
   const pintar = () => { res.innerHTML = lista.length ? `<ul class="list">${lista.map((x, i) => item(x.item, i, x.tipo)).join('')}</ul>` : '<div class="empty small">Sin resultados</div>'; };
   const buscar = async () => {
@@ -84,7 +90,15 @@ export function elegirAlimento(onPick, { soloAlimentos = false } = {}) {
       const al = live('alimentos').filter((a) => !s || norm(`${a.nombre} ${a.marca || ''} ${a.nombreOrig || ''}`).includes(norm(s))).map((a) => ({ tipo: 'alimento', item: a }));
       const re = soloAlimentos ? [] : live('recetas').filter((r) => !s || norm(r.nombre).includes(norm(s))).map((r) => ({ tipo: 'receta', item: r }));
       lista = [...re, ...al].slice(0, 60); pintar();
-      if (!live('alimentos').length) nota.textContent = 'Todavía no hay alimentos guardados: buscá en USDA o por código de barras, o cargá uno a mano desde Más → Alimentos.';
+      if (s.length >= 2) {
+        try { const ar = await deAR(s, 25); if (q.value.trim().toLowerCase() === s) { lista = [...lista, ...ar].slice(0, 80); pintar(); } }
+        catch (e) { nota.textContent = e.message; }
+      }
+      if (!live('alimentos').length && s.length < 2) nota.textContent = 'Escribí un alimento: se busca en tus alimentos y en la base argentina (SARA 2 y ARGENFOODS).';
+    } else if (src === 'ar') {
+      if (s.length < 2) { lista = []; res.innerHTML = '<div class="empty small">Escribí al menos 2 letras (ej. lomo, palta, lentejas)</div>'; return; }
+      try { lista = await deAR(s, 60); pintar(); nota.textContent = 'Base argentina: SARA 2 (Ministerio de Salud, 2022) y ARGENFOODS (UNLu). Vacío no es cero. "Heredados": nutrientes que el corte no tiene medidos y se toman del promedio SARA 2 de su categoría.'; }
+      catch (e) { res.innerHTML = `<div class="empty small">${esc(e.message)}</div>`; }
     } else if (src === 'usda') {
       if (s.length < 3) { lista = []; res.innerHTML = '<div class="empty small">Escribí al menos 3 letras (en inglés: lentils, egg, rice…)</div>'; return; }
       res.innerHTML = '<div class="empty small">Buscando en USDA…</div>';
@@ -100,14 +114,15 @@ export function elegirAlimento(onPick, { soloAlimentos = false } = {}) {
     }
   };
   q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(buscar, src === 'mios' ? 50 : 600); });
-  wrap.querySelector('#src').onclick = (e) => { const b = e.target.closest('[data-s]'); if (!b) return; src = b.dataset.s; wrap.querySelectorAll('#src button').forEach((x) => x.classList.toggle('on', x === b)); q.inputMode = src === 'codigo' ? 'numeric' : 'text'; q.placeholder = src === 'codigo' ? 'Código de barras' : src === 'usda' ? 'Buscar en inglés (lentils, egg…)' : 'Buscar…'; buscar(); };
+  wrap.querySelector('#src').onclick = (e) => { const b = e.target.closest('[data-s]'); if (!b) return; src = b.dataset.s; wrap.querySelectorAll('#src button').forEach((x) => x.classList.toggle('on', x === b)); q.inputMode = src === 'codigo' ? 'numeric' : 'text'; q.placeholder = src === 'codigo' ? 'Código de barras' : src === 'usda' ? 'Buscar en inglés (lentils, egg…)' : 'Buscar (ej. lomo, palta)…'; buscar(); };
   res.onclick = (e) => {
     const li = e.target.closest('[data-i]'); if (!li) return;
     const x = lista[Number(li.dataset.i)];
     let r = x;
     if (x.tipo === 'nuevo') {
       const dup = live('alimentos').find((a) => a.fuente === x.item.fuente && a.fuenteId === x.item.fuenteId);
-      r = { tipo: 'alimento', item: dup || upsert('alimentos', x.item) };
+      const { _origen, ...nuevo } = x.item;
+      r = { tipo: 'alimento', item: dup || upsert('alimentos', nuevo) };
     }
     sh.close(); onPick(r);
   };

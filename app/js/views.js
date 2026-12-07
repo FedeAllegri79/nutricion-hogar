@@ -269,7 +269,7 @@ export function vAlimentos(el) {
   el.innerHTML = `${back()}<div class="search"><input id="q" placeholder="Filtrar…" value="${esc(ctx.params.q || '')}"></div>
     <div class="row" style="gap:8px"><button class="btn sm ghost" data-buscar>Buscar en USDA / código</button><button class="btn sm ghost" data-nuevo>Cargar a mano</button></div>
     <div class="card">${items.length ? `<ul class="list">${items.map((a) => `<li class="li" data-id="${a.id}"><div class="grow"><div class="t">${esc(a.nombre)}</div><div class="d">${esc([a.marca, FUENTES[a.fuente]].filter(Boolean).join(' · '))}</div></div><div class="amt small">${a.n?.energia != null ? `${n0(a.n.energia)} kcal` : ''}<div class="d">${a.n?.prot != null ? `P ${n1(a.n.prot)} g` : ''}</div></div></li>`).join('')}</ul>` : '<div class="empty small">Sin alimentos</div>'}</div>
-    <div class="note">Valores por 100 g. Fuentes: USDA FoodData Central (dominio público), Open Food Facts (ODbL, © colaboradores de Open Food Facts). ARGENFOODS se importa en la fase 2.</div>`;
+    <div class="note">Valores por 100 g. Fuentes: SARA 2, Tabla de composición química de alimentos para Argentina (Ministerio de Salud de la Nación, 2022); ARGENFOODS, Tabla de Composición de Alimentos (Universidad Nacional de Luján, uso no comercial); USDA FoodData Central (dominio público); Open Food Facts (ODbL, © colaboradores de Open Food Facts).</div>`;
   bindBack(el);
   const qi = el.querySelector('#q'); qi.oninput = () => { ctx.params = { q: qi.value }; clearTimeout(qi._t); qi._t = setTimeout(() => { ctx.render(); const n = document.getElementById('q'); n?.focus(); n?.setSelectionRange(n.value.length, n.value.length); }, 250); };
   el.onclick = (e) => {
