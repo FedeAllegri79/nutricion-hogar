@@ -1,12 +1,12 @@
 // Service worker: guarda la app para que funcione sin internet.
 // Las APIs (USDA, Open Food Facts, GitHub) siempre van a la red.
-const VERSION = 'nut-v0.3.1'; // subir en cada versión para que los teléfonos tomen los cambios
+const VERSION = 'nut-v0.3.2'; // subir en cada versión para que los teléfonos tomen los cambios
 const SHELL = [
   './',
   'css/app.css',
   'data/met_v0.json',
   'data/referencias.json',
-  'data/rutina_v0.json',
+  'data/rutina_v1.json',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon.svg',

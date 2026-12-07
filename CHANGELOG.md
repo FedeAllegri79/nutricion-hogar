@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.2 — 2026-12-07
+- Rutina propuesta v1 (hilo de rutina): bici de Fede martes y jueves, alternativas por persona, sesión opcional de April, tipo «bici o correr», rutina M de movilidad al final de las sesiones, reemplazos de ejercicios de Fede.
+- Metas por persona: Fede aeróbico ≥ 250 min, fuerza ≥ 2 d y movilidad ≥ 2 d; April ≥ 150 min equivalentes moderados y fuerza ≥ 2 d.
+- Sesiones opcionales y fútbol con alternativa «descanso» no restan al plan si no se hacen. Movilidad y fuerza no suman minutos aeróbicos.
+- Perfil: aviso de salud privado (solo en los datos cifrados). La copia de la rutina en el repositorio no lleva datos de salud.
+
 ## 0.3.1 — 2026-12-07
 - Perfiles: lista de datos para el cálculo de metabolismo y nutrientes (perfil, peso y % de grasa medidos, análisis, suplementos con dosis), con dónde cargar cada uno.
 

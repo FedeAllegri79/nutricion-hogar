@@ -22,7 +22,7 @@ Rev. 1 · 2026-12-07 (rutina de fuerza, MET y metas OMS)
 | `alimentos.js` | Clientes de USDA FDC y Open Food Facts; conversión de unidades |
 | `calc.js` | **Todos los cálculos** (puros, probados con Node): composición, recetas, totales, cumplimiento, puntos, rachas, plan semanal, desafíos, tendencia de peso |
 | `energia.js` | Gasto por actividad con MET del Compendio 2024 (`data/met_v0.json`, hilo de ciencia) e intensidad OMS; gasto en reposo y objetivo **pendientes** |
-| `rutina.js` | Importa la rutina propuesta (`data/rutina_v0.json`, hilo de rutina) al plan, rutinas de fuerza y metas OMS |
+| `rutina.js` | Importa la rutina propuesta (`data/rutina_v1.json`, hilo de rutina) al plan, rutinas (A/B/C y movilidad M) y metas semanales por persona |
 | `referencias.js` | **Interfaz pendiente**: ingestas de referencia desde `data/referencias.json` |
 | `forms.js` | Formularios y buscador de alimentos |
 | `views.js` | Pantallas |

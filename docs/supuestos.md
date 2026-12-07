@@ -10,7 +10,7 @@
 | S-06 | Suavizado de la tendencia de peso | Media móvil exponencial, α = 0,1 | Decisión de visualización | Solo el gráfico | a validar |
 | S-07 | Energía en kcal | Se guarda en kcal y se muestra también en kJ (1 kcal = 4,184 kJ, caloría termoquímica) | Todas las fuentes de alimentos y relojes informan kcal | Ninguno en el cálculo | a confirmar con Fede (preferencia SI) |
 | S-08 | Perímetro de cintura en cm | cm | Unidad habitual de la cinta | Ninguno | a confirmar |
-| S-09 | Rutina propuesta v0 (plan, rutinas A/B/C, cargas, horarios, alternativas) | `app/data/rutina_v0.json` | Hilo de rutina; supuestos S-R1 a S-R9 en ese archivo | Plan y metas de actividad | a verificar (se ven con badge SUPUESTO y son editables) |
+| S-09 | Rutina propuesta v1 (plan, rutinas A/B/C y movilidad M, cargas, horarios, alternativas por persona) | `app/data/rutina_v1.json` (copia sin datos de salud) | Hilo de rutina; supuestos S-R1 a S-R11 en ese archivo | Plan y metas de actividad | a verificar (se ven con badge SUPUESTO y son editables) |
 | S-10 | MET por actividad | `app/data/met_v0.json` (Compendio 2024); pádel = tenis dobles 15680, 6,0 MET (confirmado por Fede) | Hilo de ciencia | kcal estimadas e intensidad | cerrado |
 | S-11 | Referencias EFSA v0 | No cargadas en la app | El hilo de ciencia las entregó como provisorias (falta NASEM, sodio y UL; vitamina A en RE ≠ RAE) | Sin % de referencia | a definir |
 | S-12 | Lista de compras | Gramos crudos redondeados hacia arriba a 10 g; receta escalada por g planeados ÷ peso cocido cargado (si falta, peso crudo) | Decisión de diseño | Cantidades a comprar | a verificar con el uso |
