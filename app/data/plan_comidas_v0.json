@@ -1,0 +1,4668 @@
+{
+ "version": "v0",
+ "fecha": "2026-12-14",
+ "leyenda": "CONTIENE SUPUESTOS A VERIFICAR: S-PC1 a S-PC3. Plan editable: cada plato se cambia o se quita en el Menú semanal.",
+ "objetivos_kcal": {
+  "fede": 2439,
+  "april": 2333
+ },
+ "supuestos": [
+  [
+   "S-PC1",
+   "Objetivo de energía del plan",
+   "Fede 2439 kcal/d, April 2333 kcal/d",
+   "EER NASEM 2023 categoría activo con datos declarados (no medidos); Fede −1,0 %/sem. Al cargar peso y talla medidos, ajustar gramos con «Cómo viene la semana» o regenerar el plan.",
+   "a verificar"
+  ],
+  [
+   "S-PC2",
+   "Peso de las recetas",
+   "Suma de ingredientes crudos",
+   "No hay peso cocido medido. Al cocinar, cargá el peso cocido en la receta y registrá por porción.",
+   "a verificar"
+  ],
+  [
+   "S-PC3",
+   "Gustos",
+   "Fede sin legumbres, tomate crudo, aceitunas ni fruta en el yogur; April ovo-lacto",
+   "Lista de gustos dada por Fede el 2026-12-07; la de April no se cargó",
+   "a completar"
+  ]
+ ],
+ "alimentos": [
+  {
+   "ref": "af:261",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:1-25",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-31",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-34",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-43",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-57",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-76",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-8",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-81",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-86",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:1-88",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:10-8",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:11-11",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:11-12",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:11-14",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:11-8",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:2-21",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-28",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-31",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-33",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-39",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-41",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-43",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:2-7",
+   "sector": "verduleria"
+  },
+  {
+   "ref": "sara2:3-10",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-108",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-110",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:3-124",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-127",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-131",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-149",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-165",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-17",
+   "sector": "dietetica"
+  },
+  {
+   "ref": "sara2:3-179",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-184",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-226",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-23",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-232",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:3-72",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:4-54",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:5-2",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:6-32",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:6-4",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:6-43",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:6-9",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:7-68",
+   "sector": "polleria"
+  },
+  {
+   "ref": "sara2:7-69",
+   "sector": "polleria"
+  },
+  {
+   "ref": "sara2:7-85",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:7-87",
+   "sector": "supermercado"
+  },
+  {
+   "ref": "sara2:8-5",
+   "sector": "supermercado"
+  }
+ ],
+ "recetas": [
+  {
+   "id": "pc_vianda_pollo",
+   "nombre": "Vianda: pollo al horno con papa, batata y verduras",
+   "porciones": 5,
+   "items": [
+    {
+     "ref": "sara2:7-68",
+     "g": 1000
+    },
+    {
+     "ref": "sara2:3-184",
+     "g": 600
+    },
+    {
+     "ref": "sara2:3-23",
+     "g": 600
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    }
+   ]
+  },
+  {
+   "id": "pc_vianda_vacuno",
+   "nombre": "Vianda: carne magra al horno con papa, batata y verduras",
+   "porciones": 5,
+   "items": [
+    {
+     "ref": "sara2:7-85",
+     "g": 1000
+    },
+    {
+     "ref": "sara2:3-184",
+     "g": 600
+    },
+    {
+     "ref": "sara2:3-23",
+     "g": 600
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    }
+   ]
+  },
+  {
+   "id": "pc_vianda_cerdo",
+   "nombre": "Vianda: lomo de cerdo al horno con papa, batata y verduras",
+   "porciones": 5,
+   "items": [
+    {
+     "ref": "af:261",
+     "g": 1000
+    },
+    {
+     "ref": "sara2:3-184",
+     "g": 600
+    },
+    {
+     "ref": "sara2:3-23",
+     "g": 600
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    }
+   ]
+  },
+  {
+   "id": "pc_vianda_pollo_arroz",
+   "nombre": "Vianda: pollo con arroz integral y brócoli",
+   "porciones": 5,
+   "items": [
+    {
+     "ref": "sara2:7-68",
+     "g": 1000
+    },
+    {
+     "ref": "sara2:3-10",
+     "g": 400
+    },
+    {
+     "ref": "sara2:1-25",
+     "g": 500
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 40
+    }
+   ]
+  },
+  {
+   "id": "pc_ensalada_verde",
+   "nombre": "Ensalada de espinaca y rúcula",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:1-43",
+     "g": 40
+    },
+    {
+     "ref": "sara2:1-76",
+     "g": 40
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "pc_avena_fede",
+   "nombre": "Avena con leche y lino",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-17",
+     "g": 60
+    },
+    {
+     "ref": "sara2:4-54",
+     "g": 300
+    },
+    {
+     "ref": "sara2:11-14",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_avena_chia",
+   "nombre": "Avena con leche y chía",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-17",
+     "g": 50
+    },
+    {
+     "ref": "sara2:4-54",
+     "g": 250
+    },
+    {
+     "ref": "sara2:11-11",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_mila_pollo",
+   "nombre": "Milanesas de pollo al horno",
+   "porciones": 2,
+   "items": [
+    {
+     "ref": "sara2:7-68",
+     "g": 400
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 50
+    },
+    {
+     "ref": "sara2:3-179",
+     "g": 80
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_pure",
+   "nombre": "Puré de papa",
+   "porciones": 2,
+   "items": [
+    {
+     "ref": "sara2:3-184",
+     "g": 500
+    },
+    {
+     "ref": "sara2:4-54",
+     "g": 100
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_tarta_espinaca",
+   "nombre": "Tarta de espinaca y ricota",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-127",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-43",
+     "g": 500
+    },
+    {
+     "ref": "sara2:6-43",
+     "g": 250
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 150
+    },
+    {
+     "ref": "sara2:6-32",
+     "g": 30
+    }
+   ]
+  },
+  {
+   "id": "pc_tarta_brocoli",
+   "nombre": "Tarta de brócoli y queso",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-127",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-25",
+     "g": 500
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 150
+    },
+    {
+     "ref": "sara2:6-9",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "pc_tarta_champi",
+   "nombre": "Tarta de champiñones y cebolla",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-127",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-34",
+     "g": 400
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 300
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 150
+    },
+    {
+     "ref": "sara2:6-9",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "pc_tarta_zapallito",
+   "nombre": "Tarta de zapallitos",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-127",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-88",
+     "g": 600
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 150
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 150
+    },
+    {
+     "ref": "sara2:6-9",
+     "g": 120
+    }
+   ]
+  },
+  {
+   "id": "pc_fideos_bolo",
+   "nombre": "Fideos con salsa bolognesa",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-72",
+     "g": 120
+    },
+    {
+     "ref": "sara2:7-85",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-81",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 60
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 5
+    },
+    {
+     "ref": "sara2:6-32",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_fideos_lentejas",
+   "nombre": "Fideos con salsa de lentejas",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-72",
+     "g": 90
+    },
+    {
+     "ref": "sara2:3-131",
+     "g": 120
+    },
+    {
+     "ref": "sara2:1-81",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 60
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 5
+    },
+    {
+     "ref": "sara2:6-32",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_arroz_salteado",
+   "nombre": "Arroz integral salteado con verduras y huevo",
+   "porciones": 2,
+   "items": [
+    {
+     "ref": "sara2:3-10",
+     "g": 180
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 200
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-25",
+     "g": 150
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 100
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "pc_batata_horno",
+   "nombre": "Batata al horno",
+   "porciones": 2,
+   "items": [
+    {
+     "ref": "sara2:3-23",
+     "g": 500
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_hamb_garbanzo",
+   "nombre": "Hamburguesas de garbanzo",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-108",
+     "g": 400
+    },
+    {
+     "ref": "sara2:3-17",
+     "g": 60
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 100
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 100
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_hamb_lenteja",
+   "nombre": "Hamburguesas de lenteja",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-131",
+     "g": 400
+    },
+    {
+     "ref": "sara2:3-17",
+     "g": 60
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 100
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 100
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_pizza",
+   "nombre": "Pizza casera de muzzarella y morrón",
+   "porciones": 4,
+   "items": [
+    {
+     "ref": "sara2:3-124",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-81",
+     "g": 150
+    },
+    {
+     "ref": "sara2:6-9",
+     "g": 250
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 150
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "pc_tortilla_papa",
+   "nombre": "Tortilla de papa y cebolla",
+   "porciones": 3,
+   "items": [
+    {
+     "ref": "sara2:3-184",
+     "g": 600
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 300
+    },
+    {
+     "ref": "sara2:1-31",
+     "g": 200
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "pc_ens_fideos_garbanzo",
+   "nombre": "Ensalada de fideos con garbanzos y verduras",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-72",
+     "g": 70
+    },
+    {
+     "ref": "sara2:3-108",
+     "g": 120
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 60
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-76",
+     "g": 30
+    },
+    {
+     "ref": "sara2:6-9",
+     "g": 30
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 8
+    },
+    {
+     "ref": "sara2:11-12",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "pc_ens_arroz_lenteja",
+   "nombre": "Ensalada de arroz integral, lentejas y huevo",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-10",
+     "g": 60
+    },
+    {
+     "ref": "sara2:3-131",
+     "g": 120
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-86",
+     "g": 50
+    },
+    {
+     "ref": "sara2:1-43",
+     "g": 30
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 8
+    },
+    {
+     "ref": "sara2:11-14",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "pc_tofu_arroz",
+   "nombre": "Tofu salteado con verduras y arroz integral",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-226",
+     "g": 150
+    },
+    {
+     "ref": "sara2:3-10",
+     "g": 60
+    },
+    {
+     "ref": "sara2:1-25",
+     "g": 100
+    },
+    {
+     "ref": "sara2:1-8",
+     "g": 60
+    },
+    {
+     "ref": "sara2:10-8",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "pc_wrap_huevo",
+   "nombre": "Wrap de huevo, palta y queso",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-232",
+     "g": 80
+    },
+    {
+     "ref": "sara2:8-5",
+     "g": 100
+    },
+    {
+     "ref": "sara2:2-41",
+     "g": 50
+    },
+    {
+     "ref": "sara2:6-4",
+     "g": 40
+    },
+    {
+     "ref": "sara2:1-57",
+     "g": 30
+    }
+   ]
+  },
+  {
+   "id": "pc_tostadas",
+   "nombre": "Tostadas de pan de salvado con queso y palta",
+   "porciones": 1,
+   "items": [
+    {
+     "ref": "sara2:3-165",
+     "g": 60
+    },
+    {
+     "ref": "sara2:6-4",
+     "g": 40
+    },
+    {
+     "ref": "sara2:2-41",
+     "g": 40
+    }
+   ]
+  }
+ ],
+ "semanas": [
+  {
+   "n": 1,
+   "nombre": "Plan v0 · semana 1",
+   "items": [
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_fideos_garbanzo",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_mila_pollo",
+     "g": 305,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:3-149",
+     "g": 220,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 345,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 420,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_lenteja",
+     "g": 250,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tarta_espinaca",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tarta_espinaca",
+     "g": 575,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-31",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_arroz_lenteja",
+     "g": 450,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-28",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tofu_arroz",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 535,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 650,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 170,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-21",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_wrap_huevo",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-87",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_garbanzo",
+     "g": 495,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 350,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-39",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_fideos_garbanzo",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 375,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-43",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 630,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 645,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 115,
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Plan v0 · semana 2",
+   "items": [
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_vacuno",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_arroz_lenteja",
+     "g": 450,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_mila_pollo",
+     "g": 305,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:3-149",
+     "g": 220,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 345,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 420,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-31",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_vacuno",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tofu_arroz",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tarta_brocoli",
+     "g": 505,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tarta_brocoli",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-28",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_vacuno",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_wrap_huevo",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-21",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_vacuno",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_fideos_garbanzo",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 535,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 650,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 170,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-39",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_vacuno",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_lenteja",
+     "g": 250,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-87",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_garbanzo",
+     "g": 495,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 350,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-43",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_arroz_lenteja",
+     "g": 450,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 375,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 630,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 645,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 115,
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Plan v0 · semana 3",
+   "items": [
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-31",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_cerdo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_wrap_huevo",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_mila_pollo",
+     "g": 305,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:3-149",
+     "g": 220,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 345,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 420,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-28",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_cerdo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_fideos_garbanzo",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tarta_champi",
+     "g": 530,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tarta_champi",
+     "g": 540,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-21",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_cerdo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_lenteja",
+     "g": 250,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-39",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_cerdo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_arroz_lenteja",
+     "g": 450,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 535,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 650,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 170,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-43",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_cerdo",
+     "g": 685,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tofu_arroz",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-87",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_garbanzo",
+     "g": 495,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 350,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_wrap_huevo",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 375,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 630,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 645,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 115,
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Plan v0 · semana 4",
+   "items": [
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-28",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo_arroz",
+     "g": 550,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 0,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_lenteja",
+     "g": 250,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_mila_pollo",
+     "g": 305,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:3-149",
+     "g": 220,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 345,
+     "nota": ""
+    },
+    {
+     "dow": 0,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pure",
+     "g": 420,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-21",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo_arroz",
+     "g": 550,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 1,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_arroz_lenteja",
+     "g": 450,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 1,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tarta_zapallito",
+     "g": 535,
+     "nota": ""
+    },
+    {
+     "dow": 1,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tarta_zapallito",
+     "g": 550,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-39",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo_arroz",
+     "g": 550,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 2,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tofu_arroz",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 2,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-43",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo_arroz",
+     "g": 550,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 3,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_wrap_huevo",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 3,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 535,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_arroz_salteado",
+     "g": 650,
+     "nota": ""
+    },
+    {
+     "dow": 3,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 170,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_vianda_pollo_arroz",
+     "g": 550,
+     "nota": "vianda (tanda del domingo)"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": "vianda"
+    },
+    {
+     "dow": 4,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ens_fideos_garbanzo",
+     "g": 520,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-87",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_garbanzo",
+     "g": 495,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 4,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 350,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:7-69",
+     "g": 225,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_batata_horno",
+     "g": 285,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_hamb_lenteja",
+     "g": 250,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 5,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tostadas",
+     "g": 140,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 5,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_pizza",
+     "g": 375,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_avena_fede",
+     "g": 415,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-7",
+     "g": 120,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_avena_chia",
+     "g": 430,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "desayuno",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:2-31",
+     "g": 150,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_fideos_bolo",
+     "g": 560,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "almuerzo",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_fideos_lentejas",
+     "g": 600,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:3-110",
+     "g": 40,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "fede",
+     "tipo": "alimento",
+     "ref": "sara2:2-33",
+     "g": 150,
+     "nota": "fruta aparte del yogur"
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:5-2",
+     "g": 200,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "merienda",
+     "persona": "april",
+     "tipo": "alimento",
+     "ref": "sara2:11-8",
+     "g": 20,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 630,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_tortilla_papa",
+     "g": 645,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "fede",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 95,
+     "nota": ""
+    },
+    {
+     "dow": 6,
+     "comida": "cena",
+     "persona": "april",
+     "tipo": "receta",
+     "ref": "pc_ensalada_verde",
+     "g": 115,
+     "nota": ""
+    }
+   ]
+  }
+ ]
+}

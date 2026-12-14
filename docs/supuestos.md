@@ -28,3 +28,6 @@
 | S-SU | Suplementos (S-SU1 a S-SU8) | Ver `app/data/suplementos_v0.json` → supuestos | Hilo de suplementación | Avisos, stock y ajuste de energía | a verificar |
 | S-V1 | Factor de hierro ×1,8 para vegetarianos | Se muestra, no se aplica | IOM 2001 vía Melina 2016 p. 1971 | Aviso de hierro de April | a definir por Fede |
 | S-V3 | Alertas de críticos | Promedio de los últimos 7 días con comidas registradas | Criterio de la app | Avisos de Hoy | a confirmar |
+| S-PC1 | Objetivo de energía del plan de comidas | Fede 2439 kcal/d, April 2333 kcal/d | EER NASEM 2023 (categoría activo) con el punto medio de los rangos de talla y peso declarados; Fede −1,0 %/sem | Gramos del plan v0 | a verificar con peso y talla medidos |
+| S-PC2 | Peso de las recetas del plan | Suma de crudos | No hay peso cocido medido | Porciones del plan | a verificar al cocinar |
+| S-PC3 | Gustos | Lista de Fede del 2026-12-07; la de April no se cargó | /menu-comidas | Platos del plan | a completar |

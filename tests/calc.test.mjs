@@ -9,6 +9,7 @@ import * as SU from '../app/js/suplementos.js';
 import * as R from '../app/js/referencias.js';
 import { alertasNutrientes, FACTOR_FE_VEG } from '../app/js/criticos.js';
 import { readFileSync } from 'node:fs';
+import { planARegistros } from '../app/js/plan-comidas.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
@@ -355,6 +356,31 @@ t('referencias NASEM y críticos vegetarianos', () => {
   assert.ok(!alertasNutrientes('april', '2026-12-07', conB12, { ...april, salYodada: true }, ref, R.fraccionUL).some((a) => ['V-B12', 'V-I'].includes(a.id)));
   // omnívoro: solo límites, sin reglas de vegetarianos
   assert.deepEqual(alertasNutrientes('april', '2026-12-07', dbA, { ...april, dieta: 'omnivora' }, ref, R.fraccionUL).map((a) => a.id), ['UL-mg']);
+});
+
+t('plan de comidas v0: importa 4 semanas editables, reusa alimentos y respeta gustos', () => {
+  const plan = JSON.parse(readFileSync(new URL('../app/data/plan_comidas_v0.json', import.meta.url)));
+  const base = prepararAR(JSON.parse(readFileSync(new URL('../app/data/alimentos_ar_v0.json', import.meta.url))));
+  const yaPollo = { id: 'mio', fuente: 'sara2', fuenteId: 'sara2:7-68', nombre: 'pechuga' };
+  const r = planARegistros(plan, base, '2026-12-14', [yaPollo]);
+  assert.equal(r.tipos.length, 4);
+  assert.equal(r.menu[0].fecha >= '2026-12-14', true);
+  assert.equal(r.menu.reduce((m, x) => (x.fecha > m ? x.fecha : m), ''), '2027-01-10');
+  assert.ok(!r.alimentos.some((a) => a.fuenteId === 'sara2:7-68')); // no duplica lo ya cargado
+  assert.ok(r.recetas.find((x) => x.id === 'pc_vianda_pollo').items.some((it) => it.alimentoId === 'mio'));
+  assert.ok(r.menu.every((m) => m.refId && m.g > 0));
+  const db = { alimentos: [...r.alimentos, yaPollo], recetas: r.recetas, menu: r.menu };
+  // April ovo-lacto: sin carnes ni pescado en su menú
+  const carnes = new Set(r.alimentos.filter((a) => ['carnes', 'pescados'].includes(a.grupo)).map((a) => a.id).concat('mio'));
+  const deApril = r.menu.filter((m) => m.persona === 'april');
+  assert.ok(deApril.every((m) => m.tipo === 'receta' ? !r.recetas.find((x) => x.id === m.refId).items.some((it) => carnes.has(it.alimentoId)) : !carnes.has(m.refId)));
+  // Fede: vianda lunes a viernes, una proteína por semana; cena compartida con el mismo grupo
+  const viandas = r.menu.filter((m) => m.persona === 'fede' && m.comida === 'almuerzo' && /^pc_vianda/.test(m.refId));
+  assert.equal(viandas.length, 20);
+  assert.equal(new Set(M.menuSemana('2026-12-14', db, 'fede').filter((m) => /^pc_vianda/.test(m.refId)).map((m) => m.refId)).size, 1);
+  assert.ok(r.menu.filter((m) => m.comida === 'cena').every((m) => m.grupo));
+  // Lista de compras de la semana 1: sale con sectores
+  assert.ok(M.listaCompras('2026-12-14', db).grupos.some((g) => g.sector === 'polleria'));
 });
 
 console.log(`\n${n} pruebas OK`);

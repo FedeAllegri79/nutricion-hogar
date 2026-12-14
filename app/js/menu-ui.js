@@ -8,6 +8,7 @@ import { recetaPor100 } from './calc.js';
 import * as M from './menu.js';
 import * as F from './forms.js';
 import * as SU from './suplementos.js';
+import { cargarPlanComidas } from './plan-comidas.js';
 
 const n0 = (x) => fmt.n(x, 0), n1 = (x) => fmt.n(x, 1);
 const back = () => `<button class="linkbtn" data-back style="margin:4px 2px 0">${svg('left')} Volver</button>`;
@@ -115,7 +116,7 @@ export function vMenu(el) {
   }).join('');
   const compite = live('metas').some((m) => m.tipo === 'menu');
   el.innerHTML = `${back()}
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-go="compras">Lista de compras</button><button class="btn sm ghost" data-copiar>Copiar semana anterior</button><button class="btn sm ghost" data-tipo>Semanas tipo${tipos.length ? ` (${tipos.length})` : ''}</button></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-go="compras">Lista de compras</button><button class="btn sm ghost" data-copiar>Copiar semana anterior</button><button class="btn sm ghost" data-tipo>Semanas tipo${tipos.length ? ` (${tipos.length})` : ''}</button><button class="btn sm ghost" data-plan4>Cargar plan de 4 semanas</button></div>
     <div class="card"><h3>Cómo viene la semana</h3>${avisos}<div class="note">Solo avisa: los cambios los deciden ustedes. Compara el promedio diario previsto con las metas diarias de cada uno.</div></div>
     ${dias}
     ${compite ? '' : '<div class="callout"><b>¿Suma a la competencia?</b> Crea una meta semanal por persona: comer al menos el 80 % del menú planeado. <button class="linkbtn" data-competir>Sumar</button></div>'}
@@ -128,6 +129,10 @@ export function vMenu(el) {
     const mi = e.target.closest('[data-mid]'); if (mi) return formItemMenu(byId('menu', mi.dataset.mid));
     if (e.target.closest('[data-copiar]')) return copiarSemana(D.addDays(lunes, -7), lunes);
     if (e.target.closest('[data-tipo]')) return hojaSemanasTipo(lunes);
+    if (e.target.closest('[data-plan4]')) {
+      if (!confirm(`Carga el plan de comidas propuesto para 4 semanas desde el lunes ${D.fmt(lunes)}. Reemplaza el menú de esas 4 semanas y las recetas del plan. Después se cambia plato por plato. ¿Seguir?`)) return;
+      return cargarPlanComidas(lunes).then((r) => toast(`Plan cargado: ${r.menu} platos y ${r.recetas} recetas`)).catch((er) => toast(er.message));
+    }
     if (e.target.closest('[data-competir]')) {
       for (const p of PERSONAS) upsert('metas', { id: `menu_${p}`, persona: p, periodo: 'semana', tipo: 'menu', min: 0.8, max: '', peso: 1, desde: lunes, nota: 'Comer al menos el 80 % del menú planeado (decisión de Fede, 2026-12-07).' });
       toast('Meta semanal creada para los dos');

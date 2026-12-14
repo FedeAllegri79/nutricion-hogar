@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.7 — 2026-12-14
+- Plan de comidas de 4 semanas para Fede y April (Menú semanal → «Cargar plan de 4 semanas»): 26 recetas con alimentos de la base argentina, vianda de Fede de lunes a viernes con una proteína por semana, almuerzos ovo-lacto variados para April y cenas compartidas. Crea también 4 semanas tipo. Todo se edita plato por plato. Generado por scripts/plan_comidas.py (CONTIENE SUPUESTOS S-PC1 a S-PC3).
+- Recetas por tanda: al registrar, botones ½, 1 y 1½ porciones del peso cocido; aviso si la receta no tiene el peso cocido cargado.
+
 ## 0.3.6 — 2026-12-07
 - Referencias de nutrientes NASEM 2019 (DRI Summary Tables, 19 a 30 años; hilo de ciencia): RDA o AI en las barras de Nutrientes, UL como máximo y CDRR de sodio como «reducir si supera». Los UL de fracción (Mg, niacina, folato, vit E) se comparan solo con suplementos y formas sintéticas; el de vit A preformada no se evalúa (la app no separa esa fracción).
 - Avisos de críticos en dieta ovo-lacto (Melina 2016): B12 sin suplemento, hierro (con el dato ×1,8 aparte, S-V1), omega-3 ALA y cociente LA/ALA, vitamina D y yodo sin sal yodada. Promedio de 7 días.

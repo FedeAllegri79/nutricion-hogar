@@ -116,6 +116,16 @@ try {
   await pg.click('[data-comi="cena"]'); await wait(300);
   assert.ok(!(await main()).includes('Del menú'), 'lo comí');
 
+  // Plan de comidas de 4 semanas: se carga y queda editable (receta con porciones ½, 1, 1½)
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="menu"]'); await wait(200);
+  await pg.click('[data-plan4]'); await wait(1500);
+  mtxt = await main(); assert.ok(/Vianda: pollo al horno/.test(mtxt) && /Hamburguesas de garbanzo|Tarta de espinaca/.test(mtxt), 'plan cargado ' + mtxt.slice(0, 400));
+  if (SHOTS) await pg.screenshot({ path: `${SHOTS}/plan4.png`, fullPage: true });
+  await pg.click('[data-tab="comidas"]'); await pg.click('[data-persona="fede"]'); await wait(200);
+  await pg.locator('[data-comi]').first().click(); await wait(300);
+  await pg.click('[data-tab="mas"]'); await pg.click('[data-go="recetas"]'); await wait(200);
+  assert.ok((await main()).includes('Tarta de zapallitos'), 'recetas del plan');
+
   // Rutina propuesta v0: cargar, ver rutinas de fuerza y registrar una sesión desde el plan con cargas sugeridas
   await pg.click('[data-tab="actividad"]'); await pg.click('[data-go="plan"]'); await pg.click('[data-rutina]'); await wait(600);
   assert.ok((await main()).includes('Full body A'), 'rutina cargada');

@@ -140,14 +140,16 @@ export function nuevoRegistro(def = {}) {
 function comidaSegunHora() { const h = new Date().getHours(); return h < 11 ? 'desayuno' : h < 15 ? 'almuerzo' : h < 19 ? 'merienda' : 'cena'; }
 export function formRegistro(rec) {
   const ref = rec.tipo === 'receta' ? byId('recetas', rec.refId) : byId('alimentos', rec.refId);
-  const porciones = rec.tipo === 'receta' ? (ref?.porciones > 0 ? [{ nombre: `1 porción (de ${ref.porciones})`, g: recetaPor100(ref, live('alimentos')).peso_g / ref.porciones }] : []) : ref?.porciones || [];
+  // Receta por tandas: ½, 1 y 1½ porciones del peso cocido (o crudo si no se pesó); también se pueden poner los gramos cocidos.
+  const porc = ref?.porciones > 0 ? recetaPor100(ref, live('alimentos')).peso_g / ref.porciones : 0;
+  const porciones = rec.tipo === 'receta' ? (porc ? [['½ porción', 0.5], [`1 porción (de ${ref.porciones})`, 1], ['1½ porciones', 1.5]].map(([nombre, f]) => ({ nombre, g: porc * f })) : []) : ref?.porciones || [];
   openForm({
     title: ref?.nombre || 'Comida',
     rec,
     groups: [
       { fields: [
         { k: 'g', label: 'Cantidad', type: 'num', unit: 'g', required: true,
-          hint: () => porciones.length ? 'Porciones: ' + porciones.map((p) => `<button type="button" class="linkbtn" data-sug="${p.g}" data-k="g">${esc(p.nombre)} (${fmt.n(p.g, 0)} g)</button>`).join(' · ') : '' },
+          hint: () => (porciones.length ? 'Porciones: ' + porciones.map((p) => `<button type="button" class="linkbtn" data-sug="${p.g}" data-k="g">${esc(p.nombre)} (${fmt.n(p.g, 0)} g)</button>`).join(' · ') : '') + (rec.tipo === 'receta' && ref && !(ref.pesoFinal_g > 0) ? '<br>Sin peso cocido cargado en la receta: la porción se calcula con el peso crudo. Pesá la tanda cocida y cargala en la receta, o poné acá los gramos cocidos del plato.' : '') },
         { k: 'comida', type: 'seg', opts: COMIDAS },
         { k: 'persona', label: 'Quién', type: 'seg', opts: personasOpts },
         { k: 'fecha', label: 'Fecha', type: 'date' },
