@@ -352,6 +352,10 @@ t('referencias NASEM y críticos vegetarianos', () => {
   const ref = (id) => R.referencia(id, april, 26);
   const ids = alertasNutrientes('april', '2026-12-07', dbA, april, ref, R.fraccionUL).map((a) => a.id);
   assert.deepEqual(ids, ['UL-mg', 'V-B12', 'V-FE', 'V-ALA', 'V-VITD', 'V-I']);
+  const feAl = (fe) => alertasNutrientes('april', '2026-12-07', { ...dbA, suplementos: [{ id: 'f', persona: 'april', nombre: 'Fe', diario: true, dosis: 1, n: { fe }, desde: '2026-12-01' }] }, april, ref, R.fraccionUL).find((a) => a.id === 'V-FE');
+  assert.equal(alertasNutrientes('april', '2026-12-07', dbA, april, ref, R.fraccionUL).find((a) => a.id === 'V-FE').nivel, 'rojo'); // S-V1
+  assert.equal(feAl(20)?.nivel, 'amarillo'); // 18 ≤ Fe < 32,4
+  assert.equal(feAl(30), undefined); // ≥ 32,4 (lenteja + suplemento): verde
   const conB12 = { ...dbA, suplementos: [...dbA.suplementos, { id: 'b', persona: 'april', nombre: 'B12', diario: true, dosis: 1, n: { b12: 1000 }, desde: '2026-12-01' }] };
   assert.ok(!alertasNutrientes('april', '2026-12-07', conB12, { ...april, salYodada: true }, ref, R.fraccionUL).some((a) => ['V-B12', 'V-I'].includes(a.id)));
   // omnívoro: solo límites, sin reglas de vegetarianos

@@ -54,7 +54,9 @@ export function alertasNutrientes(persona, fecha, db, perfil, ref, fraccionUL) {
   if (b && (p.alimentos.b12 || 0) < b.valor && !p.b12sup) add('V-B12', 'rojo', `B12 de alimentos ${fmt(p.alimentos.b12 || 0)} µg/día (${base}) bajo la ${b.tipo} de ${fmt(b.valor)} µg y sin suplemento registrado. Análisis sugeridos: B12 sérica, ácido metilmalónico u holo-TC (Melina 2016, p. 1972).`);
   // Prioridad 1: hierro; el factor ×1,8 se muestra como dato aparte (S-V1)
   const fe = rec('fe');
-  if (fe && (p.total.fe || 0) < fe.valor) add('V-FE', 'amarillo', `Hierro ${fmt(p.total.fe || 0)} mg/día (${base}) bajo la ${fe.tipo} de ${fmt(fe.valor)} mg. Dato aparte: con el factor ×1,8 para vegetarianos serían ${fmt(fe.valor * FACTOR_FE_VEG)} mg (IOM 2001; no se aplica, S-V1). Suman la vitamina C y los ácidos orgánicos; restan fitatos y polifenoles.`);
+  // S-V1 (Fede 2026-12-13): rojo < RDA; ámbar entre la RDA y la RDA × 1,8 (IOM 2001 para vegetarianos, vía Melina 2016 p. 1971); verde desde ahí.
+  const feV = p.total.fe || 0, feVeg = fe ? fe.valor * FACTOR_FE_VEG : 0;
+  if (fe && feV < feVeg) add('V-FE', feV < fe.valor ? 'rojo' : 'amarillo', `Hierro ${fmt(feV)} mg/día (${base}) ${feV < fe.valor ? `bajo la ${fe.tipo} de ${fmt(fe.valor)} mg` : `sobre la ${fe.tipo} de ${fmt(fe.valor)} mg pero bajo ${fmt(feVeg)} mg, el valor ×1,8 para vegetarianos (IOM 2001, datos limitados según Melina 2016)`}. Suman la vitamina C y los ácidos orgánicos; restan fitatos y polifenoles. En el próximo análisis, pedir ferritina.`);
   // Prioridad 2: omega-3 ALA y cociente LA/ALA ≤ 4:1
   const al = rec('ala');
   if (al && (p.total.ala || 0) < al.valor) add('V-ALA', 'amarillo', `Omega-3 ALA ${fmt(p.total.ala || 0, 2)} g/día (${base}) bajo la ${al.tipo} de ${fmt(al.valor)} g. Melina 2016 sugiere ingestas algo mayores en vegetarianos (p. 1971).`);
