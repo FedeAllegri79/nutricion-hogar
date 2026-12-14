@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.8 — 2026-12-14
+- Hierro de April (S-V1, decidido por Fede): aviso rojo bajo la RDA (18 mg), ámbar hasta la RDA × 1,8 (32,4 mg) y sin aviso desde ahí; sugiere ferritina en el próximo análisis.
+- Registro de supuestos: S-AL1, S-AL4 y S-AL5 aceptados por Fede.
+
 ## 0.3.7 — 2026-12-14
 - Plan de comidas de 4 semanas para Fede y April (Menú semanal → «Cargar plan de 4 semanas»): 26 recetas con alimentos de la base argentina, vianda de Fede de lunes a viernes con una proteína por semana, almuerzos ovo-lacto variados para April y cenas compartidas. Crea también 4 semanas tipo. Todo se edita plato por plato. Generado por scripts/plan_comidas.py (CONTIENE SUPUESTOS S-PC1 a S-PC3).
 - Recetas por tanda: al registrar, botones ½, 1 y 1½ porciones del peso cocido; aviso si la receta no tiene el peso cocido cargado.
